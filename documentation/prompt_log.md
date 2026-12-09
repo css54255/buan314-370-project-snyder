@@ -140,25 +140,32 @@ Part 3
 - Received: a plan for the existing files, then the course folder layout, README, CLAUDE.md, .gitignore and empty documentation tables after I approved it. Claude also pointed out that the log had no entries for Part 0 or brainstorming; I added those myself.
 - Problems: the course's 50 MB rule would not have kept the raw files off GitHub (each is about 17 MB), so data/raw is blocked by name. Git cannot ignore files by size, so large files have to be checked before each commit.
 - Files changed: proposal_draft.md is now documentation/proposal.md (approval line updated); prompt_notes.md is now documentation/prompt_log.md (title and this entry added); setup_check.txt moved to documentation (line with my Windows username removed); 01_download_data.R moved to scripts. New: README.md, CLAUDE.md, .gitignore, docs/index.html, and data_provenance.md, data_audit.md, codebook.md, wrangling_log.md and postmortem.md in documentation.
-- What I did:
+- What I did: checked file structure
 
 ## 2026-12-08 - Question about who can write the prompts
 - Asked: "is there anywhere that says claude can not make the prompts?"
 - Received: no rule against it found in the project instructions or the syllabus. The log should say when Claude drafted a prompt, and some parts of the project must be in my own words.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: accepted, moved on
 
 ## 2026-12-08 - Prompt 3.2: Questions before connecting to GitHub
 - Asked: "My Github username is [email removed], that repository name is fine, and are there any downsides to using the noreply email? Also, I am confused on whether I should still be adding to the prompt log on R?"
 - Received: the noreply email has no real downside for this project. Claude adds the log entries from this folder; I fill in "What I did" and add anything done in a regular chat. Claude still needs my GitHub username, because I gave my sign-in email.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry; my email address left out because the log will be public)
-- What I did:
+- What I did: accepted to use no reply email
 
 ## 2026-12-08 - Prompt 3.2: Put the folder under Git
 - Asked: "One correction: username is css54255, and noreply email is 358503142+css54255@users.noreply.github.com"
 - Received: Claude started Git in this folder and made the first commit on my computer, using the noreply email. Nothing was created on GitHub in this step.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: corrected username, allowed claude to make my first commit
+
+## 2026-12-08 - Prompt 3.2: Push to GitHub
+- Asked: "Created, go ahead"
+- Received: Claude connected this folder to the public repository I created, https://github.com/css54255/buan314-370-project-snyder, and pushed the commits.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
