@@ -206,7 +206,7 @@ Part 4
 - Received: scratch/check_rows.R, which reads the five raw files, prints rows and columns for each (247,284 rows in total), checks them against the provenance record, and opens the first five rows of 2021 in RStudio's viewer. It changes nothing. Claude tested it outside RStudio and the counts matched. Scripts should be run after opening BUAN314_project_snyder.Rproj, so that file paths start from the project folder. The scratch folder is not on GitHub.
 - Problems: none
 - Files changed: scratch/check_rows.R (new, not on GitHub), documentation/prompt_log.md (this entry)
-- What I did: followed up with Claude to make sure I was correct in running test scripts in R, ran the script
+- What I did: followed up with Claude to make sure I was correct in running test scripts in R, ran the script and confirmed that the row counts matched
 
 ## 2026-12-09 - Question about where to work on the project
 - Asked: "follow up question: I have been opening R studio and working in the project on R. Is this correct, or do I need to open it from github?"
@@ -216,4 +216,22 @@ Part 4
 - What I did: got clarification to work on the project in R, had some confusion on if I was using github incorrectly
 
 ## 2026-12-09 - Prompt 4.2: Complete the provenance record
-- Asked: "Row counts match as expected. Let's move onto 4.2"
+- Asked: "Row counts match as expected. Let's move onto 4.2". Claude ran Prompt 4.2 without showing me the wording first (see the correction entry below). I approved this wording afterwards with "Approve and keep": Context = documentation/data_provenance.md has the download facts; the course also requires Source and publisher, Address and date, Version, License and citation, How obtained, File facts, What it covers, Known limits. Ask, Constraints and Verify as in the course instructions.
+- Received: Claude read the publisher's pages (release page, nflverse-data README and license, nflreadr and nflfastR sites and citation pages, the update schedule, the data dictionary) and filled the nine provenance fields, each with a quote or pointer to its source. The nflreadr README shows load_pbp(2021) returning 49,922 rows x 372 columns, the same as my 2021 file; no count is stated for 2022-2025. Suggested citation added in the publisher's form. Three items are marked UNVERIFIED: the original source nflfastR scrapes from, the citation the publisher wants for the data files, and changes in definitions between 2021 and 2025.
+- Problems: the prompt was run before I approved its wording. Also, the Prompt 4.1 commit already included the first lines of this entry, because Claude started it before committing.
+- Files changed: documentation/data_provenance.md, documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-09 - Correction: confirm prompts before running them
+- Asked: "please do not write and submit a prompt without confirming with me first"
+- Received: Claude agreed it ran Prompt 4.2 without first showing me the filled-in prompt, as it had done for 4.1. From now on it will show each course prompt and wait for my approval before running it. The 4.2 results are not committed and can be kept, changed or redone.
+- Problems: Prompt 4.2 was run without my approving its wording.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-09 - Approving Prompt 4.2 after the fact
+- Asked: "Approve and keep"
+- Received: Claude recorded the approved wording in the Prompt 4.2 entry, restored that entry's heading and "Asked" line, which were missing from the log, and committed and pushed the 4.2 work.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry and the 4.2 entry)
+- What I did:
