@@ -1,0 +1,41 @@
+# Raw data: contains player names, so it never goes on GitHub.
+# Run scripts/01_download_data.R to get these files.
+/data/raw/
+
+# R and RStudio temporary files (a saved workspace could hold player names)
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp*
+.Ruserdata
+*.rds.part
+
+# Quick trials
+/scratch/
+
+# Passwords and keys
+.Renviron
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*secret*
+.claude/settings.local.json
+
+# Operating system and temporary clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.bak
+
+# LaTeX build files
+*.aux
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Files over 50 MB: Git cannot ignore by size.
+# Check sizes before each commit and list any large file here.

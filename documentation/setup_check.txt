@@ -1,0 +1,18 @@
+BUAN 314 Project - Software Setup Check
+Checked: 2026-11-19 (Windows 11)
+
+Item                    Installed   Version
+----------------------  ---------   -------------
+Git                     Yes         2.56.1
+R                       Yes         4.6.1
+RStudio                 Yes         2026.08.2+200
+tidyverse (R package)   Yes         2.0.0
+plotly (R package)      Yes         4.12.1
+renv (R package)        Yes         1.3.1   (installed 2026-11-19)
+janitor (R package)     Yes         2.2.1   (installed 2026-11-19)
+
+Notes
+- renv and janitor were installed from CRAN (https://cloud.r-project.org).
+  janitor also needed snakecase 0.11.1, which R installed automatically.
+- R is installed at: C:\Program Files (x86)\R\R-4.6.1
+- All four R packages were checked and load correctly.

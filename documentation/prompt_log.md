@@ -1,0 +1,164 @@
+# Prompt log
+
+Part 1
+2026-11-16
+Asked: Claude to help me identify potential topics involving NFL data, 'Lets start an idea brainstorming chat', 'I would like to do something with NFL data', 'before i pick one, have you read through the assignment, and understand that i need to make sure that this data is available?', 'keep in mind, this should be a study that has not been done. something similar could have been done, but i need to make it unique', 'this is myown project, i will test correlations and things like this. I dont really like the kickoff one though. I might be interested in 4th down decisions and turf and injuries', 'lets come up with some new ideas, not ruling anything out yet'
+Received: 5 different topics involving 4th down decisions, game totals and environment, run vs pass efficiency, draft value, turf and injuries
+What I did: Ensured Claude understood the full scope of the assignment. Was not interested in some topics and recognized that studies have been done on some. Asked for more options and received the topic I will use - 'Life after a takeaway'
+
+Part 0
+2026-11-19
+Asked: Check whether Git and R AND RSTUDIO are installed and report the version of each. Then check whether the packages I will need are installed: FOR R: tidyverse, plotly, renv, janitor. Give me one table: item, installed or not, version.
+Received: Checklist confirming 4 out of 6 requirements installed
+What I did: Allowed Claude to install the remaining necessary packages
+
+Part 1
+2026-11-21 - Descriptive statement
+Asked: Claude to critique draft (prompt 1.4), then revise it
+Received: 6 problems, revised draft: An NFL play caller needs to know the points per drive and touchdown rate for drives that start after a takeaway(interception or fumble), after a turnover on downs, or any other way, compared at the same starting yard line across the 2021-2025 regular seasons. The goal is to find out whether takeaway drives score more than field position alone explains, so he can decide whether post-takeaway drives should be called differently.
+What I did: rewrote it myself over 3 rounds, changed wording to my own, decided to increment in 10 yard bands
+Critiques: 7 to 5 to 2 problems each submission, fixed
+
+2026-11-21 - Predictive statement
+Asked: gave claude my own statement, asked for help with revision
+Received: 5 problems regarding wording, scope (amount of seasons) and vagueness from using "they"
+What I did: made the proper corrections
+original statement: At the first snap of the drive, NFL play caller wants to predict the amount of points they will score on the drive and whether it results in a touchdown after a takeaway based on how the drive started, their starting field position, the score margin, how much time is left in the half, whether they are at home or away, and the pregame point spread.
+Critiques: 5 to 2 to 1 problems each submission, fixed
+
+2026-11-23 - Prescriptive statement
+Gave my prescriptive statement, only thing to change was "deep pass" too vague, changed to pass of 20+ yds
+Critiques: only 1 minor problem, fixed
+
+Part 2
+Context: My three business problem statements are: Descriptive - An NFL play caller, whether it be the head coach or offensive coordinator, needs to know how many points per drive as well as the touchdown rate for drives that start after a takeaway, turnover on downs, or any other way, compared over the 2021-2025 regular seasons for drives within the same 10-yard band of starting field position. The goal is to determine whether drives that start with a takeaway produce more points than what field position explains on its own, so the play caller can decide how aggressively he should call plays after the team's defense produces a takeaway. Predictive - At the first snap of the drive, the NFL play caller wants to predict the points his offense will score on a drive (0-8) and whether it results in a touchdown using drives from the 2021-2025 NFL regular seasons based on how the drive started, his offense's starting field position, the score margin, how much time is left in the half, whether his team is at home or away, and the pregame point spread so he can determine how aggressively he should call plays after the team's defense produces a takeaway. Prescriptive - With these predictions, the play caller must decide how often he should call a deep pass on the first play after a takeaway to maximize his offense's expected points per drive, while keeping the chance of the drive ending in a turnover under 10%. The ideal data set has one row per NFL offensive drive, covers all 32 NFL teams for the 2021-2025 NFL regular season, and includes points scored on each drive plus variables such as how the drive started (takeaway, turnover on downs, other), starting field position,  score margin, time left in the half, home/away, pregame point spread. It needs roughly 500 rows or more, at least three numeric variables, and at least two categorical variables, one of which has two categories or can be reduced to two.
+
+Ask: Search the web for publicly downloadable data sets that fit. Give me up to six in a table: name, original publisher, address of the page you visited, file format, approximate rows and columns, what one row is, period covered, license, and whether a data dictionary exists. Then rank them for my descriptive statement and say in one line what each lacks.
+
+Constraints: List only sources you found in this search, with the address you opened. Write "not stated" wherever the page does not give a row count or a license; do not estimate. Prefer the original publisher. If a candidate is a re-upload on a sharing site, find the original and list that. Exclude simulated or synthetic data.
+
+Verify: For each candidate, tell me the title and publisher name I should see when I open the link, so I can confirm the page exists and matches your description.
+
+2.1 Candidate data sets
+1	nflverse play-by-play (play_by_play_YYYY)	nflverse (nflfastR / nflreadr project)	https://github.com/nflverse/nflverse-data/releases/tag/pbp (assets checked through GitHub's API listing of the same release)	CSV, CSV.gz, Parquet, RDS, QS	Rows: not stated (each yearly CSV for 2021–2025 is about 99–100 MB). Cols: 372 fields in the dictionary	One play	nflfastR README says play-by-play goes back to 1999; files for 2021–2025 are posted	CC-BY-4.0 (repo sidebar)	Yes: https://nflreadr.nflverse.com/articles/dictionary_pbp.html (field list loaded from nflverse.r-universe.dev/nflreadr/data/dictionary_pbp/ndjson)
+2	Games (games.csv)	Lee Sharpe, hosted by nflverse	https://github.com/nflverse/nfldata/blob/master/DATASETS.md	CSV	Rows: not stated. About 30 columns listed	One game	2006 season onward, no preseason	not stated	Yes, the "Games" section of DATASETS.md
+3	NFL Big Data Bowl 2025	The National Football League (on Kaggle)	https://www.kaggle.com/competitions/nfl-big-data-bowl-2025/data	CSV (games, plays, players, player_play, tracking_week_N)	not stated (plays.csv lists about 50 fields)	One play in plays.csv	not stated on the page	"Subject to Competition Rules" (you must sign in and accept them)	Yes, on the Data tab
+4	nflscrapR-data	Ron Yurko (ryurko)	https://github.com/ryurko/nflscrapR-data	CSV	not stated	One play (play_by_play_data) or one game (games_data)	not stated as a range; the README says it was updated weekly "during the 2018 NFL season"	not stated	not stated
+5	NFL Elo (nfl_elo.csv)	FiveThirtyEight	https://github.com/fivethirtyeight/data/tree/master/nfl-elo	CSV
+
+***each of the links were available, choosing to use nflverse play by play
+
+---
+The entries below were written by Claude Code from the session record. "What I did" is left for me to fill in.
+
+## 2026-11-30 - Prompt 2.1: Search for candidate data sets
+- Asked: the prompt pasted above under Part 2
+- Received: five sources, ranked with nflverse play-by-play first (table above)
+- Source 5 details cut off in the table above: one row = one game; 1920 onward; updates stopped June 2023; CC BY 4.0; column table in the README
+- Problems: Claude said nflscrapR-data has one row per play and has drive fields, but the page it read did not confirm either. Pro-Football-Reference and Stathead blocked access, so they were left out.
+- Files changed: none
+- What I did: opened each link and chose NFL verse because it covers all 5 seasons' data that I need
+
+## 2026-11-30 - Early look at the viability scorecard
+- Asked: "Does it pass this?" (with a screenshot of the scorecard), then "can you further explain the privacy and ethics concern?"
+- Received: no fails. Correlation could not be scored yet. Concerns: access (not downloaded yet), granularity (one row is a play, not a drive), privacy (player names in the raw files; NFL terms of use not checked).
+- Problems: Claude named pass_length as the deep pass variable. This was wrong; see the instructions entry below.
+- Files changed: none
+- What I did: Since this is team data, I will remove player names from the data set as they are not needed.
+
+## 2026-12-07 - Download the data
+- Asked: "it looks like the data is there in each of the sources, should i save the ones from the seasons I will be using into a folder?", then "are you able to do this?"
+- Received: a download script, which Claude ran. Five season files, 247,284 rows and 372 columns in total.
+- Problems: Claude had first said downloading the files was not necessary, then changed its advice because the scorecard requires it.
+- Files changed: 01_download_data.R, data/raw (five .rds files)
+- What I did: Re-downloaded each file manually by clicking the file hyperlink and saving it to the repository. Claude suggested .rds files.
+
+## 2026-12-07 - Check the setup against the project instructions
+- Asked: gave Claude the path to the course_docs folder
+- Received: a list of differences between Claude's suggested setup and the required one (scripts/ and data/processed/ folders, required prompt log, one public GitHub repository)
+- Problems: Claude corrected its pass_length mistake. In the 2024 file, 1,284 of 3,416 passes labeled "deep" (38%) were under 20 air yards, so the 20+ definition needs air_yards >= 20.
+- Files changed: none
+- What I did: Ensured the use of "air_yards >= 20" for deep passes
+
+## 2026-12-07 - Revise the problem statements
+- Asked: "before 2.2, what do i need to fix or change with what i have now"; "what should i say rather than momentum is real"; "what do i need to add in my predictive and prescriptive statements"; "regarding the scope, arent we comparing both post takeaway as well as all other drives?"
+- Received: use 10-yard bands throughout; do not claim momentum is proven; add 20+ air yards, scope, turnover definition and value to the prescriptive statement. Claude gave example wording. All drives are used for the descriptive and predictive statements; the prescriptive decision applies only to post-takeaway drives.
+- Also noted: about 10.1% of regular season drives (2,998 of 29,569, before cleaning) are labeled as ending in a turnover, so the 10% limit is close to average.
+- Files changed: proposal_draft.md (edited by me, not Claude)
+- What I did: Since teams tend to turn the ball over on roughly 8% of drives after a takeaway, the 10% allows for more risk without going over the turnover % on an average drive at 11%. 10% was first suggested by Claude, and I agreed.
+
+## 2026-12-07 - Prompt 2.2: Inspect the downloaded files
+- Asked: "Yes, run 2.2", using this version of the prompt, which Claude filled in for my project:
+
+> Context: I downloaded play_by_play_2021.rds through play_by_play_2025.rds from https://github.com/nflverse/nflverse-data/releases/tag/pbp into data/raw. The data dictionary is at https://nflreadr.nflverse.com/articles/dictionary_pbp.html. I am deciding whether they can support the three problem statements in proposal_draft.md.
+>
+> Ask: Using R, read the files and report: number of rows and columns; each column's name, type and share of missing values; the earliest and latest date; the number of distinct values in each categorical column; and five sample rows. State how many variables are numeric, how many are categorical, and which categorical variables have exactly two categories. Tell me what one row represents and test whether the columns that should identify a row are unique. Then map every variable my three statements need to a column in the files, or write "absent."
+>
+> Constraints: Read only. Do not clean, rename, filter or save anything. Do not guess what a column means: quote the data dictionary, or write "undocumented."
+>
+> Verify: Show the row count next to the count stated on the source page. Show the result of the uniqueness test as a number of duplicated identifiers.
+
+- Received: 247,284 rows, 372 columns (207 numeric, 165 text), 0 duplicated identifiers, dates 2021-09-09 to 2026-02-08 including playoffs. All columns are in the data dictionary. Points, touchdown yes/no and deep pass yes/no are absent and must be built from other columns.
+- Problems: one row is a play, not a drive. The source page states no row count. Kickoff rows do not show the real starting field position. air_yards is blank on sacks, so it measures deep passes thrown, not called. Claude showed only the key columns and gave code to view all 372.
+- Files changed: none
+- What I did: I am keeping this data. It is feasible to group plays into drives with code.
+
+
+## 2026-12-07 - Check the 10% turnover limit
+- Asked: "i dont really know why the 10% limit is there. claude suggested this"
+- Received: turnover rates before cleaning: 7.8% after a takeaway (235 of 3,000 drives), 7.6% after a turnover on downs (124 of 1,633), 11.7% for other drives (2,902 of 24,712), 11.1% overall (3,261 of 29,345)
+- Problems: Claude had warned that 10% might be hard to meet, based on all drives instead of post-takeaway drives
+- Files changed: none
+- What I did: see "Revise the problem statements" above
+
+## 2026-12-07 - Prompt 2.3: Screen for correlation
+- Asked: agreed to Claude running Prompt 2.3 on drives built in memory, using only variables known at the first snap, with interceptions and fumbles as takeaways
+- Received: 29,341 regular season drives with an offensive snap. Strongest correlation with points: yards to the end zone, -0.21 (n = 29,341). Strongest with touchdown: yards to the end zone, -0.15 (n = 29,339).
+- Problems: touchdown is below the 0.2 guideline. Claude also tested one other yes/no target, whether the drive scored at all: -0.235 with yards to the end zone (n = 29,339).
+- Files changed: none
+- What I did: Changed the Yes/No from "drive ends in touchdown" to "drive ends in a score" because for touchdowns, the strongest correlation did not meet the 0.2 guideline, but with any score, we got -0.235. Predictive section edited.
+
+
+## 2026-12-07 - Prompt 2.4: Fill in the viability scorecard
+- Asked: "saved both, run 2.4" (Prompt 2.4 from the instructions, using the 2.2 and 2.3 results)
+- Received: 7 pass, 4 concerns (license, granularity, privacy and ethics, room to grow), 0 confirmed fails. Recommendation: go, if the instructor accepts the source under the NFL's terms of use.
+- Problems: the NFL.com terms (updated May 16, 2024) prohibit "systematic retrieval of data" to build a database without written consent. nflverse says its data is "powered/scraped" and that NFL data is governed by its owners' terms. Claude could not tell whether nflverse has consent. Claude had scored license a pass earlier without checking this.
+- Files changed: none
+- What I did: emailed Dr Levkoff to confirm the source was good; approved.
+
+Part 3
+## 2026-12-08 - Prompt 3.1: Organize the project folder
+- Asked, in order:
+  - "I'm starting Part 3 of my BUAN 314 project. Read proposal_draft.md and prompt_notes.md first. The instructions are in the "course_docs FOR PROJECT" folder, one level up from this project folder. I'm using R. My instructor approved the data source and posting my cleaned drive-level data without player names. Keep data/raw off GitHub because it has player names, and use the download script instead. This folder already has files in it, so show me your plan for organizing them before you move anything."
+  - "which one is the prompt log"
+  - "i think i just did it ina  regular chat, gotta find it"
+  - "how do i see the date"
+  - "i actually did pt 1 before 0, should i add part 1 in the prompt log first?"
+  - "I think it is updated now"
+  - "ok uploaded what i was asking, confirm"
+  - "Cole Snyder, Dr Levkoff approved it on 12/8/2026, files are close. Plan approved"
+- Received: a plan for the existing files, then the course folder layout, README, CLAUDE.md, .gitignore and empty documentation tables after I approved it. Claude also pointed out that the log had no entries for Part 0 or brainstorming; I added those myself.
+- Problems: the course's 50 MB rule would not have kept the raw files off GitHub (each is about 17 MB), so data/raw is blocked by name. Git cannot ignore files by size, so large files have to be checked before each commit.
+- Files changed: proposal_draft.md is now documentation/proposal.md (approval line updated); prompt_notes.md is now documentation/prompt_log.md (title and this entry added); setup_check.txt moved to documentation (line with my Windows username removed); 01_download_data.R moved to scripts. New: README.md, CLAUDE.md, .gitignore, docs/index.html, and data_provenance.md, data_audit.md, codebook.md, wrangling_log.md and postmortem.md in documentation.
+- What I did:
+
+## 2026-12-08 - Question about who can write the prompts
+- Asked: "is there anywhere that says claude can not make the prompts?"
+- Received: no rule against it found in the project instructions or the syllabus. The log should say when Claude drafted a prompt, and some parts of the project must be in my own words.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-08 - Prompt 3.2: Questions before connecting to GitHub
+- Asked: "My Github username is [email removed], that repository name is fine, and are there any downsides to using the noreply email? Also, I am confused on whether I should still be adding to the prompt log on R?"
+- Received: the noreply email has no real downside for this project. Claude adds the log entries from this folder; I fill in "What I did" and add anything done in a regular chat. Claude still needs my GitHub username, because I gave my sign-in email.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry; my email address left out because the log will be public)
+- What I did:
+
+## 2026-12-08 - Prompt 3.2: Put the folder under Git
+- Asked: "One correction: username is css54255, and noreply email is 358503142+css54255@users.noreply.github.com"
+- Received: Claude started Git in this folder and made the first commit on my computer, using the noreply email. Nothing was created on GitHub in this step.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
