@@ -147,7 +147,7 @@ Part 3
 - Received: no rule against it found in the project instructions or the syllabus. The log should say when Claude drafted a prompt, and some parts of the project must be in my own words.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: accepted, moved on
+- What I did: accepted, wanted to make sure I was not breaking rules, moved on
 
 ## 2026-12-08 - Prompt 3.2: Questions before connecting to GitHub
 - Asked: "My Github username is [email removed], that repository name is fine, and are there any downsides to using the noreply email? Also, I am confused on whether I should still be adding to the prompt log on R?"
@@ -161,11 +161,26 @@ Part 3
 - Received: Claude started Git in this folder and made the first commit on my computer, using the noreply email. Nothing was created on GitHub in this step.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: corrected username, allowed claude to make my first commit
+- What I did: corrected username, added repository name, description, and followed instructions to create the repositoryallowed claude to make my first commit
 
 ## 2026-12-08 - Prompt 3.2: Push to GitHub
 - Asked: "Created, go ahead"
 - Received: Claude connected this folder to the public repository I created, https://github.com/css54255/buan314-370-project-snyder, and pushed the commits.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: confirmed that the project github link worked, confirmed files and folders were in the repository
+
+
+## 2026-12-08 - Question about the course's standing rules
+- Asked: "Did you see this:" followed by the course's "Project rules" text for CLAUDE.md
+- Received: Claude confirmed CLAUDE.md was made from that text, with R filled in and two rules added about keeping player names off GitHub.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: wanted to double check and make sure the project rules were clear
+
+## 2026-12-08 - Prompt 3.3: End of the work session
+- Asked: Prompt 3.3 from the instructions, as written ("Context: I am finishing for today. Ask: List every file created or changed since the last commit. Check that the wrangling log, codebook and prompt log reflect today's work and fix any gaps. Then commit and push.")
+- Received: one changed file (this log). The wrangling log and codebook are correctly empty because no data were changed today. Every prompt from today has an entry. Claude showed the commit message before committing.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
