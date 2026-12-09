@@ -183,4 +183,37 @@ Part 3
 - Received: one changed file (this log). The wrangling log and codebook are correctly empty because no data were changed today. Every prompt from today has an entry. Claude showed the commit message before committing.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: signed off for the day
+
+Part 4
+## 2026-12-09 - Starting Part 4
+- Asked: "Let's start part 4"
+- Received: a summary of what Part 4 asks for (Prompts 4.1 and 4.2; 4.3 only applies to joins), the addresses to fill into Prompt 4.1, and notes on what is already done. No files other than this log were changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Created new session in Claude code to begin part 4 of the project
+
+
+## 2026-12-09 - Prompt 4.1: Download by script and start the record
+- Asked: "Send as written" (Prompt 4.1 as Claude filled it in above: Context = nflverse play-by-play 2021-2025, landing page https://github.com/nflverse/nflverse-data/releases/tag/pbp, file address https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_YYYY.rds, dictionary https://nflreadr.nflverse.com/articles/dictionary_pbp.html; Ask, Constraints and Verify as in the course instructions)
+- Received: Claude rewrote scripts/01_download_data.R and ran it. The five data files were already in data/raw and their SHA-256 checksums match the ones GitHub lists for the publisher's files, so they were not downloaded again. The data dictionary page was downloaded as data/raw/dictionary_pbp.html. The script wrote the addresses, times, sizes, checksums, rows (247,284 in total) and columns (372 in each file) into documentation/data_provenance.md. A second run downloaded nothing. The publisher's page does not state a row count to compare with.
+- Problems: none
+- Files changed: scripts/01_download_data.R, documentation/data_provenance.md, documentation/prompt_log.md (this entry); data/raw/dictionary_pbp.html added (not on GitHub)
+- What I did: asked Claude to create a script to test that the row count matches the publishers because .rds files cannot open in a spreadsheet
+
+## 2026-12-09 - Script to check the row counts in RStudio
+- Asked: "Please write me a script to check the rows in Rstudio, and tell me what file to use from the repository to run scripts when I am testing something like this"
+- Received: scratch/check_rows.R, which reads the five raw files, prints rows and columns for each (247,284 rows in total), checks them against the provenance record, and opens the first five rows of 2021 in RStudio's viewer. It changes nothing. Claude tested it outside RStudio and the counts matched. Scripts should be run after opening BUAN314_project_snyder.Rproj, so that file paths start from the project folder. The scratch folder is not on GitHub.
+- Problems: none
+- Files changed: scratch/check_rows.R (new, not on GitHub), documentation/prompt_log.md (this entry)
+- What I did: followed up with Claude to make sure I was correct in running test scripts in R, ran the script
+
+## 2026-12-09 - Question about where to work on the project
+- Asked: "follow up question: I have been opening R studio and working in the project on R. Is this correct, or do I need to open it from github?"
+- Received: yes, that is correct. The work happens in the project folder on my computer; GitHub is the online copy that gets updated when changes are committed and pushed. The project name in the top right corner of RStudio shows whether the project is open.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: got clarification to work on the project in R, had some confusion on if I was using github incorrectly
+
+## 2026-12-09 - Prompt 4.2: Complete the provenance record
+- Asked: "Row counts match as expected. Let's move onto 4.2"
