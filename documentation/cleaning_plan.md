@@ -1,6 +1,6 @@
-# Cleaning plan (approved, not carried out yet)
+# Cleaning plan (approved and carried out)
 
-Written 2026-12-10 for Prompt 5.2. No step has been carried out and no data file was saved. Problem numbers refer to `documentation/data_audit.md`.
+Written 2026-12-10 for Prompt 5.2 and carried out the same day by `scripts/03_clean_data.R` (Prompt 5.3); see `documentation/wrangling_log.md`. Problem numbers refer to `documentation/data_audit.md`.
 
 **Decisions:** given by Cole on 2026-12-10. Option A was chosen for all 22 steps.
 
