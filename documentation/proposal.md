@@ -20,7 +20,7 @@ Statement (1-2 sentences, my words): At the first snap of the drive, the NFL pla
 Decision the coach controls: How often to call a deep pass (20+ air yards) on the first play after a takeaway
 Objective (maximize/minimize what): Maximize expected points per post-takeaway drive
 Constraint: Chance of the drive ending in a turnover (lost fumble or interception) stays below 10%
-Scope: One row = one offensive drive that starts after a takeaway; 2021-2025 NFL regular seasons
+Scope: One row = one offensive drive, any start; 2021-2025 NFL regular seasons. The model includes whether the drive started after a takeaway, whether its first play was a deep pass, and the two multiplied together, so drives that did not start after a takeaway also inform the estimate. (Revised 2026-12-09 because deep passes after takeaways are rare: 123 of 2,836 first plays in Part 2. Original scope: one row = one offensive drive that starts after a takeaway; 2021-2025 NFL regular seasons.)
 Statement (1-2 sentences, my words): With these predictions based on drives from the 2021-2025 NFL regular seasons, the play caller must decide how often he should call a deep pass of 20+ air yards on the first play of post-takeaway drives to maximize his offense's expected points per drive, while keeping the chance of the drive ending in a turnover under 10%. This would allow him to determine a 20+ air yard pass rate in his game plan before the game starts.
 
 Part 2
