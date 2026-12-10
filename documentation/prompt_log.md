@@ -348,4 +348,11 @@ Part 4
 - Received: documentation/cleaning_plan.md with 22 steps, each with options, counts, a recommendation and a blank "My decision" column; the problems that need no action; and the expected rows: 247,284 plays to 28,403 drives if I accept every recommendation. No step was carried out and no data file was saved.
 - Problems: the checks found two things the audit had not: one drive number that holds two teams' drives, and two drives whose start label does not match the play before. Both are in the plan (steps 4 and 8).
 - Files changed: documentation/cleaning_plan.md (new), documentation/prompt_log.md (this entry)
+- What I did: reviewed each of the 22 decisions, agreed with Claude for each besides needing clarification on one decision
+
+## 2026-12-10 - Decisions on the cleaning plan
+- Asked: "1. A, 2. A, 3. A, 4. A, 5. A, 6. A, 7. A, 8. A, 9. A - change that in my statement to include special teams because these turnovers still provide a huge momentum swing, 10.  A, 11. A, 12. A, 13. A, 14. I need further clarification, because this data is specifically for the offensive playcaller. If the defense scored on the turnover, it does not mean much to the study. 15. A, 16. A, 17. A, 18. A, 19. A, 20. A, 21. A, 22. A"
+- Received: 21 decisions recorded in documentation/cleaning_plan.md; step 14 left blank. In documentation/proposal.md, "after the team's defense produces a takeaway" now says "after the team's defense or special teams produces a takeaway" in the descriptive and predictive statements, which both used the phrase. Claude explained step 14 in the chat. No data were changed.
+- Problems: step 14 (what counts as a drive ending in a turnover) is still open, so Prompt 5.3 cannot be filled in yet.
+- Files changed: documentation/cleaning_plan.md, documentation/proposal.md, documentation/prompt_log.md (this entry)
 - What I did:
