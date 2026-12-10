@@ -306,3 +306,25 @@ Part 4
 - Problems: a log entry was lost a second time, most likely because an open editor copy of the log was saved over a newer one.
 - Files changed: documentation/prompt_log.md (restored entry and this entry)
 - What I did: re-entered overwritten copy for 'what I did' in scope question line, commited changes for the day
+
+## 2026-12-10 - Question: join or append before Part 5
+- Asked: "just to confirm before moving to pt 5 - we do not need to do a join or append? since there are 5 files, i was expecting that we might have to"
+- Received: no join, but yes to an append: the five season files have to be stacked into one table as the first step of Part 5. A read-only check found the same 372 columns in the same order with the same types in all five files, no game in more than one file, no repeated plays (game_id + play_id), and 247,284 rows expected after stacking. Nothing was stacked or saved yet.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: did not read ahead to part 5, figured an append was necessary, but was not sure if that would be covered in the join instructions from part 4
+
+## 2026-12-10 - No separate prompt for the append
+- Asked: "not if it will get taken care of in part 5"
+- Received: Claude checked the Part 5 instructions and confirmed where the append fits. No separate append prompt was drafted and no data were changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: declined append since it is covered in part 5
+
+
+## 2026-12-10 - Prompt 5.1: Audit before touching anything
+- Asked: "Run as written" (Prompt 5.1 as drafted by Claude and shown to me: "Context: The raw data are in data/raw with their data dictionary. One row should be one play, identified by game_id and play_id together. The data are five season files (2021-2025) with the same 372 columns. Stack them in memory and audit them as one table; I expect 247,284 rows. Ask: Profile every column and save the result as documentation/data_audit.md: type, share missing, number of distinct values; for numeric columns the minimum, median, mean and maximum; for categorical columns the most common values and their counts. Then list every problem you see, with counts: duplicated identifiers, impossible or implausible values, categories spelled more than one way, dates outside the stated period (2021-2025 NFL seasons, which run into the following January and February), columns stored as the wrong type, and columns the data dictionary does not explain. Also count regular season and postseason plays, since my project uses only the regular season. Constraints: Report only. Fix nothing, drop nothing, save no new data file. Do the audit in a numbered script, scripts/02_audit_data.R, that only reads the raw files. data_audit.md goes on GitHub, so for columns holding player names, player IDs or play descriptions, report only type, share missing and number of distinct values, and never show their contents. Verify: For each problem, show three example rows so I can see it for myself. Identify rows by game_id and play_id, and show only the columns involved, with no player names or IDs.")
+- Received: scripts/02_audit_data.R and documentation/data_audit.md: 247,284 rows, all 372 columns profiled, 33 problems listed with counts and example rows, and 235,933 regular season and 11,351 postseason rows counted. No repeated game_id + play_id. The raw files have the same checksums as before. Claude also withheld jersey numbers and head coaches' names, which the prompt did not ask for.
+- Problems: the first version of the report described the `weather` problem incorrectly; Claude corrected the script and ran it again. Fewer than three example rows exist for problem 3 (1 row) and problem 14 (2 rows). Problem 23 lists example categories instead of example rows.
+- Files changed: scripts/02_audit_data.R (new), documentation/data_audit.md, documentation/prompt_log.md (this entry)
+- What I did:
