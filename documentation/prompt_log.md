@@ -284,11 +284,25 @@ Part 4
 - Received: the Scope line of the Prescriptive section in documentation/proposal.md now uses all drives, with takeaway start, deep first pass and the two multiplied together. The reason and the original scope are noted on the same line. My statement was not changed.
 - Problems: none
 - Files changed: documentation/proposal.md (Prescriptive scope line), documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: accepted the revised scope line of the prescriptive statement section in the proposal.md file
+
+## 2026-12-09 - Question: how the wider deep-pass scope affects the project
+- Asked: "with widening the scope for deep passes, how will this affect the project?"
+- Received: an explanation, part by part. Descriptive and predictive parts are unaffected. Part 5 needs first-play variables for every drive. Part 8 adds an interaction term. Claude also corrected its earlier description of Option 1: the post-takeaway difference is still estimated mainly from the 123 post-takeaway deep passes; what improves is everything else in the model. No files changed except this log.
+- Problems: Claude's earlier description of Option 1 overstated what it fixes; corrected in this answer. This entry was missing from the log (most likely overwritten by an open editor copy) and was restored at the end of the day.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: ensured that this changed scope would have a negative effect on the project
 
 ## 2026-12-09 - Approved wording for the last two provenance fields
 - Asked: "I approve the wording of the other 2 unverified provenance fields"
 - Received: documentation/data_provenance.md now says the original source of the plays is not stated by the publisher (with the pages I checked), and item (7) of Known limits summarizes the nflfastR changelog corrections by version, notes that all five files were built with nflfastR 6.0.0.9002, and that the changelog does not say whether that version includes the newest drive fixes. No field is marked UNVERIFIED. Part 4 checkpoint: the download script and checksums reproduce the raw files; the 2021 row count matches the publisher's (49,922 x 372) and the record explains that no count is stated for 2022-2025; no join was needed. Claude committed and pushed the Part 4 work.
 - Problems: none
 - Files changed: documentation/data_provenance.md, documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: accepted the wording from Claude for the unverified provenance fields, all provenance fields now are verified
+
+## 2026-12-09 - End of the work session
+- Asked: Prompt for the end of the session, as I pasted it ("Context: I am finishing for today. Ask: List every file created or changed since the last commit. Check that the wrangling log, codebook and prompt log reflect today's work and fix any gaps. Then commit and push. Constraints: Show me the commit message before you commit. It must say what changed and why, in a sentence a classmate would understand. Verify: Tell me the date and message of the latest commit on GitHub, and three bullet points on where to pick up next time.")
+- Received: one changed file since the last commit (this log). The wrangling log and codebook are correctly empty because no rows or columns of the data were changed today. One gap was fixed: the entry for my question about the wider deep-pass scope was missing and was restored. Claude showed the commit message before committing.
+- Problems: a log entry was lost a second time, most likely because an open editor copy of the log was saved over a newer one.
+- Files changed: documentation/prompt_log.md (restored entry and this entry)
+- What I did: re-entered overwritten copy for 'what I did' in scope question line, commited changes for the day
