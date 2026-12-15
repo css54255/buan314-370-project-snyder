@@ -538,46 +538,53 @@ Part 6
 - Received: three alternative explanations, each with one check: (A) the score and clock when the drive starts, (B) few comparison drives in the bands closest to the end zone, (C) "other" mixes kickoff and punt drives. Claude also listed four phrases of mine that claim more than the table shows. No check was run.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: reviewed the alternative explanations with Claude's plans to test these explanations.
 
 ## 2026-12-15 - Checks A, B and C on my main finding
 - Asked: "Yes, run all three"
 - Received: three new tables in output/tables (09_check_a, 09_check_b and 09_check_c), made by scripts/06_explore.R. Same-band points gaps: (A) against turnover on downs, 0.364 in the fourth quarter and 0.048 in the rest of the game, compared with 0.466 overall; (B) without the two closest bands, 0.477 against turnover on downs and -0.035 against other; (C) 0.051 against kickoff drives and -0.228 against punt drives. The new gaps were recomputed outside R and match, and the 25 earlier tables did not change.
 - Problems: some comparisons lose bands or rest on few drives, mainly the tied-score comparison with turnover on downs (181 drives; 103 takeaway drives with nothing to compare to).
 - Files changed: scripts/06_explore.R, output/tables (3 new CSV files), documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Reviewed and interpreted the findings from Claude's tests on alternative explanations
 
 ## 2026-12-15 - Help with the wording of row 9
 - Asked: "when revising row 9, how should i state these findings? having trouble with the wording"
 - Received: a four-part outline with sentence starters, the numbers that go in each part, and words to avoid. I write the final sentences. No files changed except this log.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Asked Claude to help facilitate the findings from its tests, updated this row in eda_plan.md
 
 ## 2026-12-15 - Suggestions on my revised row 9
 - Asked: "updated, let me know your suggestions for editing"
 - Received: the revised sentence is accurate. Claude suggested two wording changes and two additions: the fourth quarter result from check A, and a closing sentence that answers my main question, which Claude left for me to write. Claude did not change the file.
 - Problems: none
 - Files changed: documentation/eda_plan.md (my row 9), documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Asked Claude to review the changes to verify logic and wording
 
 ## 2026-12-15 - Final review of row 9, and draft of Prompt 6.4
 - Asked: "please review, tell me if i am missing anything"
 - Received: row 9 is complete and its numbers match the tables. Claude fixed one typing error ("essentiall") and suggested two optional wording changes. Claude then drafted Prompt 6.4 with the blanks filled in and its additions marked, shown in the chat for my review. The prompt was not run.
 - Problems: none
 - Files changed: documentation/eda_plan.md (my row 9, one spelling fix), documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Made additional changes to the eda_plan.md file as advised by Claude
 
 ## 2026-12-15 - Check of my last changes to row 9
 - Asked: "please check the changes i made in eda_plan before we continue to 6.4"
 - Received: both changes are correct and nothing else in the plan changed. The plan was committed. Prompt 6.4 is still waiting for my approval.
 - Problems: none
 - Files changed: documentation/eda_plan.md (my row 9), documentation/prompt_log.md (this entry)
+- What I did: Got clearance from Claude that I filled in the information correctly
+
+## 2026-12-15 - Shortlist of findings for the figures
+- Asked: "Suggest a shortlist"
+- Received: six suggested findings with a chart form for each (sub-questions 5, 6, 7 and 9, check A, and the correlation heat map), and two alternates (3 and 10). I make the final choice. No files changed except this log.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
 
-## 2026-12-15 - Prompt 6.4: Build the correlation matrix
-- Asked: "Run as written" (Prompt 6.4 as drafted by Claude and shown to me: "Context: The processed data and codebook are complete. My numeric target is points. My yes-or-no target is any_score, coded 1 for drives that ended in a touchdown or field goal by the offense and 0 otherwise. Ask: Add to the exploration script the correlation matrix of every numeric variable in the processed data, including my yes-or-no target and any other two-category variable coded 0 and 1. Save it in output/tables. Draw it as a heat map with the value printed in each cell and save that in output/figures. Then list the pairs with a correlation of 0.2 or more in absolute value, strongest first. Name the files correlation_matrix.csv and correlation_heatmap.png. In the list, mark pairs that are related by definition, such as points and any_score. Constraints: Use the codebook labels on the heat map and a color scale centered on zero, so positive and negative are told apart. Record in the codebook how each 0 and 1 variable is coded. State the number of rows used. No causal wording. The codebook is written by scripts/04_write_codebook.R, so make any codebook change there and rerun it. Do not change the processed data. Verify: Compare this matrix with the one from Prompt 2.3. List any correlation that changed by more than 0.05 after cleaning, and the cleaning step responsible. The 2.3 matrix was not saved, so rebuild it from the raw files in the scratch folder, and confirm it gives the values in my prompt log (-0.21 for points and -0.235 for any score, both with yards to the end zone) before comparing.")
-- Received: the correlation matrix of 15 variables (28,403 drives), a heat map, and a list of 13 pairs at 0.2 or more, 8 of them related by definition. Yards to the end zone correlates -0.223 with points and -0.253 with any score. The codebook notes now say what 1 and 0 mean for all 6 yes/no variables. The rebuilt 2.3 data gave the logged values (29,341 drives; -0.21 and -0.235). No correlation changed by more than 0.05 after cleaning; the largest change was 0.040 (takeaway with yards to the end zone, -0.398 to -0.438). All 29 data tests pass.
+## 2026-12-15 - Six findings chosen, and help with the Think about it question
+- Asked: "Use these six, not ready to move onto part 7 yet. also, not really sure what to say for the think about it question"
+- Received: the six findings for the Part 7 figures are settled: (1) starting position by group, box plots; (2) points by yards to the end zone, scatter plot; (3) overall and same-band gap, dumbbell chart; (4) points by group within bands, line chart; (5) the gap against turnover on downs by quarter, dot plot; (6) the correlation heat map. Claude explained the Think about it question and gave hints for each part; I write the answer. Part 7 has not been started.
 - Problems: none
-- Files changed: scripts/06_explore.R, scripts/04_write_codebook.R, documentation/codebook.md, output/tables (correlation_matrix.csv and correlation_pairs.csv, new), output/figures/correlation_heatmap.png (new), documentation/prompt_log.md (this entry)
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
