@@ -397,18 +397,32 @@ Part 4
 - Received: scripts/04_write_codebook.R and a rewritten documentation/codebook.md. 21 codebook rows for 21 columns. No variable has a value outside its allowed values; the checks also cover rules between variables (for example, `any_score` is 1 exactly when points are above 0). No missing values. A table lists the 15 `start_detail` labels the publisher does not define, with a blank "Meaning" column for me.
 - Problems: a test with planted bad values showed that one check misbehaved when the starting position was 0; Claude fixed it and the test then caught every planted error. The dictionary describes `game_id` as a ten-digit number, which does not match the values; noted in the codebook.
 - Files changed: scripts/04_write_codebook.R (new), documentation/codebook.md, documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Read through the suggested codebook entries and determined everything Claude generated was satisfactory
 
 ## 2026-12-14 - My meanings for the start_detail labels
 - Asked: my meaning for each of the 15 `start_detail` labels (two marked "not sure what this means"), and "let me know if you have any suggested changes"
 - Received: Claude checked each meaning against the play before the drive. The play text shows that BLOCKED_FG,_DOWNS and BLOCKED_PUNT,_DOWNS are blocked kicks recovered by the kicking team short of a first down (13 and 10 drives). Claude suggested changes to 10 of the meanings, mainly to say which team ended up with the ball. Only counts were printed from the play text, no names. No files changed except this log; the codebook waits for my approval.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Gave Claude definitions for start_detail section of the codebook, asked for clarification on 2 of the labels, agreed with the suggested changes Claude gave for each of the meanings
 
 ## 2026-12-14 - Approved meanings for the start_detail labels
 - Asked: "Use as written"
 - Received: the 15 meanings Claude suggested are now in scripts/04_write_codebook.R and in the table at the end of documentation/codebook.md. The codebook was rebuilt: 21 rows for 21 columns, no value outside its allowed values, and nothing marked UNDOCUMENTED.
 - Problems: none
 - Files changed: scripts/04_write_codebook.R, documentation/codebook.md, documentation/prompt_log.md (this entry)
+- What I did: Allowed Claude to edit and add my Claude-edited meanings into the codebook, confirmed that everything was entered correctly
+
+## 2026-12-14 - Draft of Prompt 5.5 for my review
+- Asked: "Yes, draft 5.5"
+- Received: Prompt 5.5 from the course instructions with the blanks filled in and Claude's additions marked, shown in the chat for my review. The prompt was not run and no files other than this log were changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-14 - Prompt 5.5: Write tests that guard the data
+- Asked: "Run as written" (Prompt 5.5 as drafted by Claude and shown to me: "Context: The processed data and codebook are complete. Ask: Write a validation script that stops with a clear message if any of these is false: the identifier is unique; the row count equals 28,403; every numeric variable lies inside its codebook range; every categorical variable takes only its codebook values; the row accounting from the wrangling log adds up. Run it. Also test that no value is missing, that the three start groups have 2,922, 1,426 and 24,055 drives, that no value in the processed file matches a player or coach name, player ID or play description from the raw files, and that the raw files still have the checksums in documentation/data_provenance.md. Name the script scripts/05_validate_data.R. The identifier is game_id and drive_number together. Constraints: The script only checks; it changes nothing. If a test fails, report it and do not adjust the test to make it pass. Read the ranges and allowed values from documentation/codebook.md, and the row counts from documentation/wrangling_log.md, instead of typing them into the script. Verify: Show the list of tests with pass or fail beside each one. Then run the script once on a temporary copy of the data with a few deliberate errors, and show that the tests catch them. Do not change the real file.")
+- Received: scripts/05_validate_data.R with 29 tests; all 29 pass on data/processed/drives.csv. On a temporary copy with 9 planted errors (outside the project folder), 16 tests failed and every planted error was caught. The real file was not changed.
+- Problems: the first attempt to make the temporary copy crashed R and made no file; it worked when the same code was saved as a script file. The tests were not changed after either run, apart from writing "1 row" instead of "1 rows" in the messages.
+- Files changed: scripts/05_validate_data.R (new), documentation/prompt_log.md (this entry)
 - What I did:
