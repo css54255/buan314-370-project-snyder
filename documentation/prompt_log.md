@@ -439,11 +439,33 @@ Part 4
 - Received: Part 12 (slides and recording) is dropped from the plan, and the time estimate for what is left is now about 18 to 25 hours. Claude listed the places in README.md and CLAUDE.md that still mention the slides or recording; they were not changed.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: informed Claude of the changes in project requirements
 
 ## 2026-12-15 - Leave the presentation mentions as they are
 - Asked: "Leave them"
 - Received: README.md and CLAUDE.md keep their mentions of the slides and recording. Only this log was committed.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: Left everything as is for now
+
+Part 6
+## 2026-12-15 - Draft of Prompt 6.1 for my review
+- Asked: "Lets move onto part 6"
+- Received: Prompt 6.1 from the course instructions with the blank filled in and Claude's additions marked, shown in the chat for my review. The prompt was not run and no files other than this log were changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-15 - Question: does Claude need the project instructions
+- Asked: "do you need me to upload the project html?"
+- Received: no; Claude had already found and read the instructions in the "course_docs FOR PROJECT" folder next to this project.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-15 - Prompt 6.1: Draft the exploration plan
+- Asked: "Run as written" (Prompt 6.1 as drafted by Claude and shown to me: "Context: My descriptive problem statement is: 'An NFL play caller, whether it be the head coach or offensive coordinator, needs to know how many points per drive as well as the touchdown rate for drives that start after a takeaway, turnover on downs, or any other way, compared over the 2021-2025 regular seasons for drives within the same 10-yard band of starting field position. The goal is to determine whether drives that start with a takeaway produce more points than what field position explains on its own, so the play caller can decide how aggressively he should call plays after the team's defense or special teams produces a takeaway.' The processed data and codebook are in this project (data/processed/drives.csv and documentation/codebook.md). Ask: Propose 10 to 12 sub-questions that together answer the statement. Save them as a table in documentation/eda_plan.md with these columns: sub-question, variables involved, the summary or comparison that would answer it, the chart form that would show it, 'what I expect' and 'what I found.' Number the sub-questions, because the tables in Prompt 6.2 are named by number. Include one that compares the results with and without special teams takeaways. Constraints: Every sub-question must trace to words in my problem statement. Cover one-variable, two-variable and three-variable questions, and time or place if available. Include at least one numeric-by-numeric, one numeric-by-category and one category-by-category comparison, and one sub-question on unusual values. Use only variables in the codebook. Run no analysis. Leave the last two columns blank. Verify: For each sub-question, name the part of the problem statement it serves. Also show which of the course's coverage requirements each one meets.")
+- Received: documentation/eda_plan.md with 12 numbered sub-questions, the last two columns blank, and a second table tying each one to words in my statement and to a coverage requirement. No analysis was run.
+- Problems: the processed data can identify only the muffed kicks (82 drives) as special teams takeaways. Fumbles lost on kick and punt returns have the same label as other fumbles, so sub-question 11 cannot leave them out without a new variable from the raw files.
+- Files changed: documentation/eda_plan.md (new), documentation/prompt_log.md (this entry and the one above)
 - What I did:
