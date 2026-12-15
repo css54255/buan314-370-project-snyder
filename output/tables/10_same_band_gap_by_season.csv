@@ -1,0 +1,21 @@
+"NFL season","Outcome","Takeaway compared with","Unit of the gap","Takeaway drives","Comparison drives","Takeaway average","Comparison average","Overall gap","Same-band gap","Bands compared","Takeaway drives in bands with no comparison","Bands compared with fewer than 30 drives in either group"
+2021,"Points the offense scored on the drive","Turnover on downs","points",598,293,3.057,2.338,0.719,0.073,9,36,5
+2022,"Points the offense scored on the drive","Turnover on downs","points",596,284,2.779,1.549,1.229,0.74,10,0,6
+2023,"Points the offense scored on the drive","Turnover on downs","points",620,287,2.698,1.871,0.827,0.601,10,0,5
+2024,"Points the offense scored on the drive","Turnover on downs","points",570,260,3.082,2.35,0.732,0.295,10,0,4
+2025,"Points the offense scored on the drive","Turnover on downs","points",538,302,3.16,1.944,1.216,0.837,9,26,5
+2021,"Points the offense scored on the drive","Other","points",598,4808,3.057,1.968,1.088,0.001,10,0,4
+2022,"Points the offense scored on the drive","Other","points",596,4843,2.779,1.906,0.872,-0.041,10,0,3
+2023,"Points the offense scored on the drive","Other","points",620,4921,2.698,1.842,0.856,-0.616,10,0,3
+2024,"Points the offense scored on the drive","Other","points",570,4800,3.082,2.005,1.077,0.101,10,0,3
+2025,"Points the offense scored on the drive","Other","points",538,4683,3.16,2.072,1.087,0.008,10,0,4
+2021,"Drive ended in the offense's touchdown","Turnover on downs","percentage points",598,293,32.943,26.621,6.322,-0.433,9,36,5
+2022,"Drive ended in the offense's touchdown","Turnover on downs","percentage points",596,284,29.027,15.493,13.534,9.064,10,0,6
+2023,"Drive ended in the offense's touchdown","Turnover on downs","percentage points",620,287,28.548,18.815,9.733,8.701,10,0,5
+2024,"Drive ended in the offense's touchdown","Turnover on downs","percentage points",570,260,34.211,24.231,9.98,4.766,10,0,4
+2025,"Drive ended in the offense's touchdown","Turnover on downs","percentage points",538,302,34.387,19.205,15.181,13.58,9,26,5
+2021,"Drive ended in the offense's touchdown","Other","percentage points",598,4808,32.943,22.338,10.605,-2.48,10,0,4
+2022,"Drive ended in the offense's touchdown","Other","percentage points",596,4843,29.027,21.144,7.883,-0.678,10,0,3
+2023,"Drive ended in the offense's touchdown","Other","percentage points",620,4921,28.548,20.199,8.349,-9.131,10,0,3
+2024,"Drive ended in the offense's touchdown","Other","percentage points",570,4800,34.211,22.208,12.002,-0.185,10,0,3
+2025,"Drive ended in the offense's touchdown","Other","percentage points",538,4683,34.387,23.062,11.324,-0.304,10,0,4

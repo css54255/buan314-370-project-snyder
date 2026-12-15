@@ -1,0 +1,4 @@
+"How the drive started, in three groups","Variable","Drives","Mean","Median","Standard deviation","First quartile","Third quartile","Minimum","Maximum","Fewer than 30 drives"
+"Takeaway","Yards to the opponent's end zone at the start of the drive",2922,50.601,50,25.217,30,72,1,99,"No"
+"Turnover on downs","Yards to the opponent's end zone at the start of the drive",1426,63.202,62,21.221,48,79.75,3,99,"No"
+"Other","Yards to the opponent's end zone at the start of the drive",24055,73.673,75,11.028,70,80,1,99,"No"

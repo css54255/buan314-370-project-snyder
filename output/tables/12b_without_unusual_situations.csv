@@ -1,0 +1,17 @@
+"Drives included","Outcome","Takeaway compared with","Unit of the gap","Takeaway drives","Comparison drives","Takeaway average","Comparison average","Overall gap","Same-band gap","Bands compared","Takeaway drives in bands with no comparison","Bands compared with fewer than 30 drives in either group"
+"All drives","Points the offense scored on the drive","Turnover on downs","points",2922,1426,2.948,2.006,0.942,0.466,10,0,2
+"Without: Margin above 21 points either way","Points the offense scored on the drive","Turnover on downs","points",2749,1264,2.964,2.074,0.89,0.427,10,0,2
+"Without: Under 120 seconds left in the half or overtime","Points the offense scored on the drive","Turnover on downs","points",2609,1241,3.048,2.148,0.9,0.382,10,0,2
+"Without: Either one","Points the offense scored on the drive","Turnover on downs","points",2450,1097,3.069,2.225,0.844,0.333,10,0,2
+"All drives","Points the offense scored on the drive","Other","points",2922,24055,2.948,1.958,0.99,-0.102,10,0,1
+"Without: Margin above 21 points either way","Points the offense scored on the drive","Other","points",2749,22904,2.964,1.975,0.989,-0.1,10,0,2
+"Without: Under 120 seconds left in the half or overtime","Points the offense scored on the drive","Other","points",2609,21873,3.048,2.042,1.005,-0.132,10,0,2
+"Without: Either one","Points the offense scored on the drive","Other","points",2450,20828,3.069,2.059,1.01,-0.131,10,0,2
+"All drives","Drive ended in the offense's touchdown","Turnover on downs","percentage points",2922,1426,31.725,20.827,10.897,6.743,10,0,2
+"Without: Margin above 21 points either way","Drive ended in the offense's touchdown","Turnover on downs","percentage points",2749,1264,31.611,21.44,10.172,6.042,10,0,2
+"Without: Under 120 seconds left in the half or overtime","Drive ended in the offense's touchdown","Turnover on downs","percentage points",2609,1241,33.308,22.724,10.584,5.131,10,0,2
+"Without: Either one","Drive ended in the offense's touchdown","Turnover on downs","percentage points",2450,1097,33.265,23.519,9.747,4.175,10,0,2
+"All drives","Drive ended in the offense's touchdown","Other","percentage points",2922,24055,31.725,21.775,9.95,-2.271,10,0,1
+"Without: Margin above 21 points either way","Drive ended in the offense's touchdown","Other","percentage points",2749,22904,31.611,21.822,9.79,-2.376,10,0,2
+"Without: Under 120 seconds left in the half or overtime","Drive ended in the offense's touchdown","Other","percentage points",2609,21873,33.308,23.12,10.188,-2.774,10,0,2
+"Without: Either one","Drive ended in the offense's touchdown","Other","percentage points",2450,20828,33.265,23.156,10.109,-2.851,10,0,2

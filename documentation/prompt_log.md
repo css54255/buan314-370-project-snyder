@@ -482,11 +482,18 @@ Part 6
 - Received: all 12 rows are filled in. Claude pointed out four that are unclear or do not match their sub-question (2, 7, 9 and 12) and one spelling error (6). Claude did not change my wording or say whether any expectation is likely to be right.
 - Problems: none
 - Files changed: documentation/eda_plan.md (my expectations), documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: answered my expectations for each of the questions in eda_plan.md, asked Claude to verify that everything I said made sense
 
 ## 2026-12-15 - Second check of my expectations, and draft of Prompt 6.2
 - Asked: "fixed these rows, please check them again"
 - Received: all 12 expectations are clear and match their sub-questions. Claude updated the plan's status line and committed the plan before any results were computed. Claude then drafted Prompt 6.2 with its additions marked, shown in the chat for my review. The prompt was not run.
 - Problems: none
 - Files changed: documentation/eda_plan.md (my expectations, status line), documentation/prompt_log.md (this entry)
+- What I did: Made the necessary changes and asked Claude to verify
+
+## 2026-12-15 - Prompt 6.2: Compute the answers
+- Asked: "Run as written" (Prompt 6.2 as drafted by Claude and shown to me: "Context: documentation/eda_plan.md holds my approved sub-questions and my expectations. The processed data are in data/processed/drives.csv and the variable labels are in documentation/codebook.md. Ask: Write the exploration script. For each sub-question it computes the summary table that answers it and saves the table in output/tables under a name that matches the sub-question number. Run it and show me each table. Name the script scripts/06_explore.R and save the tables as CSV files. If a sub-question needs more than one table, add a letter to its number (for example 05a and 05b). Constraints: Numbers only; no interpretation and no charts yet. Show the count behind every mean, median and percentage. Flag any group with fewer than 30 rows. Use the variable labels from the codebook in the table headings. For the same-band gaps, use the definition in the plan, and say so if a band has no drives to compare with. Do not change the processed data, and leave 'What I found' blank for me. Verify: For two tables of my choosing, show me how to recompute one cell by filtering the processed data in a spreadsheet. Use tables 4 and 7. Also confirm that the group counts add up to 28,403 drives wherever a table covers all drives.")
+- Received: scripts/06_explore.R and 25 tables in output/tables, numbered by sub-question. The counts add up to 28,403 in all 13 tables checked. A sample of cells from tables 4, 7, 9, 10, 11 and 12 was recomputed outside R and matches. The processed data did not change.
+- Problems: Claude's first check outside R gave slightly different gaps for takeaway against other, because it misread 23 drives whose start label contains a comma. The script was right, and the corrected check matches. In the season table, the 1 to 10 yard band has no turnover on downs drives in 2021 and 2025 (36 and 26 takeaway drives could not be compared).
+- Files changed: scripts/06_explore.R (new), output/tables (25 new CSV files), documentation/prompt_log.md (this entry)
 - What I did:
