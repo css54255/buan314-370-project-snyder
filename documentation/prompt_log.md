@@ -432,4 +432,18 @@ Part 4
 - Received: one changed file since the last commit (this log, with my 5.5 note). The wrangling log needed nothing (no data changed today) and the codebook was already current (rebuilt from its script with no change). Claude showed the commit message before committing.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: Looked over the work completed and signed off for the day
+
+## 2026-12-15 - The presentation is no longer part of the assignment
+- Asked: "quick update: the presentation part is no longer a part of the assignment"
+- Received: Part 12 (slides and recording) is dropped from the plan, and the time estimate for what is left is now about 18 to 25 hours. Claude listed the places in README.md and CLAUDE.md that still mention the slides or recording; they were not changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-15 - Leave the presentation mentions as they are
+- Asked: "Leave them"
+- Received: README.md and CLAUDE.md keep their mentions of the slides and recording. Only this log was committed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
