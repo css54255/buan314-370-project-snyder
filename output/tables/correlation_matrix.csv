@@ -1,0 +1,16 @@
+"Variable","Points the offense scored on the drive","Drive ended in a touchdown or field goal by the offense","Drive ended in the offense's touchdown","Drive ended with the offense losing the ball on an interception or fumble","Yards to the opponent's end zone at the start of the drive","Drive started after a takeaway","Offense's score minus defense's score at the start of the drive","Pregame point spread from the offense's side","Offense is the home team","First counted play was a pass thrown 20 or more air yards","Seconds left in the half at the start of the drive","Quarter at the start of the drive","Drive number within the game","Week of the regular season","NFL season"
+"Points the offense scored on the drive",1,0.9041,0.9256,-0.2592,-0.2226,0.1048,0.0217,0.1128,0.0334,0.0394,0.0689,-0.0306,-0.0442,2e-04,0.0141
+"Drive ended in a touchdown or field goal by the offense",0.9041,1,0.6817,-0.2867,-0.2534,0.1228,0.0502,0.1055,0.0311,0.0328,0.0579,-0.0383,-0.0491,-6e-04,0.0181
+"Drive ended in the offense's touchdown",0.9256,0.6817,1,-0.1954,-0.1604,0.0725,-0.0073,0.1007,0.0294,0.039,0.0671,-0.0171,-0.0314,8e-04,0.0079
+"Drive ended with the offense losing the ball on an interception or fumble",-0.2592,-0.2867,-0.1954,1,0.0564,-0.0343,-0.086,-0.0374,-0.0104,0.0267,-0.0314,0.0393,0.0385,4e-04,-0.0125
+"Yards to the opponent's end zone at the start of the drive",-0.2226,-0.2534,-0.1604,0.0564,1,-0.4384,-0.108,-0.0358,-0.0095,0.0056,0.0476,-0.0459,-0.0626,-0.0186,-0.0494
+"Drive started after a takeaway",0.1048,0.1228,0.0725,-0.0343,-0.4384,1,0.1466,0.0264,0.0078,-0.0128,-0.0616,0.0339,0.0568,-0.0023,-0.0083
+"Offense's score minus defense's score at the start of the drive",0.0217,0.0502,-0.0073,-0.086,-0.108,0.1466,1,0.3477,0.101,-0.0157,0.0276,-0.018,-0.0185,-0.0014,0
+"Pregame point spread from the offense's side",0.1128,0.1055,0.1007,-0.0374,-0.0358,0.0264,0.3477,1,0.261,0.0168,0.0074,-9e-04,-9e-04,-0.0018,0.0016
+"Offense is the home team",0.0334,0.0311,0.0294,-0.0104,-0.0095,0.0078,0.101,0.261,1,-0.005,0.0027,-0.0023,-0.0017,-9e-04,0.002
+"First counted play was a pass thrown 20 or more air yards",0.0394,0.0328,0.039,0.0267,0.0056,-0.0128,-0.0157,0.0168,-0.005,1,-0.0499,0.0151,0.0235,-0.0088,0.0021
+"Seconds left in the half at the start of the drive",0.0689,0.0579,0.0671,-0.0314,0.0476,-0.0616,0.0276,0.0074,0.0027,-0.0499,1,-0.3746,-0.4485,0.0018,-0.0038
+"Quarter at the start of the drive",-0.0306,-0.0383,-0.0171,0.0393,-0.0459,0.0339,-0.018,-9e-04,-0.0023,0.0151,-0.3746,1,0.9212,-7e-04,-5e-04
+"Drive number within the game",-0.0442,-0.0491,-0.0314,0.0385,-0.0626,0.0568,-0.0185,-9e-04,-0.0017,0.0235,-0.4485,0.9212,1,-0.0022,-0.018
+"Week of the regular season",2e-04,-6e-04,8e-04,4e-04,-0.0186,-0.0023,-0.0014,-0.0018,-9e-04,-0.0088,0.0018,-7e-04,-0.0022,1,-1e-04
+"NFL season",0.0141,0.0181,0.0079,-0.0125,-0.0494,-0.0083,0,0.0016,0.002,0.0021,-0.0038,-5e-04,-0.018,-1e-04,1

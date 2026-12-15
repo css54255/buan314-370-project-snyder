@@ -13,7 +13,9 @@
 # drives cannot be compared; it is left out and the drives lost are reported.
 #
 # Usage (project folder as working directory): Rscript scripts/06_explore.R
-# Packages used: none beyond base R.
+# Also saves the correlation matrix (Prompt 6.4) in output/tables and its heat map
+# in output/figures.
+# Package used: ggplot2, for the heat map (already installed).
 
 drives <- read.csv("data/processed/drives.csv", stringsAsFactors = FALSE)
 out_dir <- "output/tables"
@@ -291,6 +293,70 @@ check_c <- gaps_for(list("All other drives" = everything,
                     "Other drives included")
 check_c <- check_c[check_c[["Takeaway compared with"]] == "Other", ]
 save_table(check_c, "09", "check_c_other_by_kind", "Check C: takeaway against each kind of other drive")
+
+# ---- Correlation matrix (Prompt 6.4) ----------------------------------------
+# Every numeric variable in the processed data, including the six yes/no
+# variables coded 0 and 1. Outcomes first, then what is known at the start.
+cor_vars <- c("points", "any_score", "touchdown", "turnover", "yards_to_end_zone", "after_takeaway",
+              "score_margin", "spread_offense", "home_offense", "first_play_deep",
+              "half_seconds_left", "quarter", "drive_number", "week", "season")
+is_number <- names(drives)[vapply(drives, is.numeric, TRUE)]
+stopifnot(setequal(cor_vars, setdiff(is_number, "td_pct")), !anyNA(drives[cor_vars]))
+cor_labels <- vapply(cor_vars, lab, "")
+m <- cor(drives[cor_vars])
+dimnames(m) <- list(cor_labels, cor_labels)
+write.csv(data.frame(Variable = cor_labels, r(m, 4), check.names = FALSE),
+          file.path(out_dir, "correlation_matrix.csv"), row.names = FALSE)
+saved <- c(saved, "correlation_matrix.csv")
+
+# Pairs at 0.2 or more in absolute value, strongest first. Pairs that are
+# related by how the variables are defined are marked.
+by_definition <- function(a, b) {
+  pair <- c(a, b)
+  if (all(pair %in% c("points", "any_score", "touchdown"))) return("Yes: measures of the same result")
+  if ("turnover" %in% pair && any(c("points", "any_score", "touchdown") %in% pair))
+    return("Yes: a drive that ends in a score cannot end in a turnover")
+  if (all(pair %in% c("half_seconds_left", "quarter", "drive_number"))) return("Yes: both follow the game clock")
+  "No"
+}
+p <- which(lower.tri(m) & abs(m) >= 0.2, arr.ind = TRUE)
+pairs <- data.frame(cor_labels[p[, "col"]], cor_labels[p[, "row"]], r(m[p]), nrow(drives),
+                    mapply(by_definition, cor_vars[p[, "col"]], cor_vars[p[, "row"]]))
+names(pairs) <- c("First variable", "Second variable", "Correlation", "Drives", "Related by definition")
+pairs <- pairs[order(-abs(m[p])), ]
+write.csv(pairs, file.path(out_dir, "correlation_pairs.csv"), row.names = FALSE)
+saved <- c(saved, "correlation_pairs.csv")
+cat("\n==== Pairs with a correlation of 0.2 or more in absolute value\n")
+print(pairs, row.names = FALSE, right = FALSE)
+
+# Heat map. Rows carry the full label and a number; columns carry the number.
+# Each pair appears once (the matrix is symmetric).
+library(ggplot2)
+k <- length(cor_vars)
+wrapped <- vapply(cor_labels, function(s) paste(strwrap(s, 44), collapse = "\n"), "")
+cells <- expand.grid(row = seq_len(k), col = seq_len(k))
+cells <- cells[cells$row >= cells$col, ]
+cells$value <- m[cbind(cells$row, cells$col)]
+cells$text <- sub("^-0\\.00$", "0.00", sprintf("%.2f", cells$value))
+heat <- ggplot(cells, aes(col, row, fill = value)) +
+  geom_tile(color = "white", linewidth = 0.8) +
+  geom_text(aes(label = text, color = abs(value) > 0.55), size = 2.9) +
+  scale_fill_gradient2(low = "#b3302f", mid = "#efefef", high = "#1c5cab", midpoint = 0,
+                       limits = c(-1, 1), breaks = c(-1, -0.5, 0, 0.5, 1), name = "Correlation") +
+  scale_color_manual(values = c("FALSE" = "#222222", "TRUE" = "white"), guide = "none") +
+  scale_x_continuous(breaks = seq_len(k), labels = seq_len(k), expand = c(0, 0)) +
+  scale_y_reverse(breaks = seq_len(k), labels = sprintf("%s  (%d)", wrapped, seq_len(k)), expand = c(0, 0)) +
+  coord_fixed() +
+  labs(title = "Correlations between the numeric variables",
+       subtitle = sprintf("%s drives, 2021-2025 regular seasons. Column numbers match the row numbers.\nYes/no variables are coded 1 = yes, 0 = no.",
+                          format(nrow(drives), big.mark = ",")),
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(panel.grid = element_blank(), plot.title.position = "plot",
+        plot.title = element_text(face = "bold", size = 13), axis.text = element_text(color = "#222222"),
+        axis.text.y = element_text(lineheight = 0.9), legend.position = "inside",
+        legend.position.inside = c(0.82, 0.78), plot.background = element_rect(fill = "white", color = NA))
+ggsave("output/figures/correlation_heatmap.png", heat, width = 10, height = 7.6, dpi = 300)
 
 # ---- Check that the counts add up -------------------------------------------
 N <- nrow(drives)

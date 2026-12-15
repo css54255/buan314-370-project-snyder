@@ -168,6 +168,19 @@ v <- list(
        ok = function(x) yes_no(x))
 )
 
+# How each yes/no variable is coded (Prompt 6.4); added to its notes
+coding <- c(
+  after_takeaway  = "1 = the drive started after a takeaway, 0 = it started any other way, including after a turnover on downs",
+  home_offense    = "1 = the offense is the home team, 0 = the offense is the away team",
+  touchdown       = "1 = the drive ended in a touchdown by the offense, 0 = it did not",
+  any_score       = "1 = the drive ended in a touchdown or field goal by the offense, 0 = it did not",
+  turnover        = "1 = the drive ended with an interception or lost fumble by the offense, 0 = it did not",
+  first_play_deep = "1 = the first counted play was a pass thrown 20 or more air yards, 0 = it was not"
+)
+is_yes_no <- vapply(v, function(e) e$type == "Yes/no", TRUE)
+if (!setequal(names(coding), vapply(v[is_yes_no], `[[`, "", "name"))) stop("Every yes/no variable needs its coding.")
+v[is_yes_no] <- lapply(v[is_yes_no], function(e) { e$def <- paste0("Coding: ", coding[[e$name]], ". ", e$def); e })
+
 # ---- Check every variable against its allowed values ------------------------
 if (!identical(vapply(v, `[[`, "", "name"), names(drives))) stop("The variable list does not match the file's columns.")
 check <- do.call(rbind, lapply(v, function(e) {
