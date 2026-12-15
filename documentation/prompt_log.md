@@ -546,3 +546,24 @@ Part 6
 - Problems: some comparisons lose bands or rest on few drives, mainly the tied-score comparison with turnover on downs (181 drives; 103 takeaway drives with nothing to compare to).
 - Files changed: scripts/06_explore.R, output/tables (3 new CSV files), documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-15 - Help with the wording of row 9
+- Asked: "when revising row 9, how should i state these findings? having trouble with the wording"
+- Received: a four-part outline with sentence starters, the numbers that go in each part, and words to avoid. I write the final sentences. No files changed except this log.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-15 - Suggestions on my revised row 9
+- Asked: "updated, let me know your suggestions for editing"
+- Received: the revised sentence is accurate. Claude suggested two wording changes and two additions: the fourth quarter result from check A, and a closing sentence that answers my main question, which Claude left for me to write. Claude did not change the file.
+- Problems: none
+- Files changed: documentation/eda_plan.md (my row 9), documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-15 - Final review of row 9, and draft of Prompt 6.4
+- Asked: "please review, tell me if i am missing anything"
+- Received: row 9 is complete and its numbers match the tables. Claude fixed one typing error ("essentiall") and suggested two optional wording changes. Claude then drafted Prompt 6.4 with the blanks filled in and its additions marked, shown in the chat for my review. The prompt was not run.
+- Problems: none
+- Files changed: documentation/eda_plan.md (my row 9, one spelling fix), documentation/prompt_log.md (this entry)
+- What I did:
