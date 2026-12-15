@@ -1,0 +1,25 @@
+"Drives included","Outcome","Takeaway compared with","Unit of the gap","Takeaway drives","Comparison drives","Takeaway average","Comparison average","Overall gap","Same-band gap","Bands compared","Takeaway drives in bands with no comparison","Bands compared with fewer than 30 drives in either group"
+"All drives","Points the offense scored on the drive","Turnover on downs","points",2922,1426,2.948,2.006,0.942,0.466,10,0,2
+"Offense starts behind","Points the offense scored on the drive","Turnover on downs","points",819,297,2.922,1.785,1.137,0.459,9,35,4
+"Score tied","Points the offense scored on the drive","Turnover on downs","points",507,181,3.144,2.387,0.757,-0.588,8,103,5
+"Offense starts ahead","Points the offense scored on the drive","Turnover on downs","points",1596,948,2.899,2.002,0.897,0.542,10,0,2
+"Fourth quarter","Points the offense scored on the drive","Turnover on downs","points",846,683,2.331,1.633,0.698,0.364,10,0,2
+"Rest of the game, with overtime","Points the offense scored on the drive","Turnover on downs","points",2076,743,3.199,2.349,0.851,0.048,9,102,2
+"All drives","Points the offense scored on the drive","Other","points",2922,24055,2.948,1.958,0.99,-0.102,10,0,1
+"Offense starts behind","Points the offense scored on the drive","Other","points",819,11916,2.922,1.964,0.958,-0.128,10,0,3
+"Score tied","Points the offense scored on the drive","Other","points",507,4771,3.144,1.975,1.169,-0.25,10,0,4
+"Offense starts ahead","Points the offense scored on the drive","Other","points",1596,7368,2.899,1.936,0.963,-0.04,10,0,3
+"Fourth quarter","Points the offense scored on the drive","Other","points",846,5493,2.331,1.787,0.544,-0.243,10,0,3
+"Rest of the game, with overtime","Points the offense scored on the drive","Other","points",2076,18562,3.199,2.008,1.192,-0.02,10,0,2
+"All drives","Drive ended in the offense's touchdown","Turnover on downs","percentage points",2922,1426,31.725,20.827,10.897,6.743,10,0,2
+"Offense starts behind","Drive ended in the offense's touchdown","Turnover on downs","percentage points",819,297,32.234,19.865,12.369,3.86,9,35,4
+"Score tied","Drive ended in the offense's touchdown","Turnover on downs","percentage points",507,181,31.755,25.967,5.789,-12.601,8,103,5
+"Offense starts ahead","Drive ended in the offense's touchdown","Turnover on downs","percentage points",1596,948,31.454,20.148,11.306,8.339,10,0,2
+"Fourth quarter","Drive ended in the offense's touchdown","Turnover on downs","percentage points",846,683,24.586,16.398,8.188,5.059,10,0,2
+"Rest of the game, with overtime","Drive ended in the offense's touchdown","Turnover on downs","percentage points",2076,743,34.634,24.899,9.735,1.872,9,102,2
+"All drives","Drive ended in the offense's touchdown","Other","percentage points",2922,24055,31.725,21.775,9.95,-2.271,10,0,1
+"Offense starts behind","Drive ended in the offense's touchdown","Other","percentage points",819,11916,32.234,22.499,9.735,-2.984,10,0,3
+"Score tied","Drive ended in the offense's touchdown","Other","percentage points",507,4771,31.755,21.463,10.292,-6.353,10,0,4
+"Offense starts ahead","Drive ended in the offense's touchdown","Other","percentage points",1596,7368,31.454,20.806,10.647,0.277,10,0,3
+"Fourth quarter","Drive ended in the offense's touchdown","Other","percentage points",846,5493,24.586,20.754,3.833,-5.335,10,0,3
+"Rest of the game, with overtime","Drive ended in the offense's touchdown","Other","percentage points",2076,18562,34.634,22.077,12.557,-0.771,10,0,2

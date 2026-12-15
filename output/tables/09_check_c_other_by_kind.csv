@@ -1,0 +1,9 @@
+"Other drives included","Outcome","Takeaway compared with","Unit of the gap","Takeaway drives","Comparison drives","Takeaway average","Comparison average","Overall gap","Same-band gap","Bands compared","Takeaway drives in bands with no comparison","Bands compared with fewer than 30 drives in either group"
+"All other drives","Points the offense scored on the drive","Other","points",2922,24055,2.948,1.958,0.99,-0.102,10,0,1
+"Kickoff drives only","Points the offense scored on the drive","Other","points",2922,13195,2.948,1.986,0.962,0.051,10,0,3
+"Punt drives only","Points the offense scored on the drive","Other","points",2922,10167,2.948,1.888,1.06,-0.228,9,141,1
+"Remaining other drives (missed or blocked kicks, onside kicks)","Points the offense scored on the drive","Other","points",2922,693,2.948,2.44,0.508,0.19,10,0,7
+"All other drives","Drive ended in the offense's touchdown","Other","percentage points",2922,24055,31.725,21.775,9.95,-2.271,10,0,1
+"Kickoff drives only","Drive ended in the offense's touchdown","Other","percentage points",2922,13195,31.725,22.19,9.535,-0.515,10,0,3
+"Punt drives only","Drive ended in the offense's touchdown","Other","percentage points",2922,10167,31.725,20.891,10.834,-4.023,9,141,1
+"Remaining other drives (missed or blocked kicks, onside kicks)","Drive ended in the offense's touchdown","Other","percentage points",2922,693,31.725,26.84,4.885,3.571,10,0,7

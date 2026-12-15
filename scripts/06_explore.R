@@ -1,6 +1,7 @@
 # 06_explore.R
 # Computes the summary tables that answer the 12 sub-questions in
-# documentation/eda_plan.md (Prompt 6.2) and saves them in output/tables.
+# documentation/eda_plan.md (Prompt 6.2) and saves them in output/tables. Also runs
+# three checks on sub-question 9 (Prompt 6.3), saved as 09_check_a, _b and _c.
 # Table names start with the sub-question number: 07a, 07b and 07c answer 7.
 #
 # It reads data/processed/drives.csv and never changes it.
@@ -255,6 +256,41 @@ t12b <- rbind(cbind("Drives included" = "All drives", gap_rows(drives)),
                 cbind("Drives included" = paste("Without:", k), gap_rows(drives[!situations[[k]], ])))))
 t12b <- t12b[order(t12b$Outcome != lab("points"), t12b[["Takeaway compared with"]] != "Turnover on downs"), ]
 save_table(t12b, "12b", "without_unusual_situations", "Results with and without unusual starting situations")
+
+# ---- Checks on sub-question 9 (Prompt 6.3) ----------------------------------
+# Each check recomputes the gaps on part of the data, to see whether another
+# explanation accounts for the result in table 09.
+gaps_for <- function(parts, head) {
+  x <- do.call(rbind, lapply(names(parts), function(k) cbind(k, gap_rows(drives[parts[[k]], ]))))
+  names(x)[1] <- head
+  x[order(x$Outcome != lab("points"), x[["Takeaway compared with"]] != "Turnover on downs"), ]
+}
+everything <- rep(TRUE, nrow(drives))
+
+# A. The score and the clock when the drive starts
+check_a <- gaps_for(list("All drives" = everything,
+                         "Offense starts behind" = drives$score_margin < 0,
+                         "Score tied" = drives$score_margin == 0,
+                         "Offense starts ahead" = drives$score_margin > 0,
+                         "Fourth quarter" = drives$quarter == 4,
+                         "Rest of the game, with overtime" = drives$quarter != 4), "Drives included")
+save_table(check_a, "09", "check_a_score_and_clock", "Check A: gaps by score and by quarter")
+
+# B. Without the two bands closest to the end zone
+check_b <- gaps_for(list("All drives" = everything,
+                         "Without bands 1 to 10 and 11 to 20" = drives$yards_to_end_zone > 20), "Drives included")
+save_table(check_b, "09", "check_b_without_closest_bands", "Check B: gaps without the two closest bands")
+
+# C. "Other" split by how the offense got the ball
+not_other <- drives$start_type != "other"
+kick <- drives$start_detail == "KICKOFF"; punt <- drives$start_detail == "PUNT"
+check_c <- gaps_for(list("All other drives" = everything,
+                         "Kickoff drives only" = not_other | kick,
+                         "Punt drives only" = not_other | punt,
+                         "Remaining other drives (missed or blocked kicks, onside kicks)" = not_other | !(kick | punt)),
+                    "Other drives included")
+check_c <- check_c[check_c[["Takeaway compared with"]] == "Other", ]
+save_table(check_c, "09", "check_c_other_by_kind", "Check C: takeaway against each kind of other drive")
 
 # ---- Check that the counts add up -------------------------------------------
 N <- nrow(drives)

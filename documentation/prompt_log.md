@@ -539,3 +539,10 @@ Part 6
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-15 - Checks A, B and C on my main finding
+- Asked: "Yes, run all three"
+- Received: three new tables in output/tables (09_check_a, 09_check_b and 09_check_c), made by scripts/06_explore.R. Same-band points gaps: (A) against turnover on downs, 0.364 in the fourth quarter and 0.048 in the rest of the game, compared with 0.466 overall; (B) without the two closest bands, 0.477 against turnover on downs and -0.035 against other; (C) 0.051 against kickoff drives and -0.228 against punt drives. The new gaps were recomputed outside R and match, and the 25 earlier tables did not change.
+- Problems: some comparisons lose bands or rest on few drives, mainly the tied-score comparison with turnover on downs (181 drives; 103 takeaway drives with nothing to compare to).
+- Files changed: scripts/06_explore.R, output/tables (3 new CSV files), documentation/prompt_log.md (this entry)
+- What I did:
