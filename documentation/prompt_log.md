@@ -398,3 +398,17 @@ Part 4
 - Problems: a test with planted bad values showed that one check misbehaved when the starting position was 0; Claude fixed it and the test then caught every planted error. The dictionary describes `game_id` as a ten-digit number, which does not match the values; noted in the codebook.
 - Files changed: scripts/04_write_codebook.R (new), documentation/codebook.md, documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-14 - My meanings for the start_detail labels
+- Asked: my meaning for each of the 15 `start_detail` labels (two marked "not sure what this means"), and "let me know if you have any suggested changes"
+- Received: Claude checked each meaning against the play before the drive. The play text shows that BLOCKED_FG,_DOWNS and BLOCKED_PUNT,_DOWNS are blocked kicks recovered by the kicking team short of a first down (13 and 10 drives). Claude suggested changes to 10 of the meanings, mainly to say which team ended up with the ball. Only counts were printed from the play text, no names. No files changed except this log; the codebook waits for my approval.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-14 - Approved meanings for the start_detail labels
+- Asked: "Use as written"
+- Received: the 15 meanings Claude suggested are now in scripts/04_write_codebook.R and in the table at the end of documentation/codebook.md. The codebook was rebuilt: 21 rows for 21 columns, no value outside its allowed values, and nothing marked UNDOCUMENTED.
+- Problems: none
+- Files changed: scripts/04_write_codebook.R, documentation/codebook.md, documentation/prompt_log.md (this entry)
+- What I did:

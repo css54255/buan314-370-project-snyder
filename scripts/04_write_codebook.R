@@ -39,6 +39,28 @@ start_labels <- c("BLOCKED_FG", "BLOCKED_FG,_DOWNS", "BLOCKED_PUNT", "BLOCKED_PU
                   "INTERCEPTION", "KICKOFF", "MISSED_FG", "MUFFED_FG", "MUFFED_KICKOFF", "MUFFED_PUNT",
                   "ONSIDE_KICK", "OWN_KICKOFF", "PUNT")
 takeaway_labels <- c("INTERCEPTION", "FUMBLE", "MUFFED_PUNT", "MUFFED_KICKOFF", "MUFFED_FG")
+
+# Meanings of the start labels, written and approved by Cole on 2026-12-14
+# ("this team" = the offense on the drive; "the other team" = the team that had the ball before).
+# The publisher's dictionary does not define them. The two "_DOWNS" meanings were checked against the play text.
+start_meanings <- c(
+  "BLOCKED_FG"          = "The other team's field goal try was blocked and this team recovered it",
+  "BLOCKED_FG,_DOWNS"   = "The other team's field goal try was blocked; they recovered it short of a first down, so this team got the ball on downs",
+  "BLOCKED_PUNT"        = "The other team's punt was blocked and this team recovered it",
+  "BLOCKED_PUNT,_DOWNS" = "The other team's punt was blocked; they recovered it short of a first down, so this team got the ball on downs",
+  "DOWNS"               = "The other team ran a fourth-down play that did not gain a first down or score, so this team got the ball where the play ended",
+  "FUMBLE"              = "A player on the other team lost a fumble and this team recovered it, including fumbles on kick, punt and interception returns",
+  "INTERCEPTION"        = "A pass by the other team was caught by a player on this team",
+  "KICKOFF"             = "The other team kicked off to this team at the start of a half or overtime, or after a touchdown, field goal or safety",
+  "MISSED_FG"           = "The other team's field goal try missed and this team took over",
+  "MUFFED_FG"           = "This team tried a field goal; the other team touched or fumbled the loose ball and this team recovered it",
+  "MUFFED_KICKOFF"      = "This team kicked off; the other team muffed the kick and this team recovered it",
+  "MUFFED_PUNT"         = "This team punted; the other team muffed the punt and this team recovered it",
+  "ONSIDE_KICK"         = "This team kicked an onside kick and recovered it",
+  "OWN_KICKOFF"         = "This team kicked off normally and recovered the ball after the other team failed to take possession",
+  "PUNT"                = "The other team punted and this team received the ball"
+)
+if (!setequal(names(start_meanings), start_labels)) stop("Every start label needs exactly one meaning.")
 bands <- paste(c(1, 11, 21, 31, 41, 51, 61, 71, 81, 91), "to", c(10, 20, 30, 40, 50, 60, 70, 80, 90, 99))
 whole <- function(x) !is.na(x) & x == round(x)
 yes_no <- function(x) x %in% c(0, 1)
@@ -76,9 +98,9 @@ v <- list(
        ok = function(x) x == ifelse(drives$start_detail %in% takeaway_labels, "takeaway",
                                     ifelse(drives$start_detail == "DOWNS", "turnover_on_downs", "other"))),
   list(name = "start_detail", label = "How the offense got the ball (publisher's label)", type = "Category", units = "none",
-       allowed = paste(start_labels, collapse = "; "), allowed_from = "Labels in the raw files; their meanings are UNDOCUMENTED (see below)",
+       allowed = paste(start_labels, collapse = "; "), allowed_from = "Labels in the raw files; meanings written by Cole, see the table below",
        from = "`drive_start_transition`", how = "2 labels corrected (step 8)",
-       def = paste(quote_dict("drive_start_transition"), "The dictionary does not define the individual labels."),
+       def = paste(quote_dict("drive_start_transition"), "The dictionary does not define the individual labels; their meanings are in the table below the codebook."),
        ok = function(x) x %in% start_labels),
   list(name = "after_takeaway", label = "Drive started after a takeaway", type = "Yes/no", units = "none",
        allowed = "0 = no, 1 = yes", allowed_from = "Cleaning plan, step 9", from = "`drive_start_transition`",
@@ -166,9 +188,10 @@ rows <- vapply(seq_along(v), function(i) {
 }, "")
 
 counts <- table(factor(drives$start_detail, levels = start_labels))
-undocumented <- sprintf("| %s | %s | %s |  |", start_labels, num(as.integer(counts)),
-                        ifelse(start_labels %in% takeaway_labels, "takeaway",
-                               ifelse(start_labels == "DOWNS", "turnover_on_downs", "other")))
+label_rows <- sprintf("| %s | %s | %s | %s |", start_labels, num(as.integer(counts)),
+                      ifelse(start_labels %in% takeaway_labels, "takeaway",
+                             ifelse(start_labels == "DOWNS", "turnover_on_downs", "other")),
+                      start_meanings[start_labels])
 
 out <- c(
   "# Codebook", "",
@@ -179,9 +202,9 @@ out <- c(
   "- **Missing and Observed:** computed from the processed file.", "",
   "| Name | Label | Type | Units | Allowed values | Missing | From | Transformation | Notes |",
   "|---|---|---|---|---|---|---|---|---|", rows, "",
-  "## Categories of `start_detail` that the publisher does not define", "",
-  "The dictionary defines the column (\"String indicating how the offense got the ball.\") but none of its labels. Meanings are UNDOCUMENTED until Cole writes them.", "",
-  "| Label | Drives | Group in `start_type` | Meaning (Cole) |", "|---|---|---|---|", undocumented
+  "## Meanings of the `start_detail` labels", "",
+  "The dictionary defines the column (\"String indicating how the offense got the ball.\") but none of its labels, so Cole wrote the meanings below (approved 2026-12-14) after they were checked against the play before each drive. \"This team\" is the offense on the drive; \"the other team\" had the ball before.", "",
+  "| Label | Drives | Group in `start_type` | Meaning |", "|---|---|---|---|", label_rows
 )
 con <- file("documentation/codebook.md", open = "w", encoding = "UTF-8")
 writeLines(out, con)

@@ -15,7 +15,7 @@ One row per variable in `data/processed/drives.csv` (28,403 drives, 21 variables
 | `offense` | Team with the ball | Category | none | The 32 team abbreviations used in the raw files (Raw files (`home_team`, `away_team`)) | 0% | `posteam` | Renamed | Dictionary, `posteam`: "String abbreviation for the team with possession." Observed: 32 distinct values. |
 | `defense` | Team on defense | Category | none | The 32 team abbreviations; never the same as `offense` (Raw files (`home_team`, `away_team`)) | 0% | `defteam` | Renamed | Dictionary, `defteam`: "String abbreviation for the team on defense." Observed: 32 distinct values. |
 | `start_type` | How the drive started, in three groups | Category | none | takeaway; turnover_on_downs; other (Cleaning plan, steps 9 and 10) | 0% | `drive_start_transition` | Labels grouped (steps 9 and 10): takeaway = INTERCEPTION, FUMBLE, MUFFED_PUNT, MUFFED_KICKOFF, MUFFED_FG; turnover_on_downs = DOWNS; other = all other labels | Defined in the cleaning plan, steps 9 and 10. Takeaways include special teams. Observed: 3 distinct values. |
-| `start_detail` | How the offense got the ball (publisher's label) | Category | none | BLOCKED_FG; BLOCKED_FG,_DOWNS; BLOCKED_PUNT; BLOCKED_PUNT,_DOWNS; DOWNS; FUMBLE; INTERCEPTION; KICKOFF; MISSED_FG; MUFFED_FG; MUFFED_KICKOFF; MUFFED_PUNT; ONSIDE_KICK; OWN_KICKOFF; PUNT (Labels in the raw files; their meanings are UNDOCUMENTED (see below)) | 0% | `drive_start_transition` | 2 labels corrected (step 8) | Dictionary, `drive_start_transition`: "String indicating how the offense got the ball." The dictionary does not define the individual labels. Observed: 15 distinct values. |
+| `start_detail` | How the offense got the ball (publisher's label) | Category | none | BLOCKED_FG; BLOCKED_FG,_DOWNS; BLOCKED_PUNT; BLOCKED_PUNT,_DOWNS; DOWNS; FUMBLE; INTERCEPTION; KICKOFF; MISSED_FG; MUFFED_FG; MUFFED_KICKOFF; MUFFED_PUNT; ONSIDE_KICK; OWN_KICKOFF; PUNT (Labels in the raw files; meanings written by Cole, see the table below) | 0% | `drive_start_transition` | 2 labels corrected (step 8) | Dictionary, `drive_start_transition`: "String indicating how the offense got the ball." The dictionary does not define the individual labels; their meanings are in the table below the codebook. Observed: 15 distinct values. |
 | `after_takeaway` | Drive started after a takeaway | Yes/no | none | 0 = no, 1 = yes (Cleaning plan, step 9) | 0% | `drive_start_transition` | 1 when `start_type` is takeaway (step 9) | Defined in the cleaning plan, step 9. Observed: 0 to 1. |
 | `yards_to_end_zone` | Yards to the opponent's end zone at the start of the drive | Whole number | Yards | 1 to 99 (Rules: the ball is between the goal lines) | 0% | `yardline_100` | Value on the first offensive row, before any penalty (step 11) | Dictionary, `yardline_100`: "Numeric distance in the number of yards from the opponent's endzone for the posteam." Observed: 1 to 99. |
 | `field_band` | 10-yard band of the starting position | Ordered category | Yards to the end zone | 1 to 10; 11 to 20; 21 to 30; 31 to 40; 41 to 50; 51 to 60; 61 to 70; 71 to 80; 81 to 90; 91 to 99 (Cleaning plan, step 11 (written "1 to 10" so Excel does not read it as a date)) | 0% | `yardline_100` | `yards_to_end_zone` grouped in tens (step 11) | Defined in the cleaning plan, step 11. The CSV stores it as text, so set the order when reading it. Observed: 10 distinct values. |
@@ -30,24 +30,24 @@ One row per variable in `data/processed/drives.csv` (28,403 drives, 21 variables
 | `turnover` | Drive ended with the offense losing the ball on an interception or fumble | Yes/no | none | 0 = no, 1 = yes; never 1 together with `touchdown` (Cleaning plan, step 14) | 0% | `interception`, `fumble_lost`, `touchdown`, `td_team` | Built from the plays (step 14) | Defined in the cleaning plan, step 14. Includes turnovers returned for a touchdown; turnovers on downs are not included. Observed: 0 to 1. |
 | `first_play_deep` | First counted play was a pass thrown 20 or more air yards | Yes/no | none | 0 = no, 1 = yes (Cleaning plan, steps 15 and 16) | 0% | `play_type`, `air_yards` | Built from the first play that counted (steps 15 and 16) | Defined in the cleaning plan, steps 15 and 16. Means thrown, not called: first-play sacks have no air yards and are 0. Dictionary, `air_yards`: "Numeric value for distance in yards perpendicular to the line of scrimmage at where the targeted receiver either caught or didn't catch the ball." Observed: 0 to 1. |
 
-## Categories of `start_detail` that the publisher does not define
+## Meanings of the `start_detail` labels
 
-The dictionary defines the column ("String indicating how the offense got the ball.") but none of its labels. Meanings are UNDOCUMENTED until Cole writes them.
+The dictionary defines the column ("String indicating how the offense got the ball.") but none of its labels, so Cole wrote the meanings below (approved 2026-12-14) after they were checked against the play before each drive. "This team" is the offense on the drive; "the other team" had the ball before.
 
-| Label | Drives | Group in `start_type` | Meaning (Cole) |
+| Label | Drives | Group in `start_type` | Meaning |
 |---|---|---|---|
-| BLOCKED_FG | 25 | other |  |
-| BLOCKED_FG,_DOWNS | 13 | other |  |
-| BLOCKED_PUNT | 20 | other |  |
-| BLOCKED_PUNT,_DOWNS | 10 | other |  |
-| DOWNS | 1,426 | turnover_on_downs |  |
-| FUMBLE | 1,141 | takeaway |  |
-| INTERCEPTION | 1,699 | takeaway |  |
-| KICKOFF | 13,195 | other |  |
-| MISSED_FG | 602 | other |  |
-| MUFFED_FG | 1 | takeaway |  |
-| MUFFED_KICKOFF | 2 | takeaway |  |
-| MUFFED_PUNT | 79 | takeaway |  |
-| ONSIDE_KICK | 22 | other |  |
-| OWN_KICKOFF | 1 | other |  |
-| PUNT | 10,167 | other |  |
+| BLOCKED_FG | 25 | other | The other team's field goal try was blocked and this team recovered it |
+| BLOCKED_FG,_DOWNS | 13 | other | The other team's field goal try was blocked; they recovered it short of a first down, so this team got the ball on downs |
+| BLOCKED_PUNT | 20 | other | The other team's punt was blocked and this team recovered it |
+| BLOCKED_PUNT,_DOWNS | 10 | other | The other team's punt was blocked; they recovered it short of a first down, so this team got the ball on downs |
+| DOWNS | 1,426 | turnover_on_downs | The other team ran a fourth-down play that did not gain a first down or score, so this team got the ball where the play ended |
+| FUMBLE | 1,141 | takeaway | A player on the other team lost a fumble and this team recovered it, including fumbles on kick, punt and interception returns |
+| INTERCEPTION | 1,699 | takeaway | A pass by the other team was caught by a player on this team |
+| KICKOFF | 13,195 | other | The other team kicked off to this team at the start of a half or overtime, or after a touchdown, field goal or safety |
+| MISSED_FG | 602 | other | The other team's field goal try missed and this team took over |
+| MUFFED_FG | 1 | takeaway | This team tried a field goal; the other team touched or fumbled the loose ball and this team recovered it |
+| MUFFED_KICKOFF | 2 | takeaway | This team kicked off; the other team muffed the kick and this team recovered it |
+| MUFFED_PUNT | 79 | takeaway | This team punted; the other team muffed the punt and this team recovered it |
+| ONSIDE_KICK | 22 | other | This team kicked an onside kick and recovered it |
+| OWN_KICKOFF | 1 | other | This team kicked off normally and recovered the ball after the other team failed to take possession |
+| PUNT | 10,167 | other | The other team punted and this team received the ball |
