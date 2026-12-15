@@ -518,3 +518,17 @@ Part 6
 - Problems: the rows still do not say how each result compares with what I expected.
 - Files changed: documentation/eda_plan.md, documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-15 - Review of my comparisons with what I expected
+- Asked: "updated eda_plan.md, please review"
+- Received: 11 of the 12 rows are consistent with the tables. Claude pointed out that row 9 needs another look: against other drives the same-band gap is negative, so it changed direction instead of only narrowing; the near-end-zone explanation does not match the bands against other; and plays per drive are not in the data. Claude did not change my wording.
+- Problems: none
+- Files changed: documentation/eda_plan.md (my comparisons), documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-15 - Second review of row 9, and draft of Prompt 6.3
+- Asked: "please review again"
+- Received: row 9 now matches the tables, so all 12 rows are done and the plan was committed. Claude drafted Prompt 6.3 with my row 9 interpretation copied in and its additions marked, shown in the chat for my review. The prompt was not run.
+- Problems: none
+- Files changed: documentation/eda_plan.md (my row 9 interpretation), documentation/prompt_log.md (this entry)
+- What I did:
