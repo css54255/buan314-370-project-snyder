@@ -376,4 +376,25 @@ Part 4
 - Received: the wrangling log (22 steps) and prompt log were complete. One gap was fixed: the codebook was empty although 21 variables were created today, so Claude wrote a first version. Claude showed the commit message before committing.
 - Problems: the codebook is a first version. I still have to check each row against the data, and the labels in `start_detail` are UNDOCUMENTED by the publisher. Prompt 5.4 has not been run.
 - Files changed: documentation/codebook.md, documentation/prompt_log.md (this entry)
+- What I did: confirmed wrap up steps were correct, signed off for the day
+
+## 2026-12-13 - Question: time left to finish the project
+- Asked: "based on the pace we have been going and the tasks ahead, how much time would you estimate it will take to complete the project. Just an estimate is fine, i just want to figure out how to budget my time this week"
+- Received: an estimate of about 25 to 35 more hours (4 to 5 working days), by part, with the parts that are mostly my own writing (static report, presentation, postmortem: about 10 to 14 hours). The due date is not in the course documents; it is posted on the course site.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: asked for a time estimate on the project to budget my time
+
+## 2026-12-14 - Where we left off, and draft of Prompt 5.4
+- Asked: "alright, lets pick up where we left off, are we on 5.3?"
+- Received: 5.3 is finished (committed 2026-12-10); the next step is Prompt 5.4. Claude drafted Prompt 5.4 with the blanks filled in and its additions marked, shown in the chat for my review. The prompt was not run and no files other than this log were changed.
+- Problems: the question about time left was not logged on 2026-12-13; Claude added it today.
+- Files changed: documentation/prompt_log.md (this entry and the one above)
+- What I did: confirmed what step we are continuing on
+
+## 2026-12-14 - Prompt 5.4: Generate the codebook
+- Asked: "Run as written" (Prompt 5.4 as drafted by Claude and shown to me: "Context: The processed data are in data/processed (drives.csv). The publisher's data dictionary is in data/raw. A first version of documentation/codebook.md was written at the end of the last session. Check every row of it and rewrite it where needed. For the variables created during cleaning, the definition source is the approved plan in documentation/cleaning_plan.md and the step in documentation/wrangling_log.md. Ask: Write documentation/codebook.md with one row per variable in the processed data: name, plain-English label, type, units, allowed values or range, share missing, the raw column or columns it comes from, how it was transformed, and notes. Also list each category of start_detail that the publisher does not define, so I can write its meaning. Constraints: Take each definition from the publisher's data dictionary and say where. Where the dictionary is silent, write UNDOCUMENTED and leave the label for me. Compute the ranges and missing shares from the processed file; do not copy them from the dictionary. Take the allowed values or range from the definitions (the dictionary, the rules of football or the cleaning plan), not from the data, and say which. Verify: Confirm that the number of rows in the codebook equals the number of columns in the processed file, and list any variable whose observed values fall outside its stated range.")
+- Received: scripts/04_write_codebook.R and a rewritten documentation/codebook.md. 21 codebook rows for 21 columns. No variable has a value outside its allowed values; the checks also cover rules between variables (for example, `any_score` is 1 exactly when points are above 0). No missing values. A table lists the 15 `start_detail` labels the publisher does not define, with a blank "Meaning" column for me.
+- Problems: a test with planted bad values showed that one check misbehaved when the starting position was 0; Claude fixed it and the test then caught every planted error. The dictionary describes `game_id` as a ten-digit number, which does not match the values; noted in the codebook.
+- Files changed: scripts/04_write_codebook.R (new), documentation/codebook.md, documentation/prompt_log.md (this entry)
 - What I did:
