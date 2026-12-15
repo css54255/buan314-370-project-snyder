@@ -497,3 +497,24 @@ Part 6
 - Problems: Claude's first check outside R gave slightly different gaps for takeaway against other, because it misread 23 drives whose start label contains a comma. The script was right, and the corrected check matches. In the season table, the 1 to 10 yard band has no turnover on downs drives in 2021 and 2025 (36 and 26 takeaway drives could not be compared).
 - Files changed: scripts/06_explore.R (new), output/tables (25 new CSV files), documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-15 - Results laid out under each question
+- Asked: "please add the actual questions each chart you provided is answering to make it easier to follow while typing my answers in R"
+- Received: the results from Prompt 6.2 shown again in the chat, one table under each of the 12 sub-questions. Same numbers, no new analysis and no interpretation.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-15 - Check of what I found in the exploration plan
+- Asked: "All 'What I found" entries are filled in. Please let me know of any errors, ensure I stated properly in terms of percentage points vs percent when necessary"
+- Received: Claude compared every number I typed with the tables and found four typing errors (two in sub-question 6, two in sub-question 8). The touchdown rate gaps in 10, 11 and 12 had no unit and should say percentage points; 4, 8 and 9 use percent and percentage points correctly. Claude also pointed out that no row gives the count behind its numbers or says how the result compares with my expectation. Claude did not change my wording.
+- Problems: none
+- Files changed: documentation/eda_plan.md (my findings), documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-15 - Corrections to what I found
+- Asked: "Please fix these in the file"
+- Received: Claude corrected the four typing errors, added percentage points to rows 10, 11 and 12, tightened the labels in those rows, and added the drive counts to all 12 rows. The rest of my wording was kept. Claude did not write the comparisons with my expectations, because the course asks for that column in my own words.
+- Problems: the rows still do not say how each result compares with what I expected.
+- Files changed: documentation/eda_plan.md, documentation/prompt_log.md (this entry)
+- What I did:
