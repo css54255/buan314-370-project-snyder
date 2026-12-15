@@ -575,16 +575,37 @@ Part 6
 - Files changed: documentation/eda_plan.md (my row 9), documentation/prompt_log.md (this entry)
 - What I did: Got clearance from Claude that I filled in the information correctly
 
+## 2026-12-15 - Prompt 6.4: Build the correlation matrix
+- Asked: "Run as written" (Prompt 6.4 as drafted by Claude and shown to me: "Context: The processed data and codebook are complete. My numeric target is points. My yes-or-no target is any_score, coded 1 for drives that ended in a touchdown or field goal by the offense and 0 otherwise. Ask: Add to the exploration script the correlation matrix of every numeric variable in the processed data, including my yes-or-no target and any other two-category variable coded 0 and 1. Save it in output/tables. Draw it as a heat map with the value printed in each cell and save that in output/figures. Then list the pairs with a correlation of 0.2 or more in absolute value, strongest first. Name the files correlation_matrix.csv and correlation_heatmap.png. In the list, mark pairs that are related by definition, such as points and any_score. Constraints: Use the codebook labels on the heat map and a color scale centered on zero, so positive and negative are told apart. Record in the codebook how each 0 and 1 variable is coded. State the number of rows used. No causal wording. The codebook is written by scripts/04_write_codebook.R, so make any codebook change there and rerun it. Do not change the processed data. Verify: Compare this matrix with the one from Prompt 2.3. List any correlation that changed by more than 0.05 after cleaning, and the cleaning step responsible. The 2.3 matrix was not saved, so rebuild it from the raw files in the scratch folder, and confirm it gives the values in my prompt log (-0.21 for points and -0.235 for any score, both with yards to the end zone) before comparing.")
+- Received: the correlation matrix of 15 variables (28,403 drives), a heat map, and a list of 13 pairs at 0.2 or more, 8 of them related by definition. Yards to the end zone correlates -0.223 with points and -0.253 with any score. The codebook notes now say what 1 and 0 mean for all 6 yes/no variables. The rebuilt 2.3 data gave the logged values (29,341 drives; -0.21 and -0.235). No correlation changed by more than 0.05 after cleaning; the largest change was 0.040 (takeaway with yards to the end zone, -0.398 to -0.438). All 29 data tests pass.
+- Problems: none
+- Files changed: scripts/06_explore.R, scripts/04_write_codebook.R, documentation/codebook.md, output/tables (correlation_matrix.csv and correlation_pairs.csv, new), output/figures/correlation_heatmap.png (new), documentation/prompt_log.md (this entry)
+- What I did:
+
 ## 2026-12-15 - Shortlist of findings for the figures
 - Asked: "Suggest a shortlist"
 - Received: six suggested findings with a chart form for each (sub-questions 5, 6, 7 and 9, check A, and the correlation heat map), and two alternates (3 and 10). I make the final choice. No files changed except this log.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Reviewed the 6 findings and agreed that they suffice
 
 ## 2026-12-15 - Six findings chosen, and help with the Think about it question
 - Asked: "Use these six, not ready to move onto part 7 yet. also, not really sure what to say for the think about it question"
 - Received: the six findings for the Part 7 figures are settled: (1) starting position by group, box plots; (2) points by yards to the end zone, scatter plot; (3) overall and same-band gap, dumbbell chart; (4) points by group within bands, line chart; (5) the gap against turnover on downs by quarter, dot plot; (6) the correlation heat map. Claude explained the Think about it question and gave hints for each part; I write the answer. Part 7 has not been started.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: Received guidance from Claude and agreed with the suggestions, asked for guidance in the think about it question 
+
+## 2026-12-15 - My draft answer to the Think about it question (Part 6)
+- Asked: "The play caller would want to conclude that calling a deep pass right after a takeaway will result in better scoring opportunity. My data can't support that because it does not take into account the skill of the offensive players and the aptitude of the opposing defense. To find out, you would need comparisons broken down to tier rankings of offensive and defensive success metrics, but the data would not be large enough for that granularity"
+- Received: the reasoning holds up. Claude suggested backing the sample size point with a number (126 of 2,922 takeaway drives opened with a deep pass), and adding a kind of study that would settle it, because comparing tiers still leaves the coach's own choice of when to throw deep. I write the final version.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Received feedback on the statement - Revised version is: The play caller would want to conclude that calling a deep pass right after a takeaway will result in more points on the drive. My data can't support that because while the point spread takes into account the overall skill of each team, it does not directly measure the aptitude of each teams' different units (offense, defense, special teams.) To find out, you would need comparisons broken down to tier rankings of offensive and defensive success metrics, but the data would not be large enough for that granularity. Comparing similar tiers makes the comparison fairer, but the coach still chose when to throw deep. He may have seen something the tiers do not capture, such as a favorable matchup or an injured cornerback. To rule this out, the choice has to be made by chance instead of by the coach. The first play could randomly be assigned in practice or a simulation.
+
+## 2026-12-15 - End of the work session
+- Asked: Prompt for the end of the session, as I pasted it ("Context: I am finishing for today. Ask: List every file created or changed since the last commit. Check that the wrangling log, codebook and prompt log reflect today's work and fix any gaps. Then commit and push. Constraints: Show me the commit message before you commit. It must say what changed and why, in a sentence a classmate would understand. Verify: Tell me the date and message of the latest commit on GitHub, and three bullet points on where to pick up next time.")
+- Received: one changed file since the last commit (this log, with my notes). The wrangling log needed nothing (the processed data did not change today) and the codebook is current (rebuilt from its script with no change; all 29 data tests pass). Claude showed the commit message before committing.
+- Problems: the Prompt 6.4 entry was missing from this log, probably overwritten when an older open copy was saved. Claude restored it from Git.
+- Files changed: documentation/prompt_log.md (this entry and the restored one)
 - What I did:
