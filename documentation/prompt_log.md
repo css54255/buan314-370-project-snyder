@@ -425,4 +425,11 @@ Part 4
 - Received: scripts/05_validate_data.R with 29 tests; all 29 pass on data/processed/drives.csv. On a temporary copy with 9 planted errors (outside the project folder), 16 tests failed and every planted error was caught. The real file was not changed.
 - Problems: the first attempt to make the temporary copy crashed R and made no file; it worked when the same code was saved as a script file. The tests were not changed after either run, apart from writing "1 row" instead of "1 rows" in the messages.
 - Files changed: scripts/05_validate_data.R (new), documentation/prompt_log.md (this entry)
+- What I did: Confirmed that the tests passed, reviewed wrangling log, mulled about the most impactful cleaning decision and determined that in this project it is including turnovers from special teams, and I would determine how it changes my main finding by testing the average points scored both with and without those scenarios
+
+## 2026-12-14 - End of the work session
+- Asked: Prompt for the end of the session, as I pasted it ("Context: I am finishing for today. Ask: List every file created or changed since the last commit. Check that the wrangling log, codebook and prompt log reflect today's work and fix any gaps. Then commit and push. Constraints: Show me the commit message before you commit. It must say what changed and why, in a sentence a classmate would understand. Verify: Tell me the date and message of the latest commit on GitHub, and three bullet points on where to pick up next time.")
+- Received: one changed file since the last commit (this log, with my 5.5 note). The wrangling log needed nothing (no data changed today) and the codebook was already current (rebuilt from its script with no change). Claude showed the commit message before committing.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
