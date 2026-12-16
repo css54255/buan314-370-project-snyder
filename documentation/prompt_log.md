@@ -750,4 +750,11 @@ Part 7
 - Received: the heat map as PNG and PDF: 105 pairs of 15 variables (28,403 drives). All values match correlation_matrix.csv. Among the 10 variables known when a drive starts, the strongest correlations with points are yards to the end zone (-0.22), pregame spread (0.11) and after a takeaway (0.10). The smallest print, the numbers in the cells, is 7 points at 6.5 inches wide. The title is Claude's placeholder wording.
 - Problems: the first version cut off two variable numbers and had a label touching the title. Claude fixed both. The title says "everything known when a drive starts", but it covers only the 10 starting conditions in my data; I will fix this when I rewrite the titles.
 - Files changed: scripts/08_figures.R, output/figures/fig_correlation_heatmap.png and .pdf (new), documentation/prompt_log.md (this entry)
+- What I did: reviewed the chart created by Claude for the heat map of correlations for starting condition variables with points
+
+## 2026-12-16 - Prompt 7.3: Review of the correlation heat map
+- Asked: "Run as written" (Prompt 7.3 as drafted by Claude and shown to me, the same wording as for figure 5 except: "Context: The correlation heat map (fig_correlation_heatmap.png) is saved in output/figures." and "The intended comparison is how strongly each starting condition is correlated with points. Leave the title's wording out of the review, since I will rewrite it later.")
+- Received: answers to the four questions and five problems: (1) the outlined column mixes drive results with starting conditions, so three results (0.93, 0.90, -0.26) look like they contradict the title; (2) the strongest colors are mostly pairs related by definition (8 of the 13 pairs at 0.2 or more); (3) nothing explains what the minus sign in -0.22 means; (4) the variable numbers appear twice and one label is crowded; (5) the print in the cells is small (7 points). Claude advised keeping the heat map, which the course requires. The figure was not changed; I choose the fixes.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
