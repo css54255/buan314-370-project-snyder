@@ -729,4 +729,11 @@ Part 7
 - Received: figure 9a as PNG and PDF. Same-band gaps in mean points: 0.36 in the fourth quarter (846 takeaway, 683 turnover on downs), 0.05 in the rest of the game (2,076 and 743; 102 takeaway drives with nothing to compare to), 0.47 for all drives (2,922 and 1,426). Gaps and counts match table 09_check_a. Claude also tested the reason 0.47 is larger than both parts: in the nine bands with turnover on downs drives in both parts of the game, the gap is 0.42, and 0.13 once both groups have the same share of fourth-quarter drives. That makes it the main reason, not the only one. The title is Claude's placeholder wording.
 - Problems: the first title ran to four lines and the caption gave the reason too strongly. Claude fixed both.
 - Files changed: scripts/08_figures.R, output/figures/fig09a_gap_by_quarter.png and .pdf (new), documentation/prompt_log.md (this entry)
+- What I did: Looked over the original chart created by Claude
+
+## 2026-12-16 - Prompt 7.3: Review of figure 9a
+- Asked: "Run as written" (Prompt 7.3 as drafted by Claude and shown to me, the same wording as for figure 5 except: "Context: Figure 9a (fig09a_gap_by_quarter.png) is saved in output/figures." and "The intended comparison is the fourth quarter against the rest of the game. Leave the title's wording out of the review, since I will rewrite it later.")
+- Received: answers to the four questions and five problems: (1) "All drives" means 0.47 here but 0.94 in figure 9; (2) the reference row has the longest line and draws the eye first; (3) the axis does not say which group is subtracted, and "on downs" is unexplained shorthand; (4) the two rows do not use the same bands: without the 1 to 10 band, the fourth-quarter gap is 0.32 instead of 0.36 (807 takeaway and 679 turnover on downs drives); (5) each average hides a wide spread between bands (-0.46 to 0.63 in the rest of the game). Claude advised keeping the dot plot. The figure was not changed; I choose the fixes.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
