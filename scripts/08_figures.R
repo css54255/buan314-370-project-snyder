@@ -88,3 +88,49 @@ fig5 <- ggplot(drives, aes(yards_to_end_zone, group, fill = group)) +
          comma(kick_punt), comma(n_other)), 92), "\n", source_note(nrow(drives)))) +
   theme_project() + theme(panel.grid.major.y = element_blank())
 save_figure(fig5, "fig05_start_position", 5)
+
+# ---- Figure 6: points by starting position (scatter plot) -------------------
+s6 <- aggregate(points ~ yards_to_end_zone, drives, mean)
+s6$drives <- as.vector(table(drives$yards_to_end_zone)[as.character(s6$yards_to_end_zone)])
+s6$few <- s6$drives < 30
+# Trend line: local regression (loess) through the means, each weighted by its drives
+s6$trend <- fitted(loess(points ~ yards_to_end_zone, data = s6, weights = drives, span = 0.75))
+
+b6 <- aggregate(points ~ field_band, drives, function(x) c(drives = length(x), mean = mean(x)))
+b6 <- data.frame(band = b6$field_band, b6$points)
+cat("\nNumbers behind the title of figure 6 (mean points by band):\n"); print(b6, row.names = FALSE)
+cat("\nNumbers behind the dots of figure 6:\n"); print(s6, row.names = FALSE, digits = 4)
+
+t6b <- read.csv("output/tables/06b_points_by_band.csv", check.names = FALSE)
+t6c <- read.csv("output/tables/06c_points_by_yard_line.csv", check.names = FALSE)
+t6b <- t6b[match(b6$band, t6b[[1]]), ]
+stopifnot(b6$drives == t6b$Drives, abs(b6$mean - t6b[["Mean points"]]) < 0.00051,
+          nrow(s6) == nrow(t6c), s6$yards_to_end_zone == t6c[[1]], s6$drives == t6c$Drives,
+          abs(s6$points - t6c[["Mean points"]]) < 0.00051, sum(s6$drives) == nrow(drives),
+          sprintf("%.2f", b6$mean[match(c("1 to 10", "91 to 99"), b6$band)]) == c("5.60", "1.34"))
+cat("Means and counts match tables 06b and 06c.\n")
+cat(sprintf("Yard lines with fewer than 30 drives: %d of %d\n", sum(s6$few), nrow(s6)))
+
+fig6 <- ggplot(s6, aes(yards_to_end_zone, points)) +
+  geom_point(data = s6[!s6$few, ], aes(size = drives), shape = 16, color = ink[["text"]], alpha = 0.45) +
+  geom_point(data = s6[s6$few, ], shape = 1, size = 1.5, stroke = 0.7, color = ink[["text"]]) +
+  geom_line(aes(y = trend), color = ink[["text"]], linewidth = 0.8) +
+  annotate("segment", x = 12, xend = 1, y = 7.6, yend = 7.6, color = ink[["muted"]],
+           arrow = arrow(length = unit(0.08, "inches"), type = "closed")) +
+  annotate("text", x = 13.5, y = 7.6, label = "Closer to scoring", hjust = 0, size = 3.7, color = ink[["muted"]]) +
+  scale_size_area(max_size = 11, breaks = c(100, 1000, 5000), labels = comma, name = "Number of drives",
+                  guide = guide_legend(override.aes = list(shape = 16))) +
+  scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 20), expand = expansion(add = 1)) +
+  scale_y_continuous(limits = c(0, 8), breaks = seq(0, 8, 2), expand = expansion(add = c(0, 0.1))) +
+  labs(title = wrap(paste("Drives that start within 10 yards of the end zone average 5.60 points,",
+                          "compared with 1.34 for drives that start 91 or more yards away"), 56),
+       x = lab("yards_to_end_zone"), y = wrap(sub("^Points", "Mean points", lab("points")), 30),
+       caption = paste0(wrap(sprintf(paste(
+         "Each dot is the mean for one starting yard line. Open dots, all drawn at one size, have fewer than 30 drives",
+         "(%d of %d). The line is a smoothed average of the dots (loess), where yard lines with more drives count more."),
+         sum(s6$few), nrow(s6)), 92), "\n", source_note(nrow(drives)))) +
+  theme_project() +
+  theme(panel.grid.major.x = element_blank(), legend.position = "inside", legend.position.inside = c(0.99, 0.98),
+        legend.justification = c(1, 1), legend.direction = "horizontal", legend.title.position = "top",
+        legend.background = element_blank(), legend.margin = margin(0, 0, 0, 0), legend.key.spacing.x = unit(4, "pt"))
+save_figure(fig6, "fig06_points_by_position", 5)
