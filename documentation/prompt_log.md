@@ -757,4 +757,11 @@ Part 7
 - Received: answers to the four questions and five problems: (1) the outlined column mixes drive results with starting conditions, so three results (0.93, 0.90, -0.26) look like they contradict the title; (2) the strongest colors are mostly pairs related by definition (8 of the 13 pairs at 0.2 or more); (3) nothing explains what the minus sign in -0.22 means; (4) the variable numbers appear twice and one label is crowded; (5) the print in the cells is small (7 points). Claude advised keeping the heat map, which the course requires. The figure was not changed; I choose the fixes.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: Read the problems regardig first draft of the chart, agreed with each of the proposed fixes
+
+## 2026-12-16 - Prompt 7.3: Fixes to the correlation heat map, and all six titles listed
+- Asked: "Fix the first four" (problems 1 to 4 from the review)
+- Received: the rows are now in three groups (how the drive ended, known when the drive starts, first play of the drive), and only the 10 starting conditions are outlined; the caption explains the minus sign and says most of the strongest colors are pairs related by definition; the bottom numbers are gone and every label fits on one or two lines. The deep pass variable moved to the end, so the numbers for variables 10 to 15 changed. The title and all values are unchanged and still match correlation_matrix.csv. All six figures are now made and reviewed, so Claude listed the six placeholder titles for me to rewrite, as I asked.
+- Problems: none
+- Files changed: scripts/08_figures.R, output/figures/fig_correlation_heatmap.png and .pdf, documentation/prompt_log.md (this entry)
 - What I did:

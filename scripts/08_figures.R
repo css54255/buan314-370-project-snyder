@@ -360,14 +360,13 @@ save_figure(fig9a, "fig09a_gap_by_quarter", 5)
 outcomes_c <- c("points", "any_score", "touchdown", "turnover")
 starting_c <- c("yards_to_end_zone", "after_takeaway", "score_margin", "spread_offense", "home_offense",
                 "half_seconds_left", "quarter", "drive_number", "week", "season")
-vars_c <- c("points", "any_score", "touchdown", "turnover", "yards_to_end_zone", "after_takeaway", "score_margin",
-            "spread_offense", "home_offense", "first_play_deep", "half_seconds_left", "quarter", "drive_number",
-            "week", "season")
+vars_c <- c(outcomes_c, starting_c, "first_play_deep")
 m_c <- cor(drives[vars_c])
 saved_c <- as.matrix(read.csv("output/tables/correlation_matrix.csv", check.names = FALSE, row.names = 1))
 labels_c <- unname(vapply(vars_c, lab, ""))
-stopifnot(identical(rownames(saved_c), labels_c), identical(colnames(saved_c), labels_c),
-          abs(m_c - saved_c) < 0.00006)
+stopifnot(setequal(rownames(saved_c), labels_c), setequal(colnames(saved_c), labels_c))
+saved_c <- saved_c[labels_c, labels_c]   # same order as the figure
+stopifnot(abs(m_c - saved_c) < 0.00006)
 with_points <- m_c["points", starting_c]
 cat("\nCorrelation of each starting condition with points, strongest first:\n")
 print(round(with_points[order(-abs(with_points))], 3))
@@ -375,33 +374,41 @@ stopifnot(names(which.max(abs(with_points))) == "yards_to_end_zone",
           sprintf("%.2f", with_points[["yards_to_end_zone"]]) == "-0.22")
 cat("All 225 correlations match correlation_matrix.csv.\n")
 
+# Three groups of rows, each under a heading that takes up one row
 k <- length(vars_c)
+section <- rep(1:3, c(length(outcomes_c), length(starting_c), 1))
+place <- seq_len(k) + section          # vertical position of each variable
+headings <- data.frame(y = c(1, 6, 17), text = c("How the drive ended", "Known when the drive starts", "First play of the drive"))
 cells_c <- expand.grid(row = seq_len(k), col = seq_len(k))
 cells_c <- cells_c[cells_c$row > cells_c$col, ]
 cells_c$value <- m_c[cbind(cells_c$row, cells_c$col)]
 cells_c$text <- sub("^-0\\.00$", "0.00", sprintf("%.2f", cells_c$value))
-heat <- ggplot(cells_c, aes(col, row)) +
+heat <- ggplot(cells_c, aes(col, place[row])) +
   geom_tile(aes(fill = value), color = "white", linewidth = 0.5) +
   geom_text(aes(label = text, color = abs(value) > 0.75), size = 7 / .pt) +
   geom_text(data = data.frame(row = seq_len(k), col = seq_len(k)), aes(label = row), size = 8 / .pt, fontface = "bold",
             color = ink[["muted"]]) +
-  annotate("rect", xmin = 0.5, xmax = 1.5, ymin = 1.5, ymax = k + 0.5, fill = NA, color = ink[["text"]], linewidth = 0.6) +
+  geom_text(data = headings, aes(x = 0.5, y = y + 0.12, label = text), hjust = 0, size = 9 / .pt, fontface = "bold",
+            color = ink[["text"]]) +
+  annotate("rect", xmin = 0.5, xmax = 1.5, ymin = 6.5, ymax = 16.5, fill = NA, color = ink[["text"]], linewidth = 0.7) +
   scale_fill_correlation() +
   scale_color_manual(values = c("FALSE" = ink[["text"]], "TRUE" = "white"), guide = "none") +
-  scale_x_continuous(breaks = seq_len(k), limits = c(0.45, k + 0.55), expand = c(0, 0)) +
-  scale_y_reverse(breaks = seq_len(k), limits = c(k + 0.55, 0.35), expand = c(0, 0),
-                  labels = sprintf("%s (%d)", vapply(labels_c, wrap, "", width = 36), seq_len(k))) +
+  scale_x_continuous(breaks = NULL, limits = c(0.45, k + 0.55), expand = c(0, 0)) +
+  scale_y_reverse(breaks = place, limits = c(max(place) + 0.55, 0.45), expand = c(0, 0),
+                  labels = sprintf("%s (%d)", vapply(labels_c, wrap, "", width = 42), seq_len(k))) +
   coord_fixed() +
   labs(title = wrap(paste("Of everything known when a drive starts, yards to the end zone has the strongest",
                           "correlation with points, at -0.22"), 60),
-       x = "Variable number, from the list on the left", y = NULL,
+       x = "The same variables, in the same order (number on the diagonal)", y = NULL,
        caption = paste0(wrap(paste(
-         "The outlined column shows each variable's correlation with points. Each pair appears once.",
-         "The diagonal gives the variable numbers. Yes/no variables are coded 1 = yes and 0 = no."), 92),
+         "The outline marks how each starting condition is correlated with points. A minus sign means one variable",
+         "tends to be lower when the other is higher: drives that start farther away tend to score fewer points. Most of",
+         "the strongest colors are pairs related by definition, such as points and touchdowns. Yes/no variables are",
+         "coded 1 = yes and 0 = no."), 94),
          "\n", source_note(nrow(drives)))) +
   theme_project() +
   theme(panel.grid.major = element_blank(), axis.text.y = element_text(size = 8, lineheight = 0.9),
-        axis.text.x = element_text(size = 8), axis.title.x = element_text(size = 10), legend.position = "inside",
+        axis.title.x = element_text(size = 9.5), legend.position = "inside",
         legend.position.inside = c(0.97, 0.97), legend.justification = c(1, 1), legend.title = element_text(size = 10),
         legend.text = element_text(size = 9), plot.margin = margin(10, 8, 10, 10))
-save_figure(heat, "fig_correlation_heatmap", 6.25)
+save_figure(heat, "fig_correlation_heatmap", 6.55)
