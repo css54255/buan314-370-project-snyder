@@ -149,3 +149,59 @@ fig6 <- ggplot(s6, aes(yards_to_end_zone, points)) +   # lines first, so they ne
         legend.justification = c(1, 1), legend.direction = "horizontal", legend.title.position = "top",
         legend.background = element_blank(), legend.margin = margin(0, 0, 0, 0), legend.key.spacing.x = unit(4, "pt"))
 save_figure(fig6, "fig06_points_by_position", 5)
+
+# ---- Figure 9: overall gap and same-band gap (dumbbell chart) ---------------
+# Same-band gap: takeaway mean minus the other group's mean inside each 10-yard
+# band, averaged across bands, each band weighted by its takeaway drives.
+ta <- drives[drives$start_type == "takeaway", ]
+s9 <- do.call(rbind, lapply(c("turnover_on_downs", "other"), function(g) {
+  comp <- drives[drives$start_type == g, ]
+  w <- tapply(ta$points, ta$field_band, length)
+  by_band <- tapply(ta$points, ta$field_band, mean) - tapply(comp$points, comp$field_band, mean)[names(w)]
+  stopifnot(!anyNA(by_band))   # every band can be compared
+  data.frame(group = group_labels[[g]], takeaway_drives = nrow(ta), comparison_drives = nrow(comp),
+             takeaway_mean = mean(ta$points), comparison_mean = mean(comp$points),
+             overall_gap = mean(ta$points) - mean(comp$points), same_band_gap = sum(w * by_band) / sum(w))
+}))
+s9$group <- factor(s9$group, levels = levels(drives$group))
+cat("\nNumbers behind figure 9 (gap in mean points, takeaway minus the other group):\n")
+print(s9, row.names = FALSE, digits = 4)
+t9 <- read.csv("output/tables/09_overall_and_same_band_gap.csv", check.names = FALSE)
+t9 <- t9[t9$Outcome == lab("points"), ]
+t9 <- t9[match(s9$group, t9[["Takeaway compared with"]]), ]
+stopifnot(abs(s9$overall_gap - t9[["Overall gap"]]) < 0.00051, abs(s9$same_band_gap - t9[["Same-band gap"]]) < 0.00051,
+          s9$comparison_drives == t9[["Comparison drives"]], s9$takeaway_drives == t9[["Takeaway drives"]],
+          sprintf("%.2f", c(s9$overall_gap, s9$same_band_gap)) == c("0.94", "0.99", "0.47", "-0.10"))
+cat("Gaps and counts match table 09.\n")
+
+s9$row <- c(2, 1)
+gap_label <- function(...) geom_label(..., fill = "white", border.color = NA, label.padding = unit(0.08, "lines"),
+                                      color = ink[["text"]])
+fig9 <- ggplot(s9, aes(y = row, color = group)) +
+  geom_vline(xintercept = 0, color = ink[["text"]], linewidth = 0.6) +
+  annotate("text", x = -0.02, y = 2.72, label = "No\ndifference", hjust = 1, size = 3.7, lineheight = 0.9,
+           color = ink[["text"]]) +
+  annotate("segment", x = 0.03, xend = 0.12, y = 2.72, yend = 2.72, color = ink[["muted"]],
+           arrow = arrow(length = unit(0.08, "inches"), type = "closed")) +
+  gap_label(data = s9[1, ], aes(x = 0.14, y = 2.72, label = "Takeaway drives average more points"), hjust = 0, size = 3.7) +
+  gap_label(aes(x = overall_gap, y = row + 0.26, label = sprintf("%.2f", overall_gap)), size = 4.2) +
+  gap_label(aes(x = same_band_gap, y = row + 0.26, label = sprintf("%.2f", same_band_gap)), size = 4.2) +
+  gap_label(data = s9[1, ], aes(x = overall_gap, y = row - 0.26, label = "All drives"), size = 3.7) +
+  gap_label(data = s9[1, ], aes(x = same_band_gap, y = row - 0.26, label = "Same 10-yard band"), size = 3.7) +
+  geom_segment(aes(x = overall_gap, xend = same_band_gap, yend = row), linewidth = 1.4) +
+  geom_point(aes(x = overall_gap), shape = 21, size = 4.6, stroke = 1.4, fill = "white") +
+  geom_point(aes(x = same_band_gap), shape = 16, size = 5.6) +
+  scale_color_group(guide = "none") +
+  scale_x_continuous(limits = c(-0.25, 1.1), breaks = seq(-0.25, 1, 0.25)) +
+  scale_y_continuous(limits = c(0.65, 2.95), breaks = s9$row, expand = c(0, 0),
+                     labels = sprintf("Takeaway minus\n%s\n(%s drives)", c("turnover on downs", "other drives"),
+                                      comma(s9$comparison_drives))) +
+  labs(title = wrap(paste("Within the same 10-yard bands, the takeaway advantage shrinks from 0.94 to 0.47 points",
+                          "over turnover on downs, and from 0.99 to -0.10 over other drives"), 58),
+       x = sub("^Points", "Gap in mean points", lab("points")), y = NULL,
+       caption = paste0(wrap(sprintf(paste(
+         "Open dots compare all drives. Filled dots compare drives that started in the same 10-yard band: the gap",
+         "inside each band, averaged so that bands with more takeaway drives count more. Takeaway drives: %s."),
+         comma(nrow(ta))), 92), "\n", source_note(nrow(drives)))) +
+  theme_project() + theme(panel.grid.major.y = element_blank())
+save_figure(fig9, "fig09_gap_overall_vs_same_band", 4.4)
