@@ -708,4 +708,11 @@ Part 7
 - Received: figure 7 as PNG and PDF: 30 means, one for each start group in each band (28,403 drives). Takeaway is higher than turnover on downs in 7 of 10 bands and higher than other in 3 of 10. Three means rest on fewer than 30 drives and are open dots (4, 23 and 16 drives). Means and counts match table 07a, and the 7 and 3 match table 07c. The title is Claude's placeholder wording.
 - Problems: some group names touched lines in the first versions. Claude moved them, and drew the takeaway line on top.
 - Files changed: scripts/08_figures.R, output/figures/fig07_points_by_band_and_start.png and .pdf (new), documentation/prompt_log.md (this entry)
+- What I did: Accepted the prompt, looked over the initial chart created
+
+## 2026-12-16 - Prompt 7.3: Review of figure 7
+- Asked: "Run as written" (Prompt 7.3 as drafted by Claude and shown to me, the same wording as for figure 5 except: "Context: Figure 7 (fig07_points_by_band_and_start.png) is saved in output/figures." and "The intended comparison is takeaway drives against each of the other two groups, within each band. Leave the title's wording out of the review, since I will rewrite it later.")
+- Received: answers to the four questions and five problems: (1) three lines overlap in one panel, though the comparison is two separate pairs; (2) the 7 and 3 bands in the title are not marked on the chart; (3) the lines to the open dots look as solid as the rest, though one dot rests on 4 drives; (4) the dots do not show that group sizes run from 4 to 10,992 drives; (5) "other" is not explained on this figure. Claude suggested keeping the line chart but splitting it into two stacked panels. The figure was not changed; I choose the fixes.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
