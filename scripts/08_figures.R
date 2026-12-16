@@ -111,15 +111,30 @@ stopifnot(b6$drives == t6b$Drives, abs(b6$mean - t6b[["Mean points"]]) < 0.00051
 cat("Means and counts match tables 06b and 06c.\n")
 cat(sprintf("Yard lines with fewer than 30 drives: %d of %d\n", sum(s6$few), nrow(s6)))
 
-fig6 <- ggplot(s6, aes(yards_to_end_zone, points)) +
-  geom_point(data = s6[!s6$few, ], aes(size = drives), shape = 16, color = ink[["text"]], alpha = 0.45) +
-  geom_point(data = s6[s6$few, ], shape = 1, size = 1.5, stroke = 0.7, color = ink[["text"]]) +
-  geom_line(aes(y = trend), color = ink[["text"]], linewidth = 0.8) +
+# The two band averages named in the title, drawn across the yards they cover
+marks <- b6[match(c("1 to 10", "91 to 99"), b6$band), ]
+marks$x <- c(1, 91); marks$xend <- c(10, 99)
+marks$text <- sprintf("Average %.2f%s(%s drives)", marks$mean, c("\n", " "), comma(marks$drives))
+marks$tx <- c(17, 99); marks$ty <- c(6.65, 0.5); marks$hj <- c(0, 1)
+
+# Near-black dots, so they are not mistaken for the gray "other" group. Larger
+# dots are drawn first and each has a white outline, so none hides its neighbors.
+dots <- s6[!s6$few, ]
+dots <- dots[order(-dots$drives), ]
+fig6 <- ggplot(s6, aes(yards_to_end_zone, points)) +   # lines first, so they never cover a dot
+  geom_line(aes(y = trend), color = ink[["muted"]], linewidth = 0.6) +
+  geom_segment(data = marks, aes(x = x - 0.5, xend = xend + 0.5, y = mean, yend = mean),
+               color = ink[["text"]], linewidth = 1.3) +
+  geom_point(data = dots, aes(size = drives), shape = 21, fill = "#3A3A3A", color = "white", stroke = 0.5) +
+  geom_point(data = s6[s6$few, ], shape = 21, size = 1.2, stroke = 0.5, fill = "white", color = "#7A7A7A") +
+  geom_text(data = marks, aes(x = tx, y = ty, label = text, hjust = hj), size = 3.7, lineheight = 0.95,
+            color = ink[["text"]]) +
+  annotate("segment", x = 16.3, xend = 10.6, y = 6.5, yend = 5.75, color = ink[["muted"]], linewidth = 0.35) +
   annotate("segment", x = 12, xend = 1, y = 7.6, yend = 7.6, color = ink[["muted"]],
            arrow = arrow(length = unit(0.08, "inches"), type = "closed")) +
   annotate("text", x = 13.5, y = 7.6, label = "Closer to scoring", hjust = 0, size = 3.7, color = ink[["muted"]]) +
-  scale_size_area(max_size = 11, breaks = c(100, 1000, 5000), labels = comma, name = "Number of drives",
-                  guide = guide_legend(override.aes = list(shape = 16))) +
+  scale_size_area(max_size = 9, breaks = c(100, 1000, 5000), labels = comma, name = "Number of drives",
+                  guide = guide_legend(override.aes = list(color = "white"))) +
   scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 20), expand = expansion(add = 1)) +
   scale_y_continuous(limits = c(0, 8), breaks = seq(0, 8, 2), expand = expansion(add = c(0, 0.1))) +
   labs(title = wrap(paste("Drives that start within 10 yards of the end zone average 5.60 points,",
@@ -127,7 +142,7 @@ fig6 <- ggplot(s6, aes(yards_to_end_zone, points)) +
        x = lab("yards_to_end_zone"), y = wrap(sub("^Points", "Mean points", lab("points")), 30),
        caption = paste0(wrap(sprintf(paste(
          "Each dot is the mean for one starting yard line. Open dots, all drawn at one size, have fewer than 30 drives",
-         "(%d of %d). The line is a smoothed average of the dots (loess), where yard lines with more drives count more."),
+         "(%d of %d). The thin line is a smoothed average of the dots (loess), where yard lines with more drives count more."),
          sum(s6$few), nrow(s6)), 92), "\n", source_note(nrow(drives)))) +
   theme_project() +
   theme(panel.grid.major.x = element_blank(), legend.position = "inside", legend.position.inside = c(0.99, 0.98),

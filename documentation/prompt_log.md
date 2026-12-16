@@ -674,3 +674,10 @@ Part 7
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-16 - Prompt 7.3: Fixes to figure 6
+- Asked: "Fix the first four" (problems 1 to 4 from the review)
+- Received: the two averages in the title are now drawn as short bars across the yards they cover and labeled with their drives (5.60, 161 drives; 1.34, 1,859 drives). Filled dots are near-black with white outlines, so they no longer look like the gray "other" group and overlapping dots can be told apart. Open dots are smaller and lighter. The title and all numbers are unchanged, and means and counts still match tables 06b and 06c.
+- Problems: in the first try the bars covered some dots, so Claude moved the bars and the trend line behind the dots.
+- Files changed: scripts/08_figures.R, output/figures/fig06_points_by_position.png and .pdf, documentation/prompt_log.md (this entry)
+- What I did:
