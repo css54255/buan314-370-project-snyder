@@ -229,29 +229,59 @@ stopifnot(nrow(s7) == 30, s7$drives == t7a$Drives, abs(s7$mean - t7a[["Mean poin
 cat("Means and counts match table 07a. Bands where takeaway is higher:", higher[1], "against turnover on downs,",
     higher[2], "against other.\n")
 
-names7 <- data.frame(group = factor(levels(drives$group), levels = levels(drives$group)),
-                     x = c(5.35, 3.35, 2.45), y = c(3.65, 1.55, 5.7), hjust = c(0, 1, 0),
-                     x0 = c(5.3, 3.4, 2.4), y0 = c(3.55, 1.68, 5.65), x1 = c(5.07, 3.87, 2.1), y1 = c(3.2, 2.4, 5.4))
-s7 <- s7[order(-as.numeric(s7$group)), ]   # takeaway is drawn last, on top
-fig7 <- ggplot(s7, aes(as.numeric(band), mean, color = group)) +
-  geom_line(aes(group = -as.numeric(group)), linewidth = 1) +
-  geom_point(data = s7[!s7$few, ], shape = 16, size = 2.6) +
-  geom_point(data = s7[s7$few, ], shape = 21, size = 2.4, stroke = 1.1, fill = "white") +
-  geom_segment(data = names7, aes(x = x0, y = y0, xend = x1, yend = y1), linewidth = 0.4) +
-  geom_text(data = names7, aes(x = x, y = y, label = group, hjust = hjust), size = 4, fontface = "bold",
+# Two panels, one for each comparison. The takeaway line appears in both.
+pairs7 <- c("Turnover on downs", "Other")
+panel7 <- setNames(sprintf("Takeaway and %s: takeaway is higher in %d of 10 bands", tolower(pairs7), higher), pairs7)
+in_panels <- function(make) {
+  out <- do.call(rbind, lapply(pairs7, function(p) cbind(make(p), panel = panel7[[p]])))
+  out$panel <- factor(out$panel, levels = panel7)
+  out
+}
+p7 <- in_panels(function(p) s7[s7$group %in% c("Takeaway", p), ])
+p7 <- p7[order(p7$panel, -as.numeric(p7$group), p7$band), ]   # takeaway is drawn last, on top
+# Bands to shade: takeaway mean is higher
+shade7 <- in_panels(function(p) data.frame(x = which(m7[, "Takeaway"] > m7[, p])))
+# Lines between neighboring bands; dashed if either end has fewer than 30 drives
+lines7 <- do.call(rbind, lapply(split(p7, list(p7$panel, p7$group), drop = TRUE), function(d) {
+  d <- d[order(d$band), ]; i <- seq_len(nrow(d) - 1)
+  data.frame(panel = d$panel[i], group = d$group[i], x = as.numeric(d$band[i]), xend = as.numeric(d$band[i + 1]),
+             y = d$mean[i], yend = d$mean[i + 1], few = d$few[i] | d$few[i + 1])
+}))
+lines7 <- lines7[order(-as.numeric(lines7$group)), ]
+names7 <- data.frame(panel = factor(panel7[c(1, 1, 2, 2)], levels = panel7),
+                     group = factor(c("Takeaway", "Turnover on downs", "Takeaway", "Other"), levels = levels(drives$group)),
+                     x = c(4.35, 3.0, 3.2, 2.5), y = c(4.75, 1.6, 2.45, 5.65), hjust = c(0, 1, 1, 0),
+                     x0 = c(4.3, 3.05, 3.25, 2.45), y0 = c(4.65, 1.75, 2.65, 5.6),
+                     x1 = c(3.65, 3.85, 3.88, 2.12), y1 = c(4.05, 2.38, 3.35, 5.38))
+
+fig7 <- ggplot(p7) +
+  geom_rect(data = shade7, aes(xmin = x - 0.5, xmax = x + 0.5, ymin = 0, ymax = 6.6), fill = "#E4ECF5") +
+  geom_hline(yintercept = c(0, 2, 4, 6), color = ink[["grid"]], linewidth = 0.4) +
+  geom_segment(data = lines7, aes(x = x, xend = xend, y = y, yend = yend, color = group, linetype = few), linewidth = 0.9) +
+  geom_point(data = function(d) d[!d$few, ], aes(as.numeric(band), mean, color = group), shape = 16, size = 2.4) +
+  geom_point(data = function(d) d[d$few, ], aes(as.numeric(band), mean, color = group), shape = 21, size = 2.2,
+             stroke = 1.1, fill = "white") +
+  geom_segment(data = names7, aes(x = x0, y = y0, xend = x1, yend = y1, color = group), linewidth = 0.4) +
+  geom_text(data = names7, aes(x = x, y = y, label = group, hjust = hjust), size = 3.8, fontface = "bold",
             color = ink[["text"]]) +
-  annotate("segment", x = 1.7, xend = 0.8, y = 6.65, yend = 6.65, color = ink[["muted"]], arrow = tip) +
-  annotate("text", x = 1.85, y = 6.65, label = "Closer to scoring", hjust = 0, size = 3.7, color = ink[["muted"]]) +
+  annotate("segment", x = 7.9, xend = 7.1, y = 5.1, yend = 5.1, color = ink[["muted"]], arrow = tip) +
+  annotate("text", x = 8.0, y = 5.1, label = "Closer to scoring", hjust = 0, size = 3.6, color = ink[["muted"]]) +
+  facet_wrap(vars(panel), ncol = 1) +
   scale_color_group(guide = "none") +
-  scale_x_continuous(breaks = seq_along(bands), labels = sub(" to ", "-", bands), expand = expansion(add = 0.4)) +
-  scale_y_continuous(limits = c(0, 7), breaks = seq(0, 6, 2), expand = expansion(add = c(0, 0))) +
+  scale_linetype_manual(values = c("FALSE" = "solid", "TRUE" = "22"), guide = "none") +
+  scale_x_continuous(breaks = seq_along(bands), labels = sub(" to ", "-", bands), expand = expansion(add = c(0.1, 0.4))) +
+  scale_y_continuous(limits = c(0, 6.6), breaks = seq(0, 6, 2), expand = c(0, 0)) +
   labs(title = wrap(paste("Within the same 10-yard band, takeaway drives average more points than turnover on downs",
                           "drives in 7 of 10 bands, but more than other drives in only 3 of 10"), 56),
        x = wrap(paste0(lab("yards_to_end_zone"), ", in 10-yard bands"), 60),
-       y = wrap(sub("^Points", "Mean points", lab("points")), 30),
-       caption = paste0(wrap(sprintf(
-         "Open dots are means of fewer than 30 drives (%d of 30 dots). Drives: %s.", sum(s7$few),
-         paste(sprintf("%s %s", comma(as.vector(table(drives$group))), c("takeaway", "turnover on downs", "other")),
-               collapse = ", ")), 92), "\n", source_note(nrow(drives)))) +
-  theme_project() + theme(panel.grid.major.x = element_blank())
-save_figure(fig7, "fig07_points_by_band_and_start", 5)
+       y = sub("^Points", "Mean points", lab("points")),
+       caption = paste0(wrap(paste(
+         "Shading marks bands where the takeaway mean is higher. Open dots and dashed lines: fewer than 30 drives.",
+         sprintf("Other drives mostly follow a kickoff or punt (%s of %s).", comma(kick_punt), comma(n_other)),
+         paste0("Drives: ", paste(sprintf("%s %s", comma(as.vector(table(drives$group))),
+                                          c("takeaway", "turnover on downs", "other")), collapse = ", "), ".")), 92),
+         "\n", source_note(nrow(drives)))) +
+  theme_project() +
+  theme(panel.grid.major = element_blank(), panel.spacing = unit(12, "pt"),
+        strip.text = element_text(hjust = 0, size = 11.5, margin = margin(b = 4)))
+save_figure(fig7, "fig07_points_by_band_and_start", 7.2)

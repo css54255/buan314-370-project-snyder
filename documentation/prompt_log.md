@@ -715,4 +715,11 @@ Part 7
 - Received: answers to the four questions and five problems: (1) three lines overlap in one panel, though the comparison is two separate pairs; (2) the 7 and 3 bands in the title are not marked on the chart; (3) the lines to the open dots look as solid as the rest, though one dot rests on 4 drives; (4) the dots do not show that group sizes run from 4 to 10,992 drives; (5) "other" is not explained on this figure. Claude suggested keeping the line chart but splitting it into two stacked panels. The figure was not changed; I choose the fixes.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: read Claude's review of the figure, agreed with the suggested fixes
+
+## 2026-12-16 - Prompt 7.3: Fixes to figure 7
+- Asked: "Fix those four" (problems 1, 2, 3 and 5 from the review)
+- Received: the figure now has two stacked panels, takeaway with turnover on downs and takeaway with other; bands where the takeaway mean is higher are shaded and counted in each panel's heading (7 and 3 of 10); lines that touch an open dot are dashed; the caption says other drives mostly follow a kickoff or punt (23,362 of 24,055). The title and all numbers are unchanged, and the means and counts still match table 07a. The figure is now 7.2 inches tall, up from 5.
+- Problems: the first try had stray vertical gridlines and labels on top of lines. Claude fixed both.
+- Files changed: scripts/08_figures.R, output/figures/fig07_points_by_band_and_start.png and .pdf, documentation/prompt_log.md (this entry)
 - What I did:
