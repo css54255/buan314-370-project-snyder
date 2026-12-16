@@ -802,3 +802,10 @@ Part 8
 - Problems: none
 - Files changed: scripts/09_models.R (new), output/tables/model_plan_evidence.csv, model_plan_deep_pass.csv, model_plan_pairs.csv and model_plan_excluded.csv (new), documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-16 - Options for each predictor
+- Asked: "what are my options for each predictor"
+- Received: for each candidate, the choices (use it in the points model, the scoring model, both or neither) and what a positive or negative expected direction would mean. Claude left the choice of predictors, the directions and the reasons to me.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
