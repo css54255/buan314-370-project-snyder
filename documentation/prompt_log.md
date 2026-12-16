@@ -667,3 +667,10 @@ Part 7
 - Problems: Claude fixed the legend, the vertical axis wording and the open dots after looking at the first version. The open dots are all one size, so their size does not show their number of drives; the caption says so.
 - Files changed: scripts/08_figures.R, output/figures/fig06_points_by_position.png and .pdf (new), documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-16 - Prompt 7.3: Review of figure 6
+- Asked: "Run as written" (Prompt 7.3 as drafted by Claude and shown to me, the same wording as for figure 5 except: "Context: Figure 6 (fig06_points_by_position.png) is saved in output/figures." and "The intended comparison is drives that start close to the end zone against drives that start far from it.")
+- Received: answers to the four questions and five problems: (1) the two averages in the title are not marked on the chart; (2) the open dots, which rest on the fewest drives, stand out the most; (3) the gray dots look like the "other" group's gray; (4) the dots near 75 yards overlap; (5) the mean hides that 17,385 of 28,403 drives (61.2%) score no points. Claude advised keeping the scatter plot. The figure was not changed; I choose the fixes.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
