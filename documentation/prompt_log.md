@@ -832,3 +832,10 @@ Part 8
 - Problems: the first-play deep pass reason may need one more revision before fitting.
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-16 - Final reason for the first-play deep pass (before any model was fitted)
+- Asked: "for the first-play deep pass, change the reasoning to because deep passes are less likely to be executed compared to a run or shorter pass due to the need for pass blocking to hold up, and differing quarterback ability across the league"
+- Received: the new reason replaces the earlier one; the expected direction is still minus. Claude said it fits, because it is about the throw itself and not field position. All nine directions and reasons are now final. Prompt 8.2 is drafted and waiting for my approval.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
