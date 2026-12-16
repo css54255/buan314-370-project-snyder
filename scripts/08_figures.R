@@ -353,3 +353,55 @@ fig9a <- ggplot(s9a, aes(gap, row)) +
          source_note(s9a$takeaway_drives[1] + s9a$downs_drives[1]))) +
   theme_project() + theme(panel.grid.major.y = element_blank())
 save_figure(fig9a, "fig09a_gap_by_quarter", 5)
+
+# ---- Correlation heat map (sub-question 6; Prompt 6.4 redrawn in the style) --
+# Outcomes of the drive first, then conditions. The first play is not known when
+# the drive starts, so it is not one of the starting conditions in the title.
+outcomes_c <- c("points", "any_score", "touchdown", "turnover")
+starting_c <- c("yards_to_end_zone", "after_takeaway", "score_margin", "spread_offense", "home_offense",
+                "half_seconds_left", "quarter", "drive_number", "week", "season")
+vars_c <- c("points", "any_score", "touchdown", "turnover", "yards_to_end_zone", "after_takeaway", "score_margin",
+            "spread_offense", "home_offense", "first_play_deep", "half_seconds_left", "quarter", "drive_number",
+            "week", "season")
+m_c <- cor(drives[vars_c])
+saved_c <- as.matrix(read.csv("output/tables/correlation_matrix.csv", check.names = FALSE, row.names = 1))
+labels_c <- unname(vapply(vars_c, lab, ""))
+stopifnot(identical(rownames(saved_c), labels_c), identical(colnames(saved_c), labels_c),
+          abs(m_c - saved_c) < 0.00006)
+with_points <- m_c["points", starting_c]
+cat("\nCorrelation of each starting condition with points, strongest first:\n")
+print(round(with_points[order(-abs(with_points))], 3))
+stopifnot(names(which.max(abs(with_points))) == "yards_to_end_zone",
+          sprintf("%.2f", with_points[["yards_to_end_zone"]]) == "-0.22")
+cat("All 225 correlations match correlation_matrix.csv.\n")
+
+k <- length(vars_c)
+cells_c <- expand.grid(row = seq_len(k), col = seq_len(k))
+cells_c <- cells_c[cells_c$row > cells_c$col, ]
+cells_c$value <- m_c[cbind(cells_c$row, cells_c$col)]
+cells_c$text <- sub("^-0\\.00$", "0.00", sprintf("%.2f", cells_c$value))
+heat <- ggplot(cells_c, aes(col, row)) +
+  geom_tile(aes(fill = value), color = "white", linewidth = 0.5) +
+  geom_text(aes(label = text, color = abs(value) > 0.75), size = 7 / .pt) +
+  geom_text(data = data.frame(row = seq_len(k), col = seq_len(k)), aes(label = row), size = 8 / .pt, fontface = "bold",
+            color = ink[["muted"]]) +
+  annotate("rect", xmin = 0.5, xmax = 1.5, ymin = 1.5, ymax = k + 0.5, fill = NA, color = ink[["text"]], linewidth = 0.6) +
+  scale_fill_correlation() +
+  scale_color_manual(values = c("FALSE" = ink[["text"]], "TRUE" = "white"), guide = "none") +
+  scale_x_continuous(breaks = seq_len(k), limits = c(0.45, k + 0.55), expand = c(0, 0)) +
+  scale_y_reverse(breaks = seq_len(k), limits = c(k + 0.55, 0.35), expand = c(0, 0),
+                  labels = sprintf("%s (%d)", vapply(labels_c, wrap, "", width = 36), seq_len(k))) +
+  coord_fixed() +
+  labs(title = wrap(paste("Of everything known when a drive starts, yards to the end zone has the strongest",
+                          "correlation with points, at -0.22"), 60),
+       x = "Variable number, from the list on the left", y = NULL,
+       caption = paste0(wrap(paste(
+         "The outlined column shows each variable's correlation with points. Each pair appears once.",
+         "The diagonal gives the variable numbers. Yes/no variables are coded 1 = yes and 0 = no."), 92),
+         "\n", source_note(nrow(drives)))) +
+  theme_project() +
+  theme(panel.grid.major = element_blank(), axis.text.y = element_text(size = 8, lineheight = 0.9),
+        axis.text.x = element_text(size = 8), axis.title.x = element_text(size = 10), legend.position = "inside",
+        legend.position.inside = c(0.97, 0.97), legend.justification = c(1, 1), legend.title = element_text(size = 10),
+        legend.text = element_text(size = 9), plot.margin = margin(10, 8, 10, 10))
+save_figure(heat, "fig_correlation_heatmap", 6.25)
