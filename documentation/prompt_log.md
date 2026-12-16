@@ -764,4 +764,18 @@ Part 7
 - Received: the rows are now in three groups (how the drive ended, known when the drive starts, first play of the drive), and only the 10 starting conditions are outlined; the caption explains the minus sign and says most of the strongest colors are pairs related by definition; the bottom numbers are gone and every label fits on one or two lines. The deep pass variable moved to the end, so the numbers for variables 10 to 15 changed. The title and all values are unchanged and still match correlation_matrix.csv. All six figures are now made and reviewed, so Claude listed the six placeholder titles for me to rewrite, as I asked.
 - Problems: none
 - Files changed: scripts/08_figures.R, output/figures/fig_correlation_heatmap.png and .pdf, documentation/prompt_log.md (this entry)
+- What I did: Agreed with new chart compared to old chart, gave Claude my chart titles in my own words and asked for corrections
+
+## 2026-12-16 - My titles for the six figures
+- Asked: "box plot title was my own, scatter plot - Drives starting in the 10 yard band closest to the end zone (1-10) average 5.60 yards per drive, compared with drives starting 91 or more yards from the end zone averaging 1.34 points per drive, dumbbell - Compared within the same 10-yard bands, the average points for drives after a takeaway reduces from 0.94 to 0.47 vs turnover on downs drives, and 0.99 to -0.10 vs Other drives, Two panels - Within the same 10-yard band, drives after a takeaway yield a higher points-scored average in 7 of 10 bands compared to turnover on downs, but only 3 of 10 compared to Other drives, Dot plot - Within the same 10 yard bands, drives after a takeaway average 0.36 more points than drives after a turnover on downs in the 4th quarter, compared to 0.05 more point for all other quarters, Heat map - Considering all variables from the study at the start of a drive, yards from the end zone has the strongest correlation of -0.22 with points. Let me know if anything is unclear or needs changed"
+- Received: every number matches its table. Two titles need a correction: the scatter plot says "5.60 yards" where it should say points, and the dumbbell title says the average points fall when it is the gap between the groups that falls. Claude suggested small wording edits to the other three new titles. The box plot title stays as it is (Claude's shorter version of my sentence, which I approved). No figure was changed yet.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Reviewed Claude's suggested tweaks to my titles, accepted each proposed revision
+
+## 2026-12-16 - Put my titles on the figures
+- Asked: "Use the edited titles"
+- Received: five figures now carry my titles with the edits I approved (figures 6, 7, 9, 9a and the heat map). The box plot title is unchanged. Only the titles changed; every figure still matches its table. Claude viewed all six figures together and every title fits on three lines.
+- Problems: none
+- Files changed: scripts/08_figures.R, output/figures/ (fig06, fig07, fig09, fig09a and fig_correlation_heatmap, .png and .pdf), documentation/prompt_log.md (this entry and the one before it)
 - What I did:

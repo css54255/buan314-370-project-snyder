@@ -137,8 +137,8 @@ fig6 <- ggplot(s6, aes(yards_to_end_zone, points)) +   # lines first, so they ne
                   guide = guide_legend(override.aes = list(color = "white"))) +
   scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 20), expand = expansion(add = 1)) +
   scale_y_continuous(limits = c(0, 8), breaks = seq(0, 8, 2), expand = expansion(add = c(0, 0.1))) +
-  labs(title = wrap(paste("Drives that start within 10 yards of the end zone average 5.60 points,",
-                          "compared with 1.34 for drives that start 91 or more yards away"), 56),
+  labs(title = wrap(paste("Drives starting in the 10-yard band closest to the end zone average 5.60 points,",
+                          "compared with 1.34 points for drives starting 91 or more yards away"), 62),
        x = lab("yards_to_end_zone"), y = wrap(sub("^Points", "Mean points", lab("points")), 30),
        caption = paste0(wrap(sprintf(paste(
          "Each dot is the mean for one starting yard line. Open dots, all drawn at one size, have fewer than 30 drives",
@@ -198,8 +198,8 @@ fig9 <- ggplot(s9, aes(y = row, color = group)) +
   scale_x_continuous(limits = c(-0.5, 1.15), breaks = seq(-0.5, 1, 0.25)) +
   scale_y_continuous(limits = c(0.5, 3.25), breaks = s9$row, expand = c(0, 0),
                      labels = sprintf("%s\n(%s drives)", c("Turnover\non downs", "Other"), comma(s9$comparison_drives))) +
-  labs(title = wrap(paste("Within the same 10-yard bands, the takeaway advantage shrinks from 0.94 to 0.47 points",
-                          "over turnover on downs, and from 0.99 to -0.10 over other drives"), 58),
+  labs(title = wrap(paste("Compared within the same 10-yard bands, the gap in average points after a takeaway shrinks",
+                          "from 0.94 to 0.47 vs turnover on downs drives, and from 0.99 to -0.10 vs other drives"), 62),
        x = sub("^Points", "Gap in mean points", lab("points")), y = "Takeaway compared with",
        caption = paste0(wrap(sprintf(paste(
          "Open dots compare all drives. Filled dots compare drives that started in the same 10-yard band: the gap",
@@ -271,8 +271,8 @@ fig7 <- ggplot(p7) +
   scale_linetype_manual(values = c("FALSE" = "solid", "TRUE" = "22"), guide = "none") +
   scale_x_continuous(breaks = seq_along(bands), labels = sub(" to ", "-", bands), expand = expansion(add = c(0.1, 0.4))) +
   scale_y_continuous(limits = c(0, 6.6), breaks = seq(0, 6, 2), expand = c(0, 0)) +
-  labs(title = wrap(paste("Within the same 10-yard band, takeaway drives average more points than turnover on downs",
-                          "drives in 7 of 10 bands, but more than other drives in only 3 of 10"), 56),
+  labs(title = wrap(paste("Within the same 10-yard band, drives after a takeaway average more points in 7 of 10 bands",
+                          "compared with turnover on downs drives, but in only 3 of 10 compared with other drives"), 62),
        x = wrap(paste0(lab("yards_to_end_zone"), ", in 10-yard bands"), 60),
        y = sub("^Points", "Mean points", lab("points")),
        caption = paste0(wrap(paste(
@@ -340,8 +340,8 @@ fig9a <- ggplot(s9a, aes(gap, row)) +
   scale_y_continuous(limits = c(0.5, 4.3), breaks = s9a$row, expand = c(0, 0),
                      labels = sprintf("%s\n%s takeaway,\n%s turnover on downs", c("Whole game:", "Fourth quarter:", "Rest of the game:"),
                                       comma(s9a$takeaway_drives), comma(s9a$downs_drives))) +
-  labs(title = wrap(paste("Within the same 10-yard bands, takeaway drives average 0.36 more points than turnover on",
-                          "downs drives in the fourth quarter, but only 0.05 more in the rest of the game"), 63),
+  labs(title = wrap(paste("Within the same 10-yard bands, drives after a takeaway average 0.36 more points than drives",
+                          "after a turnover on downs in the 4th quarter, compared with 0.05 more in the rest of the game"), 64),
        x = "Gap in mean points per drive within the same 10-yard\nbands, takeaway minus turnover on downs",
        y = "Part of the game (drives)",
        caption = paste0(wrap(sprintf(paste(
@@ -397,8 +397,8 @@ heat <- ggplot(cells_c, aes(col, place[row])) +
   scale_y_reverse(breaks = place, limits = c(max(place) + 0.55, 0.45), expand = c(0, 0),
                   labels = sprintf("%s (%d)", vapply(labels_c, wrap, "", width = 42), seq_len(k))) +
   coord_fixed() +
-  labs(title = wrap(paste("Of everything known when a drive starts, yards to the end zone has the strongest",
-                          "correlation with points, at -0.22"), 60),
+  labs(title = wrap(paste("Of all the variables in the study known at the start of a drive, yards from the end zone has",
+                          "the strongest correlation with points (-0.22)"), 62),
        x = "The same variables, in the same order (number on the diagonal)", y = NULL,
        caption = paste0(wrap(paste(
          "The outline marks how each starting condition is correlated with points. A minus sign means one variable",
