@@ -418,7 +418,7 @@ Part 4
 - Received: Prompt 5.5 from the course instructions with the blanks filled in and Claude's additions marked, shown in the chat for my review. The prompt was not run and no files other than this log were changed.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Reviewed and accepted Claude's prompt 5.5
 
 ## 2026-12-14 - Prompt 5.5: Write tests that guard the data
 - Asked: "Run as written" (Prompt 5.5 as drafted by Claude and shown to me: "Context: The processed data and codebook are complete. Ask: Write a validation script that stops with a clear message if any of these is false: the identifier is unique; the row count equals 28,403; every numeric variable lies inside its codebook range; every categorical variable takes only its codebook values; the row accounting from the wrangling log adds up. Run it. Also test that no value is missing, that the three start groups have 2,922, 1,426 and 24,055 drives, that no value in the processed file matches a player or coach name, player ID or play description from the raw files, and that the raw files still have the checksums in documentation/data_provenance.md. Name the script scripts/05_validate_data.R. The identifier is game_id and drive_number together. Constraints: The script only checks; it changes nothing. If a test fails, report it and do not adjust the test to make it pass. Read the ranges and allowed values from documentation/codebook.md, and the row counts from documentation/wrangling_log.md, instead of typing them into the script. Verify: Show the list of tests with pass or fail beside each one. Then run the script once on a temporary copy of the data with a few deliberate errors, and show that the tests catch them. Do not change the real file.")
@@ -580,7 +580,7 @@ Part 6
 - Received: the correlation matrix of 15 variables (28,403 drives), a heat map, and a list of 13 pairs at 0.2 or more, 8 of them related by definition. Yards to the end zone correlates -0.223 with points and -0.253 with any score. The codebook notes now say what 1 and 0 mean for all 6 yes/no variables. The rebuilt 2.3 data gave the logged values (29,341 drives; -0.21 and -0.235). No correlation changed by more than 0.05 after cleaning; the largest change was 0.040 (takeaway with yards to the end zone, -0.398 to -0.438). All 29 data tests pass.
 - Problems: none
 - Files changed: scripts/06_explore.R, scripts/04_write_codebook.R, documentation/codebook.md, output/tables (correlation_matrix.csv and correlation_pairs.csv, new), output/figures/correlation_heatmap.png (new), documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Reviewed and accepted the suggested prompt for 6.4
 
 ## 2026-12-15 - Shortlist of findings for the figures
 - Asked: "Suggest a shortlist"
@@ -608,4 +608,20 @@ Part 6
 - Received: one changed file since the last commit (this log, with my notes). The wrangling log needed nothing (the processed data did not change today) and the codebook is current (rebuilt from its script with no change; all 29 data tests pass). Claude showed the commit message before committing.
 - Problems: the Prompt 6.4 entry was missing from this log, probably overwritten when an older open copy was saved. Claude restored it from Git.
 - Files changed: documentation/prompt_log.md (this entry and the restored one)
+- What I did: Finished up for the day, ensured 'what I did' was entered for each new section of the prompt log
+
+Part 7
+
+## 2026-12-16 - Draft of Prompt 7.1
+- Asked: "Lets start part 7"
+- Received: Prompt 7.1 from the course instructions with the blank filled in and Claude's additions marked, shown in the chat for my review. The prompt was not run and no files other than this log were changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-16 - Prompt 7.1: One style and one palette
+- Asked: "Run as written" (Prompt 7.1 as drafted by Claude and shown to me: "Context: All figures in my project must look like one family, in the LaTeX report and in the HTML report. The categorical variables I will color by are start_type, with three categories: takeaway, turnover on downs, and other. Ask: Create one script that defines the figure style for the project and a fixed color for every category of those variables. Every later figure script will load it. Also save the colors in a small file the HTML report can use, so the two reports match. Name the script scripts/07_figure_style.R and the color file output/figure_colors.json. Also define the negative-to-positive color scale for the correlation heat map. Constraints: White background, light gridlines, text large enough for a slide. Colors must be distinguishable under the common forms of color-vision deficiency. A category keeps its color everywhere. The heat map colors must not look like any of the three group colors. Do not install any packages without asking me. Do not change the processed data. Verify: Save a sample figure showing every category in its color, and tell me how you checked the palette for color-vision deficiency. Name it output/figures/style_sample.png.")
+- Received: the style script, the color file and a sample figure. Takeaway is blue (#0F5299), turnover on downs orange (#DB7900), other gray (#737980); the heat map scale runs from pink (-1) to green (+1). The three group colors stay at least 13.4 apart (0 = identical, 100 = black to white) in simulations of three kinds of color blindness; the rule used was at least 8. The averages in the sample match table 03a (2,922, 1,426 and 24,055 drives). All 29 data tests pass.
+- Problems: for a color-blind reader, some heat map shades look like the group colors (distance 0.3 red-blind, 0.4 green-blind, 3.3 blue-blind; 16.3 in normal vision). The heat map shows no start groups and prints the value in every cell, so it can still be read.
+- Files changed: scripts/07_figure_style.R (new), output/figure_colors.json (new), output/figures/style_sample.png (new), documentation/prompt_log.md (this entry)
 - What I did:

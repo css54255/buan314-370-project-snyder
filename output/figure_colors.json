@@ -1,0 +1,30 @@
+{
+  "start_type": [
+    {
+      "value": "takeaway",
+      "label": "Takeaway",
+      "color": "#0F5299"
+    },
+    {
+      "value": "turnover_on_downs",
+      "label": "Turnover on downs",
+      "color": "#DB7900"
+    },
+    {
+      "value": "other",
+      "label": "Other",
+      "color": "#737980"
+    }
+  ],
+  "correlation": {
+    "negative": "#C51B7D",
+    "zero": "#F4F4F4",
+    "positive": "#4D9221"
+  },
+  "ink": {
+    "text": "#222222",
+    "muted": "#555555",
+    "grid": "#E3E3E3",
+    "background": "#FFFFFF"
+  }
+}
