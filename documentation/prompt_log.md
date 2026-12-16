@@ -617,11 +617,25 @@ Part 7
 - Received: Prompt 7.1 from the course instructions with the blank filled in and Claude's additions marked, shown in the chat for my review. The prompt was not run and no files other than this log were changed.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Asked Claude to start part 7 in a new session
 
 ## 2026-12-16 - Prompt 7.1: One style and one palette
 - Asked: "Run as written" (Prompt 7.1 as drafted by Claude and shown to me: "Context: All figures in my project must look like one family, in the LaTeX report and in the HTML report. The categorical variables I will color by are start_type, with three categories: takeaway, turnover on downs, and other. Ask: Create one script that defines the figure style for the project and a fixed color for every category of those variables. Every later figure script will load it. Also save the colors in a small file the HTML report can use, so the two reports match. Name the script scripts/07_figure_style.R and the color file output/figure_colors.json. Also define the negative-to-positive color scale for the correlation heat map. Constraints: White background, light gridlines, text large enough for a slide. Colors must be distinguishable under the common forms of color-vision deficiency. A category keeps its color everywhere. The heat map colors must not look like any of the three group colors. Do not install any packages without asking me. Do not change the processed data. Verify: Save a sample figure showing every category in its color, and tell me how you checked the palette for color-vision deficiency. Name it output/figures/style_sample.png.")
 - Received: the style script, the color file and a sample figure. Takeaway is blue (#0F5299), turnover on downs orange (#DB7900), other gray (#737980); the heat map scale runs from pink (-1) to green (+1). The three group colors stay at least 13.4 apart (0 = identical, 100 = black to white) in simulations of three kinds of color blindness; the rule used was at least 8. The averages in the sample match table 03a (2,922, 1,426 and 24,055 drives). All 29 data tests pass.
 - Problems: for a color-blind reader, some heat map shades look like the group colors (distance 0.3 red-blind, 0.4 green-blind, 3.3 blue-blind; 16.3 in normal vision). The heat map shows no start groups and prints the value in every cell, so it can still be read.
 - Files changed: scripts/07_figure_style.R (new), output/figure_colors.json (new), output/figures/style_sample.png (new), documentation/prompt_log.md (this entry)
+- What I did: Accepted Claude's prompt 7.1, reviewed the output and ensured that all project requirements were considered and implemented
+
+## 2026-12-16 - Suggested titles and draft of Prompt 7.2 (sub-question 5)
+- Asked: "Suggest some wording"
+- Received: three possible finding sentences for the starting position box plot, written by Claude from table 05a, and Prompt 7.2 filled in with the first one and Claude's additions marked. I choose or rewrite the sentence. The prompt was not run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked Claude for suggestion for the first figure title
+
+## 2026-12-16 - My title for the sub-question 5 figure, and medians added to the plan
+- Asked: "Use this: On average, a drive that starts after a takeaway typically starts from 50 yards away from the endzone, while drives after a turnover on downs and Other drives start 62 and 75 yards away, respectively. Is that clear and correct? Also, can you include medians into my sub-question 5 'what I found'?"
+- Received: the numbers are correct, but they are medians, and "on average" would be read as the mean (50.6, 63.2 and 73.7). Claude suggested removing "On average" and a shorter version of my sentence. Claude added the medians (50, 62 and 75 yards) to my sub-question 5 row. Prompt 7.2 has not been run.
+- Problems: none
+- Files changed: documentation/eda_plan.md (sub-question 5, "What I found"), documentation/prompt_log.md (this entry)
 - What I did:
