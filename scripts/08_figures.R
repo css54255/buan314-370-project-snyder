@@ -313,29 +313,43 @@ stopifnot(abs(s9a$gap - t9a[["Same-band gap"]]) < 0.00051, s9a$takeaway_drives =
 cat("Gaps and counts match table 09_check_a.\n")
 q4_share <- round(100 * s9a[2, c("downs_drives", "takeaway_drives")] / s9a[1, c("downs_drives", "takeaway_drives")])
 
-s9a$row <- c(1, 3, 2)   # fourth quarter on top, the all-drives reference at the bottom
+# The rest of the game has no turnover on downs drives in the 1 to 10 band, so the
+# fourth quarter is also worked out without that band, for a like-for-like check.
+no_band <- unique(ta$field_band[ta$quarter != 4 & !ta$field_band %in%
+                                  drives$field_band[drives$start_type == "turnover_on_downs" & !fourth]])
+stopifnot(identical(no_band, "1 to 10"))
+q4_same <- same_band(fourth & drives$field_band != no_band, "Fourth quarter, same nine bands")
+cat("\nFourth quarter without the 1 to 10 band:\n"); print(q4_same, row.names = FALSE, digits = 4)
+
+s9a$row <- c(1, 3, 2)   # fourth quarter on top, the whole-game reference at the bottom
+s9a$reference <- s9a$part == "All drives"
+orange <- c("FALSE" = group_colors[["Turnover on downs"]], "TRUE" = "#F0C08A")   # paler for the reference row
 fig9a <- ggplot(s9a, aes(gap, row)) +
   annotate("segment", x = 0, xend = 0, y = 0.5, yend = 4.02, color = ink[["text"]], linewidth = 0.6) +
   gap_label(data = s9a[1, ], aes(x = 0, y = 4.18, label = "No difference"), size = 3.7, fontface = "bold") +
   annotate("segment", x = 0.02, xend = 0.06, y = 3.75, yend = 3.75, color = ink[["muted"]], arrow = tip) +
   gap_label(data = s9a[1, ], aes(x = 0.07, y = 3.75, label = "Takeaway averages more"), hjust = 0, size = 3.7) +
-  geom_segment(aes(x = 0, xend = gap, yend = row), color = group_colors[["Turnover on downs"]], linewidth = 1.3) +
-  geom_point(color = group_colors[["Turnover on downs"]], size = 5.6) +
+  geom_segment(aes(x = 0, xend = gap, yend = row, color = reference, linewidth = reference)) +
+  geom_point(aes(color = reference, size = reference)) +
   geom_text(aes(x = gap + 0.025, label = sprintf("%.2f", gap)), hjust = 0, size = 4.2, color = ink[["text"]]) +
   annotate("segment", x = -Inf, xend = Inf, y = 1.5, yend = 1.5, color = ink[["muted"]], linewidth = 0.3, linetype = "22") +
+  scale_color_manual(values = orange, guide = "none") +
+  scale_linewidth_manual(values = c("FALSE" = 1.3, "TRUE" = 0.7), guide = "none") +
+  scale_size_manual(values = c("FALSE" = 5.6, "TRUE" = 4), guide = "none") +
   scale_x_continuous(limits = c(-0.1, 0.6), breaks = seq(0, 0.6, 0.2), expand = c(0, 0)) +
   scale_y_continuous(limits = c(0.5, 4.3), breaks = s9a$row, expand = c(0, 0),
-                     labels = sprintf("%s\n(%s takeaway,\n%s on downs)", c("All drives", "Fourth quarter", "Rest of the game"),
+                     labels = sprintf("%s\n%s takeaway,\n%s turnover on downs", c("Whole game:", "Fourth quarter:", "Rest of the game:"),
                                       comma(s9a$takeaway_drives), comma(s9a$downs_drives))) +
   labs(title = wrap(paste("Within the same 10-yard bands, takeaway drives average 0.36 more points than turnover on",
                           "downs drives in the fourth quarter, but only 0.05 more in the rest of the game"), 63),
-       x = paste0(sub("^Points", "Gap in mean points", lab("points")), ",\nwithin the same 10-yard bands"),
-       y = "Part of the game",
+       x = "Gap in mean points per drive within the same 10-yard\nbands, takeaway minus turnover on downs",
+       y = "Part of the game (drives)",
        caption = paste0(wrap(sprintf(paste(
-         "The all-drives gap is larger than both parts mainly because %d%% of turnover on downs drives start in the fourth",
-         "quarter, against %d%% of takeaway drives, and both groups score less then. Rest of the game includes overtime;",
-         "%d of its takeaway drives had no turnover on downs drives in their band and are left out."),
-         q4_share[[1]], q4_share[[2]], s9a$no_comparison[3]), 92), "\n",
+         "Rest of the game includes overtime and leaves out the 1 to 10 yard band (%d takeaway drives), which has no",
+         "turnover on downs drives to compare; without that band, the fourth-quarter gap is %.2f. The whole-game gap is",
+         "larger mainly because %d%% of turnover on downs drives start in the fourth quarter (takeaway: %d%%), when both",
+         "groups score less."),
+         s9a$no_comparison[3], q4_same$gap, q4_share[[1]], q4_share[[2]]), 92), "\n",
          source_note(s9a$takeaway_drives[1] + s9a$downs_drives[1]))) +
   theme_project() + theme(panel.grid.major.y = element_blank())
 save_figure(fig9a, "fig09a_gap_by_quarter", 5)

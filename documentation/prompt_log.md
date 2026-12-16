@@ -736,4 +736,11 @@ Part 7
 - Received: answers to the four questions and five problems: (1) "All drives" means 0.47 here but 0.94 in figure 9; (2) the reference row has the longest line and draws the eye first; (3) the axis does not say which group is subtracted, and "on downs" is unexplained shorthand; (4) the two rows do not use the same bands: without the 1 to 10 band, the fourth-quarter gap is 0.32 instead of 0.36 (807 takeaway and 679 turnover on downs drives); (5) each average hides a wide spread between bands (-0.46 to 0.63 in the rest of the game). Claude advised keeping the dot plot. The figure was not changed; I choose the fixes.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: looked over Claude's review of the figure, agreed with the problems and proposed fixes
+
+## 2026-12-16 - Prompt 7.3: Fixes to figure 9a
+- Asked: "Fix those four" (problems 1 to 4 from the review)
+- Received: the reference row is now called "Whole game" and drawn paler, thinner and smaller; the axis says takeaway minus turnover on downs, and each row spells out the group name; the caption now says the fourth-quarter gap is 0.32 without the 1 to 10 yard band (807 takeaway and 679 turnover on downs drives). The title and the three gaps are unchanged, and the gaps and counts still match table 09_check_a.
+- Problems: the first new vertical label ran into the title, so Claude shortened it.
+- Files changed: scripts/08_figures.R, output/figures/fig09a_gap_by_quarter.png and .pdf, documentation/prompt_log.md (this entry)
 - What I did:
