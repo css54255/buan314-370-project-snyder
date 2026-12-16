@@ -687,4 +687,11 @@ Part 7
 - Received: figure 9 as PNG and PDF. Overall and same-band gaps in mean points: 0.94 and 0.47 against turnover on downs (1,426 drives), 0.99 and -0.10 against other (24,055 drives), with 2,922 takeaway drives. Gaps and counts match table 09. The figure titles so far are Claude's wording; I will rewrite them when all six figures are done, and Claude saved a reminder.
 - Problems: in the first version lines ran through some labels and the caption was too long. Claude fixed both.
 - Files changed: scripts/08_figures.R, output/figures/fig09_gap_overall_vs_same_band.png and .pdf (new), documentation/prompt_log.md (this entry)
+- What I did: Accepted Claude's prompt, asked for a reminder to change the titles to my own words once all charts are completed
+
+## 2026-12-16 - Prompt 7.3: Review of figure 9
+- Asked: "Run as written" (Prompt 7.3 as drafted by Claude and shown to me, the same wording as for figure 5 except: "Context: Figure 9 (fig09_gap_overall_vs_same_band.png) is saved in output/figures." and "The intended comparison is the overall gap against the same-band gap. Leave the title's wording out of the review, since I will rewrite it later.")
+- Received: answers to the four questions and five problems: (1) "No difference" sits left of zero, so the left side of the chart is mislabeled; (2) nothing shows the order, and left to right reads backward; (3) the dots look more certain than they are (the same-band gap against turnover on downs runs from 0.07 to 0.84 by season); (4) "All drives" and "Same 10-yard band" are labeled on the top row only; (5) the vertical axis has no label. Claude advised keeping the dumbbell chart. The figure was not changed; I choose the fixes.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
