@@ -809,3 +809,19 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-16 - My predictors and expected directions (before any model was fitted)
+- Asked: "Setup: suggested / my changes:
+  Yards to the end zone: -, because as you get further from the end zone, you have more distance to get into scoring position
+  Pregame spread: + , because better teams with a higher point spread usually have more talent, which would give a better chance for scoring points
+  Seconds left in the half: + , because if there are more seconds left in the half, the teams have more time to make decisions and less pressure to score
+  Score margin: - , because a team that is down by more points is more likely to take risks to score more points
+  After a takeaway (vs. other): + , because the momentum of the game shifts for the offense when the defense or special teams gets a takeaway
+  After a turnover on downs (vs. other): + , because this also creates a momentum shift
+  Home offense: + , because as fans are quieter for the home offense, they have an easier time running their offense, as well as being more comfortable
+  First-play deep pass: - , because the play caller might not be as likely to take a risk on the first play
+  Deep pass x takeaway: + , because the play caller has momentum on his side, and the offense may feel more comfortable with taking that risk. -- please let me know if my answers make sense, not sure if i did that correctly"
+- Received: seven of the nine make sense as written, with one optional wording fix (seconds left in the half). The two deep-pass reasons explain how often a deep pass is called, not whether drives that start with one score more, so Claude asked me to rethink those two. Claude read the setup as the suggested one: the six candidates in both models, plus the deep pass and its product with a takeaway start in the points model only.
+- Problems: the two deep-pass reasons answer a different question; to be revised before fitting.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
