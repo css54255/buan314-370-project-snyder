@@ -285,3 +285,57 @@ fig7 <- ggplot(p7) +
   theme(panel.grid.major = element_blank(), panel.spacing = unit(12, "pt"),
         strip.text = element_text(hjust = 0, size = 11.5, margin = margin(b = 4)))
 save_figure(fig7, "fig07_points_by_band_and_start", 7.2)
+
+# ---- Figure 9a: same-band gap by part of the game (dot plot, check A) -------
+# Gap in mean points, takeaway minus turnover on downs. A band with no drives in
+# one of the groups cannot be compared; it is left out and its drives are counted.
+same_band <- function(keep, name) {
+  a <- drives[keep & drives$start_type == "takeaway", ]
+  b <- drives[keep & drives$start_type == "turnover_on_downs", ]
+  w <- tapply(a$points, a$field_band, length)
+  gap <- tapply(a$points, a$field_band, mean) - tapply(b$points, b$field_band, mean)[names(w)]
+  ok <- !is.na(gap)
+  data.frame(part = name, gap = sum(w[ok] * gap[ok]) / sum(w[ok]), takeaway_drives = nrow(a), downs_drives = nrow(b),
+             takeaway_mean = mean(a$points), downs_mean = mean(b$points), no_comparison = sum(w[!ok]))
+}
+fourth <- drives$quarter == 4
+s9a <- rbind(same_band(TRUE, "All drives"), same_band(fourth, "Fourth quarter"),
+             same_band(!fourth, "Rest of the game, with overtime"))
+cat("\nNumbers behind figure 9a (same-band gap in mean points, takeaway minus turnover on downs):\n")
+print(s9a, row.names = FALSE, digits = 4)
+t9a <- read.csv("output/tables/09_check_a_score_and_clock.csv", check.names = FALSE)
+t9a <- t9a[t9a$Outcome == lab("points") & t9a[["Takeaway compared with"]] == "Turnover on downs", ]
+t9a <- t9a[match(s9a$part, t9a[["Drives included"]]), ]
+stopifnot(abs(s9a$gap - t9a[["Same-band gap"]]) < 0.00051, s9a$takeaway_drives == t9a[["Takeaway drives"]],
+          s9a$downs_drives == t9a[["Comparison drives"]],
+          s9a$no_comparison == t9a[["Takeaway drives in bands with no comparison"]],
+          sprintf("%.2f", s9a$gap) == c("0.47", "0.36", "0.05"))
+cat("Gaps and counts match table 09_check_a.\n")
+q4_share <- round(100 * s9a[2, c("downs_drives", "takeaway_drives")] / s9a[1, c("downs_drives", "takeaway_drives")])
+
+s9a$row <- c(1, 3, 2)   # fourth quarter on top, the all-drives reference at the bottom
+fig9a <- ggplot(s9a, aes(gap, row)) +
+  annotate("segment", x = 0, xend = 0, y = 0.5, yend = 4.02, color = ink[["text"]], linewidth = 0.6) +
+  gap_label(data = s9a[1, ], aes(x = 0, y = 4.18, label = "No difference"), size = 3.7, fontface = "bold") +
+  annotate("segment", x = 0.02, xend = 0.06, y = 3.75, yend = 3.75, color = ink[["muted"]], arrow = tip) +
+  gap_label(data = s9a[1, ], aes(x = 0.07, y = 3.75, label = "Takeaway averages more"), hjust = 0, size = 3.7) +
+  geom_segment(aes(x = 0, xend = gap, yend = row), color = group_colors[["Turnover on downs"]], linewidth = 1.3) +
+  geom_point(color = group_colors[["Turnover on downs"]], size = 5.6) +
+  geom_text(aes(x = gap + 0.025, label = sprintf("%.2f", gap)), hjust = 0, size = 4.2, color = ink[["text"]]) +
+  annotate("segment", x = -Inf, xend = Inf, y = 1.5, yend = 1.5, color = ink[["muted"]], linewidth = 0.3, linetype = "22") +
+  scale_x_continuous(limits = c(-0.1, 0.6), breaks = seq(0, 0.6, 0.2), expand = c(0, 0)) +
+  scale_y_continuous(limits = c(0.5, 4.3), breaks = s9a$row, expand = c(0, 0),
+                     labels = sprintf("%s\n(%s takeaway,\n%s on downs)", c("All drives", "Fourth quarter", "Rest of the game"),
+                                      comma(s9a$takeaway_drives), comma(s9a$downs_drives))) +
+  labs(title = wrap(paste("Within the same 10-yard bands, takeaway drives average 0.36 more points than turnover on",
+                          "downs drives in the fourth quarter, but only 0.05 more in the rest of the game"), 63),
+       x = paste0(sub("^Points", "Gap in mean points", lab("points")), ",\nwithin the same 10-yard bands"),
+       y = "Part of the game",
+       caption = paste0(wrap(sprintf(paste(
+         "The all-drives gap is larger than both parts mainly because %d%% of turnover on downs drives start in the fourth",
+         "quarter, against %d%% of takeaway drives, and both groups score less then. Rest of the game includes overtime;",
+         "%d of its takeaway drives had no turnover on downs drives in their band and are left out."),
+         q4_share[[1]], q4_share[[2]], s9a$no_comparison[3]), 92), "\n",
+         source_note(s9a$takeaway_drives[1] + s9a$downs_drives[1]))) +
+  theme_project() + theme(panel.grid.major.y = element_blank())
+save_figure(fig9a, "fig09a_gap_by_quarter", 5)
