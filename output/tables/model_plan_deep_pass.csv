@@ -1,0 +1,13 @@
+"Which drives","Target","Group","Drives","Average","Difference","Unit","Correlation"
+"All drives","points","Deep pass",1461,2.546,0.511,"points",0.0394
+"All drives","points","No deep pass",26942,2.036,,"points",0.0394
+"After a takeaway","points","Deep pass",126,3.23,0.295,"points",0.0201
+"After a takeaway","points","No deep pass",2796,2.935,,"points",0.0201
+"All other drives","points","Deep pass",1335,2.482,0.55,"points",0.0433
+"All other drives","points","No deep pass",24146,1.931,,"points",0.0433
+"All drives","any_score","Deep pass",1461,45.654,7.234,"percentage points",0.0328
+"All drives","any_score","No deep pass",26942,38.42,,"percentage points",0.0328
+"After a takeaway","any_score","Deep pass",126,57.143,0.705,"percentage points",0.0029
+"After a takeaway","any_score","No deep pass",2796,56.438,,"percentage points",0.0029
+"All other drives","any_score","Deep pass",1335,44.569,8.236,"percentage points",0.0381
+"All other drives","any_score","No deep pass",24146,36.333,,"percentage points",0.0381

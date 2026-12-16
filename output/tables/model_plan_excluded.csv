@@ -1,0 +1,16 @@
+"Column","Reason","Correlation with points","Correlation with any_score","Drives"
+"points","The numeric target; another version of any_score, known only after the drive",1,0.9041,28403
+"any_score","The yes-or-no target; another version of points, known only after the drive",0.9041,1,28403
+"touchdown","Another version of both targets; known only after the drive",0.9256,0.6817,28403
+"turnover","Known only after the drive; a drive that scores cannot end in a turnover",-0.2592,-0.2867,28403
+"first_play_deep","Known only after the first snap; shown separately",0.0394,0.0328,28403
+"after_takeaway","Another version of start_type (its takeaway group)",0.1048,0.1228,28403
+"start_detail","More detailed version of start_type; 15 labels, some with 1 or 2 drives",,,28403
+"field_band","Another version of yards_to_end_zone (grouped in tens)",,,28403
+"quarter","Known in time, but not in the problem statement; above 0.8 with drive_number",-0.0306,-0.0383,28403
+"drive_number","Known in time, but not in the problem statement; above 0.8 with quarter",-0.0442,-0.0491,28403
+"season","Known in time, but not in the problem statement",0.0141,0.0181,28403
+"week","Known in time, but not in the problem statement",2e-04,-6e-04,28403
+"offense","Known in time, but not in the problem statement; 32 teams",,,28403
+"defense","Known in time, but not in the problem statement; 32 teams",,,28403
+"game_id","Identifies the row",,,28403
