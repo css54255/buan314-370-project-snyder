@@ -825,3 +825,10 @@ Part 8
 - Problems: the two deep-pass reasons answer a different question; to be revised before fitting.
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-16 - Revised reasons for three predictors (before any model was fitted)
+- Asked: "first play deep pass, -, because taking all drives into account, many start well behind midfield, and success from further away from the end zone is less likely. Deep pass x takeaway, +, because the momentum from the takeaway gives play callers and offensive players more confidence to execute a deep pass. also please make that fic for seconds left, i agree, and yes to the setup that is correct"
+- Received: the revised reasons are recorded here; all nine directions are unchanged. Seconds left in the half now reads (wording edited by Claude at my request): "+, because if there are more seconds left in the half, the teams have more time to make decisions and are less rushed, which leads to better drives." Setup confirmed: the six candidates in both models, plus the deep pass and its product with a takeaway start in the points model only. Claude said the product reason now fits, but the first-play deep pass reason is about field position, which the model already holds fixed through yards to the end zone. Claude also drafted Prompt 8.2 for my approval.
+- Problems: the first-play deep pass reason may need one more revision before fitting.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
