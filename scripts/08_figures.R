@@ -207,3 +207,51 @@ fig9 <- ggplot(s9, aes(y = row, color = group)) +
          comma(nrow(ta))), 92), "\n", source_note(nrow(drives)))) +
   theme_project() + theme(panel.grid.major.y = element_blank())
 save_figure(fig9, "fig09_gap_overall_vs_same_band", 4.8)
+
+# ---- Figure 7: points by band and start group (line chart) ------------------
+bands <- c("1 to 10", "11 to 20", "21 to 30", "31 to 40", "41 to 50", "51 to 60",
+           "61 to 70", "71 to 80", "81 to 90", "91 to 99")
+stopifnot(drives$field_band %in% bands)
+s7 <- aggregate(points ~ group + field_band, drives, function(x) c(mean = mean(x), drives = length(x)))
+s7 <- data.frame(group = s7$group, band = factor(s7$field_band, levels = bands), mean = s7$points[, "mean"],
+                 drives = s7$points[, "drives"])
+s7 <- s7[order(s7$band, s7$group), ]
+s7$few <- s7$drives < 30
+cat("\nNumbers behind figure 7 (mean points by band and start group):\n"); print(s7, row.names = FALSE, digits = 4)
+
+t7a <- read.csv("output/tables/07a_points_by_start_and_band.csv", check.names = FALSE)
+t7a <- t7a[match(paste(s7$band, s7$group), paste(t7a[[1]], t7a[[2]])), ]
+m7 <- tapply(s7$mean, list(s7$band, s7$group), mean)
+higher <- c(sum(m7[, "Takeaway"] > m7[, "Turnover on downs"]), sum(m7[, "Takeaway"] > m7[, "Other"]))
+t7c <- read.csv("output/tables/07c_points_bands_higher_lower.csv", check.names = FALSE)
+stopifnot(nrow(s7) == 30, s7$drives == t7a$Drives, abs(s7$mean - t7a[["Mean points"]]) < 0.00051,
+          sum(s7$drives) == nrow(drives), higher == c(7, 3))
+cat("Means and counts match table 07a. Bands where takeaway is higher:", higher[1], "against turnover on downs,",
+    higher[2], "against other.\n")
+
+names7 <- data.frame(group = factor(levels(drives$group), levels = levels(drives$group)),
+                     x = c(5.35, 3.35, 2.45), y = c(3.65, 1.55, 5.7), hjust = c(0, 1, 0),
+                     x0 = c(5.3, 3.4, 2.4), y0 = c(3.55, 1.68, 5.65), x1 = c(5.07, 3.87, 2.1), y1 = c(3.2, 2.4, 5.4))
+s7 <- s7[order(-as.numeric(s7$group)), ]   # takeaway is drawn last, on top
+fig7 <- ggplot(s7, aes(as.numeric(band), mean, color = group)) +
+  geom_line(aes(group = -as.numeric(group)), linewidth = 1) +
+  geom_point(data = s7[!s7$few, ], shape = 16, size = 2.6) +
+  geom_point(data = s7[s7$few, ], shape = 21, size = 2.4, stroke = 1.1, fill = "white") +
+  geom_segment(data = names7, aes(x = x0, y = y0, xend = x1, yend = y1), linewidth = 0.4) +
+  geom_text(data = names7, aes(x = x, y = y, label = group, hjust = hjust), size = 4, fontface = "bold",
+            color = ink[["text"]]) +
+  annotate("segment", x = 1.7, xend = 0.8, y = 6.65, yend = 6.65, color = ink[["muted"]], arrow = tip) +
+  annotate("text", x = 1.85, y = 6.65, label = "Closer to scoring", hjust = 0, size = 3.7, color = ink[["muted"]]) +
+  scale_color_group(guide = "none") +
+  scale_x_continuous(breaks = seq_along(bands), labels = sub(" to ", "-", bands), expand = expansion(add = 0.4)) +
+  scale_y_continuous(limits = c(0, 7), breaks = seq(0, 6, 2), expand = expansion(add = c(0, 0))) +
+  labs(title = wrap(paste("Within the same 10-yard band, takeaway drives average more points than turnover on downs",
+                          "drives in 7 of 10 bands, but more than other drives in only 3 of 10"), 56),
+       x = wrap(paste0(lab("yards_to_end_zone"), ", in 10-yard bands"), 60),
+       y = wrap(sub("^Points", "Mean points", lab("points")), 30),
+       caption = paste0(wrap(sprintf(
+         "Open dots are means of fewer than 30 drives (%d of 30 dots). Drives: %s.", sum(s7$few),
+         paste(sprintf("%s %s", comma(as.vector(table(drives$group))), c("takeaway", "turnover on downs", "other")),
+               collapse = ", ")), 92), "\n", source_note(nrow(drives)))) +
+  theme_project() + theme(panel.grid.major.x = element_blank())
+save_figure(fig7, "fig07_points_by_band_and_start", 5)
