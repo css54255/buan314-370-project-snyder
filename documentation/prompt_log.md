@@ -645,4 +645,11 @@ Part 7
 - Received: the figures script and figure 5 as PNG and PDF. Medians 50, 62 and 75 yards (2,922 takeaway, 1,426 turnover on downs and 24,055 other drives). Medians, quartiles and counts match table 05a. 1,674 other drives are drawn as dots beyond the whiskers; the other two groups have none.
 - Problems: in the first version the median line was hard to see on blue, a gridline crossed a label and the title wrapped badly. Claude fixed all three.
 - Files changed: scripts/08_figures.R (new), output/figures/fig05_start_position.png and .pdf (new), documentation/prompt_log.md (this entry)
+- What I did: Accepted Claude's prompt 7.2, reviewed the figure Claude created
+
+## 2026-12-16 - Prompt 7.3: Review of figure 5
+- Asked: "Run as written" (Prompt 7.3 as drafted by Claude and shown to me: "Context: Figure 5 (fig05_start_position.png) is saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: the 'Standards every figure must meet' and 'Questions to ask of every figure' lists in Part 7 of the course instructions file. Ask: Look at the saved image and review it as a critical reader. First answer the four questions for this figure: the mapping to the axes; the use of color, size and shape; panels against overlay; and whether each mapping suits the type of its variable. Then list up to five problems, most serious first, and for each say what the reader would misread or miss. Constraints: Change nothing yet. Say whether a different chart form would make my intended comparison easier, and why. The intended comparison is takeaway drives against the other two groups. Verify: After I choose which problems to fix, show the old and new versions side by side.")
+- Received: answers to the four questions and four problems: (1) higher on the chart means farther from scoring; (2) the dots for other drives look like more drives than they are (1,674 of 24,055, 7.0%); (3) "other" is not explained (23,362 of 24,055, 97.1%, follow a kickoff or punt); (4) "typically" hides the spread (397 of 2,922 takeaway drives, 13.6%, start within 5 yards of the median). Claude suggested turning the boxes sideways. The figure was not changed; I choose the fixes.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
