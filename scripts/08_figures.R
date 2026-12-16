@@ -54,23 +54,37 @@ stopifnot(s5$drives == t5$Drives, s5$median == t5$Median,
           s5$median == c(50, 62, 75))   # the numbers typed in the title
 cat("Medians, quartiles and counts match table 05a.\n")
 
-fig5 <- ggplot(drives, aes(group, yards_to_end_zone, fill = group)) +
+# Drives beyond the whiskers are drawn as small, light dots, spread up and down
+# at random so they do not pile up into one dark line (the seed keeps them fixed).
+s5$row <- 4 - as.numeric(s5$group)   # takeaway on top
+fences <- s5[match(drives$group, s5$group), ]
+beyond <- drives[drives$yards_to_end_zone < fences$whisker_low | drives$yards_to_end_zone > fences$whisker_high, ]
+stopifnot(nrow(beyond) == sum(s5$dots))
+kick_punt <- sum(drives$start_type == "other" & drives$start_detail %in% c("KICKOFF", "PUNT"))
+n_other <- s5$drives[s5$group == "Other"]
+cat(sprintf("Other drives after a kickoff or punt: %s of %s\n", comma(kick_punt), comma(n_other)))
+
+fig5 <- ggplot(drives, aes(yards_to_end_zone, group, fill = group)) +
+  geom_point(data = beyond, position = position_jitter(width = 0, height = 0.16, seed = 314),
+             shape = 16, size = 0.45, alpha = 0.2, color = group_colors[["Other"]], show.legend = FALSE) +
   geom_boxplot(width = 0.5, color = ink[["text"]], linewidth = 0.5, staplewidth = 0.4,
-               median.color = "white", median.linewidth = 1.1,
-               outlier.size = 0.7, outlier.alpha = 0.25) +
-  geom_label(data = s5, aes(x = as.numeric(group) + 0.265, y = median, label = paste("Median", median)),
-            hjust = 0, size = 3.9, color = ink[["text"]], fill = "white",
-             border.color = NA, label.padding = unit(0.1, "lines")) +
+               median.color = "white", median.linewidth = 1.1, outliers = FALSE) +
+  geom_text(data = s5, aes(x = median, y = row + 0.38, label = paste("Median", median)),
+            size = 3.9, color = ink[["text"]]) +
+  annotate("segment", x = 12, xend = 1, y = 3.72, yend = 3.72, color = ink[["muted"]],
+           arrow = arrow(length = unit(0.08, "inches"), type = "closed")) +
+  annotate("text", x = 13.5, y = 3.72, label = "Closer to scoring", hjust = 0, size = 3.7, color = ink[["muted"]]) +
   scale_fill_group(guide = "none") +
-  scale_x_discrete(labels = setNames(sprintf("%s\n(%s drives)", s5$group, comma(s5$drives)), s5$group),
-                   expand = expansion(add = c(0.45, 0.75))) +
-  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 20), expand = expansion(add = 1)) +
+  scale_y_discrete(limits = rev(levels(drives$group)), expand = expansion(add = c(0.45, 0.85)),
+                   labels = setNames(sprintf("%s\n(%s drives)", s5$group, comma(s5$drives)), s5$group)) +
+  scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 20), expand = expansion(add = 1)) +
   labs(title = wrap(paste("Drives after a takeaway typically start 50 yards from the end zone,",
                           "compared with 62 after a turnover on downs and 75 for other drives"), 52),
-       x = lab("start_type"), y = wrap(lab("yards_to_end_zone"), 34),
-       caption = paste0(wrap(paste("\"Typically\" means the median, the white line in each box. The box holds the middle half",
-                                   "of the drives. Whiskers reach the farthest drive within 1.5 box lengths of the box;",
-                                   "dots are drives beyond that."), 92),
-                        "\n", source_note(nrow(drives)))) +
-  theme_project() + theme(panel.grid.major.x = element_blank())
+       x = lab("yards_to_end_zone"), y = wrap(lab("start_type"), 24),
+       caption = paste0(wrap(sprintf(paste(
+         "\"Typically\" means the median, the white line in each box. The box holds the middle half of the",
+         "drives. Whiskers reach the farthest drive within 1.5 box lengths of the box; dots are drives beyond",
+         "that, spread up and down so they can be seen. Other drives mostly follow a kickoff or punt (%s of %s)."),
+         comma(kick_punt), comma(n_other)), 92), "\n", source_note(nrow(drives)))) +
+  theme_project() + theme(panel.grid.major.y = element_blank())
 save_figure(fig5, "fig05_start_position", 5)

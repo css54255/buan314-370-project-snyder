@@ -652,4 +652,11 @@ Part 7
 - Received: answers to the four questions and four problems: (1) higher on the chart means farther from scoring; (2) the dots for other drives look like more drives than they are (1,674 of 24,055, 7.0%); (3) "other" is not explained (23,362 of 24,055, 97.1%, follow a kickoff or punt); (4) "typically" hides the spread (397 of 2,922 takeaway drives, 13.6%, start within 5 yards of the median). Claude suggested turning the boxes sideways. The figure was not changed; I choose the fixes.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: Concurred with Claude's problems and fixes for this chart. Easy fixes and agreed that only fixing the first 3 problems would be necessary
+
+## 2026-12-16 - Prompt 7.3: Fixes to figure 5
+- Asked: "Fix all three" (problems 1, 2 and 3 from the review)
+- Received: the boxes now run sideways with the end zone on the left and a "Closer to scoring" arrow; the dots are smaller, lighter and spread up and down; the caption says other drives mostly follow a kickoff or punt (23,362 of 24,055). The title and all numbers are unchanged, and the medians, quartiles and counts still match table 05a. Claude showed the old and new versions side by side.
+- Problems: the first try at lighter dots still looked too heavy, so Claude reduced them again. Claude deleted two temporary files of its own from the scratch folder without asking first.
+- Files changed: scripts/08_figures.R, output/figures/fig05_start_position.png and .pdf, documentation/prompt_log.md (this entry)
 - What I did:
