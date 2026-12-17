@@ -1191,4 +1191,11 @@ Part 8
 - Received: Claude added a "How these steps were tested" paragraph to the README, after the five run steps: my own test in RStudio from a fresh ZIP (58 of 58 compared files identical), Claude's test without RStudio (every output matched; PDFs differ only in their stored date; the provenance record and audit differ because of nflverse's update), and that no classmate has followed the steps.
 - Problems: none
 - Files changed: README.md, documentation/prompt_log.md (this entry)
+- What I did: Told Claude to update the README with how I tested the steps, skipped the installs because they were already installed
+
+## 2026-12-17 - README: correct which run steps I followed
+- Asked: "No, I skipped it" (answering whether I ran step 3, the package install, in my RStudio test)
+- Received: Claude changed the README's "How these steps were tested" paragraph from "followed steps 2 to 5" to "followed steps 2, 4 and 5 ... (step 3 was skipped because the same package versions were already installed)". Step 3 was tested in Claude's own fresh-copy run, which the same paragraph describes.
+- Problems: none
+- Files changed: README.md, documentation/prompt_log.md (this entry)
 - What I did:
