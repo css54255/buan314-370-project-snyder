@@ -1,0 +1,9 @@
+"Term","Label","Compared with","Estimate","Estimate (percentage points)","Standard error","95% low","95% high","p-value","Unit","Drives"
+"(Intercept)","Constant","",0.885515,88.5515,0.01605,0.8541,0.917,0,"probability",28403
+"yards_to_end_zone","Yards to the opponent's end zone at the start of the drive","",-0.00781936,-0.781936,0.0002009,-0.008213,-0.007426,5e-323,"probability",28403
+"spread_offense","Pregame point spread from the offense's side","",0.00775795,0.775795,0.000485,0.006807,0.008709,2.49e-57,"probability",28403
+"half_seconds_left","Seconds left in the half at the start of the drive","",5.86269e-05,0.00586269,4.945e-06,4.893e-05,6.832e-05,2.4e-32,"probability",28403
+"score_margin","Offense's score minus defense's score at the start of the drive","",-0.00058587,-0.058587,0.0002924,-0.001159,-1.268e-05,0.0451,"probability",28403
+"start_typetakeaway","Started after a takeaway","Other starts",0.0240274,2.40274,0.01039,0.003656,0.0444,0.0208,"probability",28403
+"start_typeturnover_on_downs","Started after a turnover on downs","Other starts",-0.045876,-4.5876,0.01322,-0.07179,-0.01996,0.000522,"probability",28403
+"home_offense","Offense is the home team","Away offense",0.00361143,0.361143,0.00575,-0.007658,0.01488,0.53,"probability",28403

@@ -1,6 +1,7 @@
 # 09_models.R
-# Part 8 of the project: planning the two models (Prompt 8.1) and the linear
-# regression for points (Prompt 8.2). Ordinary linear regression only, fitted on
+# Part 8 of the project: planning the two models (Prompt 8.1), the linear
+# regression for points (Prompt 8.2) and the linear probability model for scoring
+# (Prompt 8.3). Ordinary linear regression only, fitted on
 # all rows of the processed data.
 #
 # It reads data/processed/drives.csv and never changes it. Labels come from
@@ -13,8 +14,11 @@
 #   model_points_estimates.csv the estimates of the points model
 #   model_points_fit.csv       its equation, R-squared, error size and row counts
 #   model_points_check.csv     three predictions worked out by hand
+#   model_score_estimates.csv, model_score_fit.csv, model_score_check.csv: the same
+#                              for the scoring model
+#   model_score_classification.csv  predicted against actual, cutoff 0.5
 # Figures are saved in output/figures as PNG and PDF:
-#   fig_points_predicted_actual, fig_points_errors
+#   fig_points_predicted_actual, fig_points_errors, fig_score_probability
 #
 # Usage (project folder as working directory): Rscript scripts/09_models.R
 # Packages used (already installed): ggplot2, ragg (figures only).
@@ -175,16 +179,16 @@ est <- estimate_table(points_model, "points")
 save_table(est, "model_points_estimates.csv", "Points model: estimates")
 
 # The equation as it will be printed: 4 decimals, 6 for seconds (a very small slope)
-rounded <- function(model) {
+rounded <- function(model, d = 4) {
   b <- coef(model)
-  round(b, ifelse(names(b) == "half_seconds_left", 6, 4))
+  round(b, ifelse(names(b) == "half_seconds_left", d + 2, d))
 }
-as_text <- function(name, x) if (name == "half_seconds_left") sprintf("%.6f", x) else sprintf("%.4f", x)
-equation <- function(model, target) {
-  b <- rounded(model)
+as_text <- function(name, x, d) sprintf(paste0("%.", if (name == "half_seconds_left") d + 2 else d, "f"), x)
+equation <- function(model, target, d = 4) {
+  b <- rounded(model, d)
   parts <- vapply(names(b)[-1], function(k)
-    paste0(if (b[k] < 0) " - " else " + ", as_text(k, abs(b[k])), " x [", term_labels[k], "]"), "")
-  paste0("Predicted ", target, " = ", as_text("", b[1]), paste(parts, collapse = ""))
+    paste0(if (b[k] < 0) " - " else " + ", as_text(k, abs(b[k]), d), " x [", term_labels[k], "]"), "")
+  paste0("Predicted ", target, " = ", as_text("", b[1], d), paste(parts, collapse = ""))
 }
 predicted <- fitted(points_model)
 error <- model_data$points - predicted          # actual minus predicted
@@ -209,23 +213,23 @@ set.seed(314)
 pick <- function(keep) { i <- which(keep); i[sample.int(length(i), 1)] }
 rows <- c(pick(drives$start_type == "takeaway" & drives$first_play_deep == 1),
           pick(drives$start_type == "turnover_on_downs"), pick(drives$start_type == "other"))
-b <- rounded(points_model)
-X <- model.matrix(points_model)
-check <- do.call(rbind, lapply(seq_along(rows), function(j) {
-  x <- X[rows[j], ]
-  data.frame(Case = j, Game = drives$game_id[rows[j]], Drive = drives$drive_number[rows[j]],
-             Term = unname(term_labels[names(b)]), Value = unname(x), Slope = unname(b),
-             "Value x slope" = round(unname(x * b), 4), check.names = FALSE)
-}))
-totals <- data.frame(Case = seq_along(rows), start = drives$start_type[rows],
-                     by_hand = round(vapply(seq_along(rows), function(j) sum(X[rows[j], ] * b), 0), 3),
-                     script = round(unname(predicted[rows]), 3), actual = drives$points[rows])
-check$"Sum by hand" <- totals$by_hand[check$Case]
-check$"Script's prediction" <- totals$script[check$Case]
-check$"Actual points" <- totals$actual[check$Case]
-save_table(check, "model_points_check.csv", "Points model: three predictions by hand")
-print(totals, row.names = FALSE)
-stopifnot(abs(totals$by_hand - totals$script) < 0.01)
+hand_check <- function(model, actual, actual_name, d, file, title) {
+  b <- rounded(model, d); X <- model.matrix(model)
+  by_hand <- vapply(rows, function(i) sum(X[i, ] * b), 0)
+  script <- unname(fitted(model)[rows])
+  check <- do.call(rbind, lapply(seq_along(rows), function(j) {
+    x <- X[rows[j], ]
+    data.frame(Case = j, Game = drives$game_id[rows[j]], Drive = drives$drive_number[rows[j]],
+               Term = unname(term_labels[names(b)]), Value = unname(x), Slope = unname(b),
+               "Value x slope" = round(unname(x * b), d), "Sum by hand" = round(by_hand[j], d - 1),
+               "Script's prediction" = round(script[j], d - 1), Actual = actual[rows[j]], check.names = FALSE)
+  }))
+  names(check)[ncol(check)] <- actual_name
+  save_table(check, file, title)
+  stopifnot(abs(by_hand - script) < 0.01)
+}
+hand_check(points_model, drives$points, "Actual points", 4, "model_points_check.csv",
+           "Points model: three predictions by hand")
 
 # ---- 7. Figures for the points model --------------------------------------------
 style_only <- TRUE
@@ -273,3 +277,78 @@ fig_err <- ggplot(dots, aes(predicted, error_shown)) +
                                    "Dots above the dashed line scored more than predicted."), 92), "\n", source_note)) +
   theme_project()
 save_figure(fig_err, "fig_points_errors", 5.4)
+
+# ---- 8. Scoring model: linear probability model (Prompt 8.3) ---------------------
+# The target any_score (1 = touchdown or field goal, 0 = neither) was made in
+# cleaning. Same comparison groups as the points model; predictions are not capped.
+cutoff <- 0.5
+coding <- paste(unlist(cb[vapply(cb, function(x) grepl("`any_score`", x[1], fixed = TRUE), TRUE)]), collapse = " ")
+stopifnot(grepl("1 = the drive ended in a touchdown or field goal", coding, fixed = TRUE),
+          drives$any_score %in% 0:1, drives$any_score == as.integer(drives$points > 0))
+cat("\nCoding of any_score found in the codebook, and it matches the data.\n")
+
+missing_score <- colSums(is.na(model_data[c("any_score", numeric_candidates, "start_type", "home_offense")]))
+score_model <- lm(any_score ~ yards_to_end_zone + spread_offense + half_seconds_left + score_margin +
+                    start_type + home_offense, data = model_data)
+est2 <- estimate_table(score_model, "probability")
+est2 <- cbind(est2[1:4], "Estimate (percentage points)" = signif(100 * coef(score_model), 6), est2[5:ncol(est2)])
+save_table(est2, "model_score_estimates.csv", "Scoring model: estimates")
+
+p_hat <- fitted(score_model)
+yes <- drives$any_score == 1; said_yes <- p_hat >= cutoff
+n <- nrow(drives); pct <- function(k, of = n) sprintf("%.2f%%", 100 * k / of)
+tab <- data.frame(Predicted = c("Yes (0.5 or more)", "No (below 0.5)", "Total"),
+                  "Actual yes" = c(sum(said_yes & yes), sum(!said_yes & yes), sum(yes)),
+                  "Actual no" = c(sum(said_yes & !yes), sum(!said_yes & !yes), sum(!yes)),
+                  Total = c(sum(said_yes), sum(!said_yes), n), check.names = FALSE)
+save_table(tab, "model_score_classification.csv", "Scoring model: predicted against actual")
+below <- sum(p_hat < 0); above <- sum(p_hat > 1); right <- sum(said_yes == yes)
+fit2 <- data.frame(
+  Measure = c("Fitted equation", "R-squared", "Drives used", "Drives left out for missing values",
+              "Smallest predicted probability", "Largest predicted probability",
+              "Predictions below 0", "Predictions above 1", "Predictions below 0 or above 1",
+              "Classified correctly (cutoff 0.5)", "Correct by always guessing the more common category (no score)",
+              "Share of yes drives in the data", "Average predicted probability"),
+  Value = c(equation(score_model, "probability of a score", 5), sprintf("%.4f", summary(score_model)$r.squared),
+            nobs(score_model), n - nobs(score_model), sprintf("%.4f", c(min(p_hat), max(p_hat))),
+            sprintf("%d (%s)", c(below, above, below + above), pct(c(below, above, below + above))),
+            sprintf("%d of %d (%s)", c(right, max(sum(yes), sum(!yes))), n, pct(c(right, max(sum(yes), sum(!yes))))),
+            sprintf("%.6f", c(mean(yes), mean(p_hat)))))
+write.csv(fit2, file.path(out_dir, "model_score_fit.csv"), row.names = FALSE)
+cat("\n==== Scoring model: fit  [model_score_fit.csv]\n")
+for (i in seq_len(nrow(fit2))) cat(fit2$Measure[i], ": ", fit2$Value[i], "\n", sep = "")
+cat("Missing values by variable:\n"); print(missing_score)
+stopifnot(nobs(score_model) == n, abs(mean(p_hat) - mean(yes)) < 1e-8, sum(yes) < sum(!yes),
+          tab$Total[3] == n, right == tab[1, 2] + tab[2, 3])
+hand_check(score_model, drives$any_score, "Actual score (1 = yes)", 5, "model_score_check.csv",
+           "Scoring model: three predictions by hand")
+
+# Figure: the predictions for the two groups in separate panels. Bars are shares of
+# each panel's drives, since the groups differ in size.
+panel <- sprintf("%s (%s drives)", c("Drives that scored", "Drives that did not score"), comma(c(sum(yes), sum(!yes))))
+h <- do.call(rbind, lapply(1:2, function(k) {
+  v <- p_hat[if (k == 1) yes else !yes]
+  edges <- seq(floor(min(p_hat) / 0.025) * 0.025, ceiling(max(p_hat) / 0.025) * 0.025 + 1e-9, by = 0.025)
+  bin <- findInterval(v, edges + c(-1e-9, rep(0, length(edges) - 1)))
+  cnt <- tabulate(bin, length(edges))
+  data.frame(panel = panel[k], mid = edges + 0.0125, drives = cnt, share = 100 * cnt / length(v))
+}))
+h$panel <- factor(h$panel, levels = panel)
+stopifnot(sum(h$drives) == n,
+          sum(h$drives[h$mid > cutoff]) == sum(said_yes))
+said <- data.frame(panel = factor(panel, levels = panel),
+                   label = sprintf("%s predicted yes\n(%.1f%%)", comma(tab[1, 2:3]), 100 * unlist(tab[1, 2:3]) / unlist(tab[3, 2:3])))
+cat("\nNumbers behind the figure:\n"); print(h[h$drives > 0, ], row.names = FALSE, digits = 3); print(said)
+fig_score <- ggplot(h, aes(mid, share)) +
+  geom_col(width = 0.0235, fill = "#A8A8A8") +
+  geom_vline(xintercept = cutoff, color = ink[["text"]], linewidth = 0.7, linetype = "dashed") +
+  geom_text(data = said, aes(x = 0.53, y = Inf, label = label), hjust = 0, vjust = 1.15, size = 3.7,
+            lineheight = 0.95, color = ink[["text"]]) +
+  facet_wrap(~panel, ncol = 1) +
+  scale_x_continuous(breaks = seq(-0.2, 1, 0.1)) + scale_y_continuous(expand = expansion(mult = c(0, 0.22))) +
+  labs(title = "PLACEHOLDER: Predicted probability of a score", x = "Predicted probability of a touchdown or field goal",
+       y = "Percent of the panel's drives",
+       caption = paste0(wrap(paste("Each bar covers 0.025 of probability. The dashed line is the 0.5 cutoff: drives at or",
+                                   "to the right of it are predicted to score."), 92), "\n", source_note)) +
+  theme_project() + theme(strip.text = element_text(hjust = 0), panel.grid.major.x = element_blank())
+save_figure(fig_score, "fig_score_probability", 5.8)

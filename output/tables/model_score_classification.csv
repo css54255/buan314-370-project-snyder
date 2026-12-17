@@ -1,0 +1,4 @@
+"Predicted","Actual yes","Actual no","Total"
+"Yes (0.5 or more)",2743,1563,4306
+"No (below 0.5)",8275,15822,24097
+"Total",11018,17385,28403
