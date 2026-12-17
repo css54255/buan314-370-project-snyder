@@ -1106,35 +1106,35 @@ Part 8
 - Received: (1) The install source is now regular CRAN (cloud.r-project.org) in the README (step 3), renv.lock, documentation/software_versions.txt and record_versions.R; the copy of CRAN frozen on 2026-12-16 is kept as a backup, with a note that Windows' Smart App Control blocked two of its builds on my laptop. record_versions.R confirmed that CRAN serves all 25 recorded versions today and that all 25 are in the backup; it also now lists tools (part of R), used by the figure-saving function. (2) scripts/06_explore.R now names ragg when saving the heat map, so it stops instead of drawing with another device; the PNG it makes is byte-identical to the committed one and its 30 tables are unchanged. (3) The README notes that on Linux ragg and textshaping need system libraries, that ready-made versions on Mac were not tested, and lists ragg for script 06 in the script table.
 - Problems: the heat map in script 06 is saved directly, not through the retrying save used by scripts 08 and 09, so a busy file under OneDrive could still stop script 06.
 - Files changed: README.md, renv.lock, record_versions.R, documentation/software_versions.txt, scripts/06_explore.R, documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Told Claude to run the test again with install from regular CRAN
 
 ## 2026-12-17 - Prompt 9.3 rerun: the fresh-copy test passes
 - Asked: part of "Go ahead" (rerun Prompt 9.3 from scratch after the fixes)
 - Received: a new ZIP of the repository was downloaded from GitHub into Claude's scratch folder; the README's install command (regular CRAN) put 25 of 25 packages at the recorded versions into an empty library there (my own library not used); Windows blocked 0 files. run_all.R finished all 9 scripts in 3.5 minutes (install and run 14:48 to 14:52), 29 of 29 tests passed, 70 files written. Comparison of the 70 files the run wrote with my project: 59 identical (drives.csv, all 44 tables, all 12 PNG figures, figure_colors.json, codebook, wrangling log); 9 PDF figures with the same drawing (only their stored date differs); 2 different as expected after nflverse's update: data_provenance.md (new download date, publisher times and checksums) and data_audit.md (the two surface findings drop to 0 rows; identical to the earlier simulation with the new files). The 12 files the run does not write match apart from line endings, except prompt_log.md, which has today's uncommitted entries. The temporary folder is kept until I say to delete it.
 - Problems: none in the run. Remaining limits: tested on this laptop only; CRAN will move to newer package versions over time.
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Reviewed thee output, everything ran smoothly
 
 ## 2026-12-17 - Steps for running the fresh-copy test in RStudio myself
 - Asked: "to run it in rstudio myself, please write me the script. also, will the R / R studio distinction cause an issue?"
 - Received: step-by-step RStudio instructions (download the ZIP from GitHub to a folder outside OneDrive, open the .Rproj, optionally run the README's install command, run source("run_all.R"), then a short R snippet that compares drives.csv, the 44 tables, the 12 PNG figures, the codebook and the wrangling log with my project). Answer on RStudio against plain R: only one R is installed (4.6.1), and RStudio uses it; run_all.R runs each script in its own new R session, so RStudio's own session does not affect results. Things that may look different in RStudio: the detailed output of each script may not all show in the RStudio console (not tested), installing packages while they are loaded can make RStudio ask to restart R, and the project must be opened through the .Rproj file so the working directory is right. Nothing in the project was changed.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Claude prompted me that it ran master script in R directly, wanted to test it myslef in Rstudio to make sure nothing would go wrong where I am actually doing my project (R studio)
 
 ## 2026-12-17 - Screenshot: run_all.R started in RStudio
 - Asked: (a screenshot of RStudio, with source("run_all.R") running in C:/Users/css54/fresh_test, showing only "[1/9] 01_download_data.R")
 - Received: Claude checked the test folder (read only): all five raw files and the dictionary had finished downloading at 15:08, so script 01 was working normally. It explained that the script prints its output only when it finishes.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Provided Claude a screenshot at beginning of the practice Rstudio run
 
 ## 2026-12-17 - Screenshot: error in Claude's comparison snippet
 - Asked: (a screenshot of RStudio: run_all.R had finished; the comparison snippet stopped with "unused argument (perl = TRUE)")
 - Received: Claude's mistake: list.files() does not accept perl = TRUE. Claude gave a corrected snippet that lists all tables and then leaves out the two publisher_update tables in a separate step. Nothing in the project was changed.
 - Problems: the first snippet was wrong
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Uploaded screenshot of error, received the proper action and implemented it
 - Correction: Claude ran the corrected snippet on my fresh_test folder: 58 of 58 files identical. Claude had told me to expect 59 and had written "12 PNG figures" in the Prompt 9.3 rerun entry above and in its report; there are 11 PNG figures. The 59 identical files in that rerun were drives.csv, 44 tables, 11 PNG figures, figure_colors.json, the codebook and the wrangling log.
 
 ## 2026-12-17 - Screenshot: my RStudio run finished
@@ -1142,11 +1142,32 @@ Part 8
 - Received: Claude confirmed the run is complete: the 70 files are the same list as Claude's own fresh-copy run (drives.csv, 4 documentation files, figure_colors.json, 11 PNG and 9 PDF figures, 44 tables), and the comparison gave 58 of 58 identical. The run took 6.5 minutes in RStudio against 3.5 minutes in Claude's run; the README says about 3 minutes.
 - Problems: the README's run time is lower than what I saw in RStudio.
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Showed Claude screenshot of results
 
 ## 2026-12-17 - Screenshot: timings of my RStudio run; README run time updated
 - Asked: (a screenshot of the summary table of my RStudio run: 61.4, 216.1, 36.0, 1.0, 27.5, 10.0, 6.9, 15.1 and 14.2 seconds for scripts 01 to 09)
 - Received: every script was slower than in Claude's run started without RStudio (for example 02: 216.1 against 125.9 seconds; 03: 36.0 against 20.4; 08: 15.1 against 7.0), so the extra time was spread over all scripts, not the download alone. Scripts 02 to 09 took 326.8 seconds (5.4 minutes) in RStudio. Claude changed the README's run-time line to "about 3 to 6 minutes once the raw files are downloaded", with both measurements, and the audit script at about 2 minutes on its own and 3.6 inside RStudio. The cause of the slowdown in RStudio was not investigated. The summary table wraps in a narrow RStudio console (the seconds print below the status); this is only how it is displayed.
 - Problems: none
 - Files changed: README.md, documentation/prompt_log.md (this entry)
+- What I did: Showed Claude screenshot of the summary table
+
+## 2026-12-17 - Deleting the test folders
+- Asked: "Delete them, along with the stuff I just did for my personal test in rstudio if that will have any negative effects"
+- Received: Claude deleted everything in its scratch folder from the tests (about 720 MB): the newer nflverse raw files with player names (newraw), the simulated copy (sim), the two fresh copies (freshcopy, freshcopy2), the test package libraries (libtest, restoretest, cranlib), comparison scripts, logs and test PDFs. Kept: instr.txt, Claude's text copy of the course instructions (no personal data). The project, my R library and GitHub were not touched. My RStudio test folder C:/Users/css54/fresh_test (95 MB, with raw files containing player names) was not deleted yet, because RStudio was still open, probably with that folder as its project; deleting it then could leave RStudio writing files back into it when it closes.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Approved deletion of scratch folder contents
+
+## 2026-12-17 - Checks before deleting fresh_test (not deleted yet)
+- Asked: "It's closed, delete the fresh_test folder, but make sure everything is good before deleting"
+- Received: Claude checked first and did not delete. Good: no project file refers to fresh_test; everything is committed and GitHub matches my computer (commit 9ea51d7), apart from today's new prompt-log entries; no file in fresh_test changed in the 5 minutes before the check. Not good: Windows reported the folder as in use. A File Explorer window is open on fresh_test/buan314-370-project-snyder-main, and RStudio's R session (running since 12:01) is still open, with RStudio's record of the last project still pointing at fresh_test. Claude did not close either program.
+- Problems: the folder is in use, so it was not deleted.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-17 - fresh_test folder deleted
+- Asked: "Both are closed now, delete the fresh_test folder"
+- Received: Claude checked again: no R or RStudio program running, no File Explorer window on the folder, no file changed in the last 5 minutes, and the folder was not in use. It then deleted C:/Users/css54/fresh_test (95 MB, including the raw files with player names) and confirmed it no longer exists. RStudio's list of recent projects may still show it; that entry is harmless.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
