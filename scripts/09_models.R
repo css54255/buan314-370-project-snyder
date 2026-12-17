@@ -19,6 +19,7 @@
 #   model_score_classification.csv  predicted against actual, cutoff 0.5
 #   model_scenarios.csv        both predictions for three cases (Prompt 8.4)
 #   model_scenarios_check.csv  Case 2 worked out by hand
+#   model_turnover_rates.csv   share of drives ending in a turnover, by start and first play
 # Figures are saved in output/figures as PNG and PDF:
 #   fig_points_predicted_actual, fig_points_errors, fig_score_probability
 #
@@ -411,3 +412,30 @@ by_hand <- do.call(rbind, lapply(list(list("Points", points_model, 4), list("Pro
              check.names = FALSE)
 }))
 save_table(by_hand, "model_scenarios_check.csv", "Case 2 by hand")
+
+# ---- 10. Turnover rates for the 10% limit -------------------------------------
+# Observed shares only; no model. The 95% range is the Wilson score interval,
+# which stays between 0 and 1 and works for small groups.
+wilson <- function(k, n, z = qnorm(0.975)) {
+  p <- k / n; centre <- (p + z^2 / (2 * n)) / (1 + z^2 / n)
+  half <- z * sqrt(p * (1 - p) / n + z^2 / (4 * n^2)) / (1 + z^2 / n)
+  cbind(centre - half, centre + half)
+}
+grid <- expand.grid(first_play_deep = c(1, 0), after_takeaway = c(1, 0))
+rates <- do.call(rbind, lapply(seq_len(nrow(grid)), function(i) {
+  keep <- drives$after_takeaway == grid$after_takeaway[i] & drives$first_play_deep == grid$first_play_deep[i]
+  n_d <- sum(keep); k <- sum(drives$turnover[keep]); ci <- wilson(k, n_d)
+  data.frame("How the drive started" = ifelse(grid$after_takeaway[i] == 1, "After a takeaway", "Any other way"),
+             "First play" = ifelse(grid$first_play_deep[i] == 1, "Deep pass", "Not a deep pass"),
+             Drives = n_d, Turnovers = k, "Turnover rate (percent)" = round(100 * k / n_d, 2),
+             "95% low (percent)" = round(100 * ci[1], 2), "95% high (percent)" = round(100 * ci[2], 2),
+             "Fewer than 30 drives" = ifelse(n_d < 30, "Yes", "No"), check.names = FALSE)
+}))
+save_table(rates, "model_turnover_rates.csv", "Turnover rates by start and first play")
+dp <- read.csv(file.path(out_dir, "model_plan_deep_pass.csv"), check.names = FALSE)
+dp <- dp[dp$`Which drives` != "All drives" & dp$Target == "points", ]
+stopifnot(sum(rates$Drives) == nrow(drives), sum(rates$Turnovers) == sum(drives$turnover),
+          rates$Drives == dp$Drives[match(paste(rates$`How the drive started`, rates$`First play`),
+            paste(sub("All other drives", "Any other way", dp$`Which drives`), sub("No deep pass", "Not a deep pass", dp$Group)))])
+cat("Check passed: the groups add up to", nrow(drives), "drives and match model_plan_deep_pass.csv\n")
+cat("All drives:", sum(drives$turnover), "turnovers,", round(100 * mean(drives$turnover), 2), "percent\n")
