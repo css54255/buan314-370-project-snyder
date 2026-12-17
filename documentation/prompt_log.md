@@ -860,3 +860,33 @@ Part 8
 - Problems: none
 - Files changed: scripts/09_models.R, output/tables/model_scenarios.csv and model_scenarios_check.csv (new), documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-16 - First draft of my interpretation, and questions about the rest
+- Asked: "POINTS MODEL (slopes in points)
+  Yards to the end zone (-0.0410): Each extra 10 yards from the end zone goes with 0.0410 fewer points, holding other predictors fixed
+  Pregame spread (0.0539): Each extra point in the pregame spread goes with 0.0539 more points, holding the other predictors fixed
+  Seconds left in the half (0.000409): Each extra second left in the half goes with 0.000409 more points, holding the other predictors fixed
+  Score margin (-0.0122): Each extra point in the score margin goes with 0.0122 fewer points scored, holding the other predictors fixed
+  After a takeaway vs. other (0.1388): not sure how to answer, i think it would be related to the gap but I need guidance
+  After a turnover on downs vs. other (-0.2458): Same with above
+  Home vs. away (0.0281): same with above
+  First-play deep pass, drives not after a takeaway (0.5514): same with above
+  Deep pass x takeaway (-0.0583): same with above
+  How well it fits (R-squared 0.071, typical error 2.76 points): same with above
+  SCORING MODEL (slopes in percentage points)
+  Yards to the end zone (-0.782): Each extra 10 yards to the end zone goes with 0.782 fewer percentage points, holding the other predictors fixed
+  Pregame spread (0.776): Each extra point on the pregame spread goes with 0.776 more percentage points, holding the other predictors fixed
+  Seconds left in the half (0.00586): Each extra second left in the half goes with 0.00586 more percentage points, holding the other predictors fixed
+  Score margin (-0.059): Each extra point in the score margin goes with 0.059 fewer percentage points, holding the other predictors fixed
+  After a takeaway vs. other (2.40): Not sure how to answer this, need further clarification
+  After a turnover on downs vs. other (-4.59): Not sure how to answer this, need further clarification
+  Home vs. away (0.36): Not sure how to answer this, need further clarification
+  How well it fits (65.4% correct vs. 61.2% always guessing no): Not sure how to answer this, need further clarification
+  SIGNS THAT SURPRISED ME
+  After a turnover on downs (expected +, got - in both models): Not sure how to answer these 3, please give clarification
+  First-play deep pass (expected -, got +):
+  Deep pass x takeaway (expected +, got -):"
+- Received: the numeric slope sentences follow the right pattern, with two corrections (the yards slopes are per 1 yard, not per 10; the scoring sentences should say percentage points of what). Claude explained how to read group slopes, the product, the fit measures and the three unexpected signs, with a made-up example, and left the sentences to me.
+- Problems: the two yards sentences used the wrong unit.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
