@@ -1,0 +1,41 @@
+Software versions used for this project
+Recorded by record_versions.R on 2026-12-17.
+
+R: R version 4.6.1 (2026-06-24 ucrt)
+Platform: x86_64-w64-mingw32
+Operating system: Windows 11 x64 (build 26300)
+
+Packages the scripts load:
+  colorspace   2.1-4
+  digest       0.6.39
+  farver       2.1.2
+  ggplot2      4.0.3
+  jsonlite     2.0.0
+  ragg         1.5.2
+  scales       1.4.0
+
+Packages that are part of R itself (come with R 4.6.1): grDevices, grid, and R's other built-in packages, such as stats and utils
+
+Packages those depend on (18), needed to reinstall the same versions:
+  base64enc    0.1-6
+  cli          3.6.6
+  cpp11        0.5.5
+  glue         1.8.1
+  gtable       0.3.6
+  isoband      0.3.0
+  labeling     0.4.3
+  lifecycle    1.0.5
+  R6           2.6.1
+  RColorBrewer 1.1-3
+  rlang        1.3.0
+  S7           0.2.2
+  stringi      1.8.9
+  systemfonts  1.3.2
+  textshaping  1.0.5
+  vctrs        0.7.3
+  viridisLite  0.4.3
+  withr        3.0.3
+
+How to restore these versions:
+The file renv.lock in the project folder lists every package above with its exact version and where it came from.
+To install those versions, run install.packages("renv") once and then renv::restore(lockfile = "renv.lock", library = .libPaths()[1]) in the RStudio console with the project open; renv then installs the listed versions into your usual R package library.

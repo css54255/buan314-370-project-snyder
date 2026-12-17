@@ -1008,25 +1008,39 @@ Part 8
 - Received: Claude showed the draft of Prompt 9.1 (master script and README) again for my approval, with the same changes from the course wording as the 2026-12-16 draft; nothing was run or changed. Still open: who writes the AI-use statement (Option A: me; Option B: Claude drafts, I reword).
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Asked for a draft of Prompt 9.1, reviewed the prompt
 
 ## 2026-12-17 - Choice for the AI-use statement in Prompt 9.1
 - Asked: "Draft it for me"
 - Received: Option B chosen: in Prompt 9.1, Claude drafts the AI-use statement for me to reword before it goes in the README. Claude showed the final wording of Prompt 9.1 for my approval; nothing was run yet.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Selected for Claude to draft AI-use statement within the prompt
 
 ## 2026-12-17 - Prompt 9.1: master script and README
 - Asked: "Send as written" (Prompt 9.1 as approved: "Context: The analysis is complete. A reader who has never seen this project must be able to reproduce it. Ask: Write a master script that runs every numbered script in order from a clean session and reports each step as it finishes. Then rewrite the README with: the project title and my name; my three problem statements; links to the static report and the interactive report; the data source, license and how to obtain the data; software needed and versions; how to run everything; a map of the folders; the script table; the expected run time; and my AI-use statement. Constraints: The run instructions must fit in five steps and assume the reader has only R and RStudio installed. Build the script table by reading the scripts, not from memory. The static and interactive reports are not finished yet, so mark those links "to be added." Leave out the recording and slides; they are no longer part of the assignment. Use my problem statements word for word from documentation/proposal.md. For the AI-use statement, draft one for me to reword before it goes in. Verify: Run the master script from a clean session and show me the time it took and the list of files it wrote. Tell me whether any script ends with an error, including the error code 127 I saw from scripts 08 and 09.")
 - Received: a master script, run_all.R, that runs the nine scripts in order, each in a new R session, and reports each one; it stops if a script does not reach its last line. A new README with the problem statements word for word, data source and license, software, five run steps, folder map, script table (built by reading the scripts), run time and a space for the AI-use statement. Claude's draft of the statement was shown to me and not put in the README. Two runs from a clean session: all nine scripts finished, in 3.2 and 3.4 minutes, writing or rewriting 70 files; all 29 data tests passed. The processed data, all 44 tables, all PNG figures, the codebook, wrangling log and audit came out identical to the committed files; the nine PDF figures differ only in the creation date stored inside them. Error code 127: it comes from R closing after the package rlang (used by ggplot2) has been loaded, after the script's work is done; it happens even in a one-line test, so it is a problem with the R installation on this computer (Intel R on a Snapdragon processor), not the scripts. run_all.R reports it and carries on.
 - Problems: the download script found that nflverse re-published all five raw files on 2026-12-17 (09:03 Pacific), so my files in data/raw no longer match the publisher's checksums. The script left my files alone, but it rewrote the download facts in documentation/data_provenance.md ("Matches publisher" now says NO). A stranger downloading today may get different raw files. Not fixed; waiting for my decision.
 - Files changed: run_all.R (new), README.md, documentation/data_provenance.md (rewritten by script 01), output/figures/*.pdf (same figures, new creation date), documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Read Claude's output from the master script, looked at the results and took note of the error codes within scripts 6-9, errors were not from the script but rather an issue between R and my laptop's processor, raw data was republished by nflverse
 
 ## 2026-12-17 - AI-use statement and the provenance record
 - Asked: my AI-use statement (I kept Claude's draft as written), then "I will go with your recommendation to restore the committed version, if you think that would cause the least trouble in the process"
 - Received: the AI-use statement is now in the README word for word. documentation/data_provenance.md was put back to the committed version (all five raw files matched the publisher on 2026-12-07). Note: running run_all.R again will rewrite that section and say NO until the question of nflverse's new files is settled in Prompt 9.3.
 - Problems: none
 - Files changed: README.md, documentation/data_provenance.md (restored), documentation/prompt_log.md (this entry)
+- What I did: Had no changes for the AI-use statement, and also agreed with Claude's recommendation to restore the committed version for now, will be dealt with in the natural place for that decision in prompt 9.3
+
+## 2026-12-17 - Draft of Prompt 9.2
+- Asked: "Draft prompt 9.2 please"
+- Received: Claude checked the software (R 4.6.1; renv 1.3.1 is already installed, so nothing new is needed) and drafted Prompt 9.2 (record the software versions) for my approval. Changes from the course wording: R is filled in; the record is made with renv as a renv.lock file without turning the project into an renv project; packages the seven project packages depend on are included, because they are needed to reinstall the same versions; the README is updated to point to the record. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked Claude to draft the prompt for 9.2
+
+## 2026-12-17 - Prompt 9.2: record the software versions
+- Asked: "Send as written" (Prompt 9.2 as approved: "Context: Package updates can change results. A reader needs the versions I used. Ask: Record the version of R and of every package the scripts load, in a form that can be used to reinstall the same versions, and save a plain-text copy in the documentation folder. Use renv, which is already installed, to write the record as renv.lock in the project folder, and update the README so its Software section points to it. Constraints: Include only packages the project uses. The packages those depend on may be included, because they are needed to reinstall the same versions. Do not turn the project into an renv project: it must still open and run as it does now. Explain in two sentences how a reader would restore them. Verify: List any package the scripts load that is missing from the record.")
+- Received: a new script, record_versions.R, finds the packages by reading the scripts and writes renv.lock (R 4.6.1 and 25 packages: the 7 the scripts load, ggplot2 4.0.3, jsonlite 2.0.0, digest 0.6.39, colorspace 2.1-4, farver 2.1.2, scales 1.4.0, ragg 1.5.2, plus 18 they depend on) and the plain-text copy documentation/software_versions.txt, with the two-sentence restore instructions. grDevices and grid also load but come with R. No renv folder or .Rprofile was created, so the project opens as before. The README's Software section and folder map point to the record. Missing from the record: none.
+- Problems: the restore command (renv::restore with library = .libPaths()[1]) was not tested, because running it could install packages into my R library; the fresh-copy test in Prompt 9.3 is where it can be tried. renv.lock copies each package's public description from CRAN, which includes the package authors' names and work emails; these are not personal data about players or me.
+- Files changed: record_versions.R (new), renv.lock (new), documentation/software_versions.txt (new), README.md, documentation/prompt_log.md (this entry)
 - What I did:

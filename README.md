@@ -30,7 +30,8 @@ BUAN 314 course project, University of San Diego, Fall 2026
 ## Software
 
 - R 4.6.1 (any recent R 4.x should work) and RStudio.
-- R packages: ggplot2, jsonlite, digest, colorspace, farver, scales, ragg. The exact versions are listed in documentation (to be added).
+- R packages: ggplot2, jsonlite, digest, colorspace, farver, scales, ragg. The exact versions used, with the 18 packages these depend on, are recorded in `renv.lock`; a plain-text copy is in [documentation/software_versions.txt](documentation/software_versions.txt).
+- To install exactly those versions instead of the latest ones (step 3 below), run `install.packages("renv")` once and then `renv::restore(lockfile = "renv.lock", library = .libPaths()[1])` in the RStudio console with the project open. renv then installs the listed versions into your usual R package library.
 - An internet connection for the first script.
 
 ## How to run
@@ -51,6 +52,8 @@ BUAN 314 course project, University of San Diego, Fall 2026
 | Folder or file | Contents |
 |---|---|
 | `run_all.R` | Master script: runs every numbered script in order |
+| `renv.lock` | The R and package versions used, for reinstalling them with renv |
+| `record_versions.R` | Writes `renv.lock` and `documentation/software_versions.txt`; run only when package versions change |
 | `scripts` | The nine numbered R scripts |
 | `data/raw` | Files as downloaded; created by `01_download_data.R`, not on GitHub |
 | `data/processed` | `drives.csv`, the analysis-ready data: one row per drive |
