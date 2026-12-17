@@ -974,3 +974,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-16 - Decision on the model figures and the two wording points
+- Asked: "Agree with all three"
+- Received: decisions recorded: (1) the three model figures stay static in the HTML report, and the two points figures use one fixed sample of 5,000 drives; (2) the 10% turnover limit is checked with observed turnover rates and stated as a limitation, with no third model; (3) the report says the scoring model predicts at the first snap and the points model compares a deep first pass with any other first play. Claude drafted two prompts (turnover rates, and the update to the HTML plan) for my approval. Nothing was built yet.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
