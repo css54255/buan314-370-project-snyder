@@ -32,15 +32,17 @@ BUAN 314 course project, University of San Diego, Fall 2026
 
 - R 4.6 (4.6.1 was used) and RStudio.
 - R packages: ggplot2, jsonlite, digest, colorspace, farver, scales, ragg. The exact versions used, with the 18 packages these depend on, are recorded in `renv.lock`; a plain-text copy is in [documentation/software_versions.txt](documentation/software_versions.txt).
-- Step 3 below installs exactly those versions from a copy of CRAN frozen on 2026-12-16 (Posit Package Manager), which keeps ready-made Windows versions of them, so nothing has to be built on Windows.
+- Step 3 below installs the packages from CRAN. On 2026-12-17 CRAN served exactly the versions used, as ready-made Windows files. CRAN keeps only the newest version of each package, so after a package is updated it installs the newer version.
+- Backup for the exact versions later: replace the address in step 3 with `https://packagemanager.posit.co/cran/2026-12-16`, a copy of CRAN frozen on 2026-12-16 (Posit Package Manager). It has every recorded version, but its Windows files are different builds, and Windows 11's Smart App Control blocked two of them on the author's laptop (`textshaping` and `cli`); if R reports "An Application Control policy has blocked this file", use CRAN instead.
+- On Linux, the packages are built from source, and ragg and textshaping need system libraries (freetype, harfbuzz, fribidi, libpng, libtiff, libjpeg, libwebp) installed first. On Windows and Mac, CRAN provides ready-made versions (tested on Windows only).
 - An internet connection for the first script.
 
 ## How to run
 
 1. Download this repository: on GitHub, click **Code**, then **Download ZIP**, and unzip it.
 2. Double-click `BUAN314_project_snyder.Rproj` to open the project in RStudio.
-3. In the RStudio console, install the packages once, at the versions used:
-   `install.packages(c("ggplot2", "jsonlite", "digest", "colorspace", "farver", "scales", "ragg"), repos = "https://packagemanager.posit.co/cran/2026-12-16")`
+3. In the RStudio console, install the packages once:
+   `install.packages(c("ggplot2", "jsonlite", "digest", "colorspace", "farver", "scales", "ragg"), repos = "https://cloud.r-project.org")`
 4. In the console, run `source("run_all.R")`. It runs the nine numbered scripts in order, each in a new R session, and reports each one as it finishes.
 5. When it ends, it prints a summary of each script and the list of files it wrote. The tables are in `output/tables`, the figures in `output/figures` and the processed data in `data/processed/drives.csv`.
 
@@ -82,7 +84,7 @@ Run order is the number at the start of each name. `run_all.R` runs them all; ea
 | 3 | `03_clean_data.R` | Carries out the 22 approved cleaning steps, turning plays into one row per drive; stops if any count differs from the plan | `data/raw` (five season files) | `data/processed/drives.csv`; its rows in `documentation/wrangling_log.md` | none (base R) |
 | 4 | `04_write_codebook.R` | Writes the codebook, with definitions quoted from the publisher's dictionary or the cleaning plan, and checks every variable against its allowed values | `data/processed/drives.csv`, `data/raw/dictionary_pbp.html` | `documentation/codebook.md` | jsonlite |
 | 5 | `05_validate_data.R` | Runs 29 tests on the processed data, with the rules read from the codebook, wrangling log and provenance record; stops if any test fails | `data/processed/drives.csv`, `documentation/codebook.md`, `documentation/wrangling_log.md`, `documentation/data_provenance.md`, `data/raw` | nothing (prints the test results) | digest |
-| 6 | `06_explore.R` | Computes the summary tables for the 12 sub-questions, the three checks on sub-question 9 and the correlation matrix | `data/processed/drives.csv`, `documentation/codebook.md` | 30 tables in `output/tables` (`01a_...` to `12b_...`, `correlation_matrix.csv`, `correlation_pairs.csv`); `output/figures/correlation_heatmap.png` | ggplot2 |
+| 6 | `06_explore.R` | Computes the summary tables for the 12 sub-questions, the three checks on sub-question 9 and the correlation matrix | `data/processed/drives.csv`, `documentation/codebook.md` | 30 tables in `output/tables` (`01a_...` to `12b_...`, `correlation_matrix.csv`, `correlation_pairs.csv`); `output/figures/correlation_heatmap.png` | ggplot2, ragg |
 | 7 | `07_figure_style.R` | Defines the one style and the fixed colors used by every figure, and the function scripts 08 and 09 use to save figures; checks the colors for color-vision deficiency | `data/processed/drives.csv` | `output/figure_colors.json`, `output/figures/style_sample.png` | ggplot2, jsonlite, colorspace, farver, scales, ragg |
 | 8 | `08_figures.R` | Makes the six report figures and checks each figure's numbers against the tables from script 6 | `data/processed/drives.csv`, `documentation/codebook.md`, tables from script 6, `scripts/07_figure_style.R` | `fig05_...`, `fig06_...`, `fig07_...`, `fig09_...`, `fig09a_...`, `fig_correlation_heatmap` in `output/figures` (PNG and PDF) | ggplot2, ragg |
 | 9 | `09_models.R` | Plans and fits the two linear regressions (points, and the linear probability model for scoring) on all rows, checks predictions by hand, predicts three cases and computes turnover rates | `data/processed/drives.csv`, `documentation/codebook.md`, `output/tables/correlation_matrix.csv`, `scripts/07_figure_style.R` | 14 tables in `output/tables` (`model_...csv`); `fig_points_predicted_actual`, `fig_points_errors`, `fig_score_probability` in `output/figures` (PNG and PDF) | ggplot2, ragg |

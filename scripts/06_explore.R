@@ -15,7 +15,7 @@
 # Usage (project folder as working directory): Rscript scripts/06_explore.R
 # Also saves the correlation matrix (Prompt 6.4) in output/tables and its heat map
 # in output/figures.
-# Package used: ggplot2, for the heat map (already installed).
+# Packages used: ggplot2 and ragg, for the heat map (already installed).
 
 drives <- read.csv("data/processed/drives.csv", stringsAsFactors = FALSE)
 out_dir <- "output/tables"
@@ -356,7 +356,10 @@ heat <- ggplot(cells, aes(col, row, fill = value)) +
         plot.title = element_text(face = "bold", size = 13), axis.text = element_text(color = "#222222"),
         axis.text.y = element_text(lineheight = 0.9), legend.position = "inside",
         legend.position.inside = c(0.82, 0.78), plot.background = element_rect(fill = "white", color = NA))
-ggsave("output/figures/correlation_heatmap.png", heat, width = 10, height = 7.6, dpi = 300)
+# ragg is named so that, if it cannot load, the script stops instead of quietly
+# drawing with another device (found in the fresh-copy test, 2026-12-17)
+ggsave("output/figures/correlation_heatmap.png", heat, width = 10, height = 7.6, dpi = 300,
+       device = ragg::agg_png)
 
 # ---- Check that the counts add up -------------------------------------------
 N <- nrow(drives)

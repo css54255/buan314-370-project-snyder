@@ -14,7 +14,7 @@ Packages the scripts load:
   ragg         1.6.0
   scales       1.4.0
 
-Packages that are part of R itself (come with R 4.6.1): grDevices, grid, and R's other built-in packages, such as stats and utils
+Packages that are part of R itself (come with R 4.6.1): grDevices, grid, tools, and R's other built-in packages, such as stats and utils
 
 Packages those depend on (18), needed to reinstall the same versions:
   base64enc    0.1-6
@@ -36,8 +36,9 @@ Packages those depend on (18), needed to reinstall the same versions:
   viridisLite  0.4.3
   withr        3.0.3
 
-Every version above is in the copy of CRAN dated 2026-12-16 at Posit Package Manager: https://packagemanager.posit.co/cran/2026-12-16
+On 2026-12-17, regular CRAN (https://cloud.r-project.org) served every version above as ready-made Windows files. Every version above is also in the copy of CRAN dated 2026-12-16 at Posit Package Manager: https://packagemanager.posit.co/cran/2026-12-16
 
 How to restore these versions:
-With R 4.6 and the project open in RStudio, run this in the console: install.packages(c("colorspace", "digest", "farver", "ggplot2", "jsonlite", "ragg", "scales"), repos = "https://packagemanager.posit.co/cran/2026-12-16")
-It installs these exact versions, and the packages they depend on, as they were on CRAN on 2026-12-16, ready-made for Windows, so nothing has to be built on Windows; renv.lock holds the same record for readers who use renv.
+With R 4.6 and the project open in RStudio, run this in the console: install.packages(c("colorspace", "digest", "farver", "ggplot2", "jsonlite", "ragg", "scales"), repos = "https://cloud.r-project.org")
+It installs these versions, and the packages they depend on, for as long as CRAN still serves them (CRAN keeps only the newest version of each package); renv.lock holds the same record for readers who use renv.
+Backup, if CRAN has newer versions by then: install.packages(c("colorspace", "digest", "farver", "ggplot2", "jsonlite", "ragg", "scales"), repos = "https://packagemanager.posit.co/cran/2026-12-16"). It installs exactly these versions, but as different Windows builds, and Windows' Smart App Control blocked two of those builds on the author's laptop (2026-12-17).
