@@ -1107,3 +1107,10 @@ Part 8
 - Problems: the heat map in script 06 is saved directly, not through the retrying save used by scripts 08 and 09, so a busy file under OneDrive could still stop script 06.
 - Files changed: README.md, renv.lock, record_versions.R, documentation/software_versions.txt, scripts/06_explore.R, documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-17 - Prompt 9.3 rerun: the fresh-copy test passes
+- Asked: part of "Go ahead" (rerun Prompt 9.3 from scratch after the fixes)
+- Received: a new ZIP of the repository was downloaded from GitHub into Claude's scratch folder; the README's install command (regular CRAN) put 25 of 25 packages at the recorded versions into an empty library there (my own library not used); Windows blocked 0 files. run_all.R finished all 9 scripts in 3.5 minutes (install and run 14:48 to 14:52), 29 of 29 tests passed, 70 files written. Comparison of the 70 files the run wrote with my project: 59 identical (drives.csv, all 44 tables, all 12 PNG figures, figure_colors.json, codebook, wrangling log); 9 PDF figures with the same drawing (only their stored date differs); 2 different as expected after nflverse's update: data_provenance.md (new download date, publisher times and checksums) and data_audit.md (the two surface findings drop to 0 rows; identical to the earlier simulation with the new files). The 12 files the run does not write match apart from line endings, except prompt_log.md, which has today's uncommitted entries. The temporary folder is kept until I say to delete it.
+- Problems: none in the run. Remaining limits: tested on this laptop only; CRAN will move to newer package versions over time.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
