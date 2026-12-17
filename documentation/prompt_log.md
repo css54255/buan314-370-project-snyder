@@ -914,3 +914,10 @@ Part 8
 - Problems: Claude's earlier guidance left out that the 0.1388 takeaway slope applies to drives that did not open with a deep pass, because the product is in the model. Claude corrected this in the review.
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-16 - Fixes to my interpretation, made by Claude
+- Asked: "Please make the necessary fixes"
+- Received: Claude edited 12 of my sentences, keeping my wording where it could: the 9 it had listed, "in the probability of scoring" added to the three remaining scoring sentences (spread, seconds left, score margin). The others are unchanged. Claude put the full set into a draft of Prompt 8.5 and asked me to read each edit and change anything I would not say myself, since the course wants the interpretation in my words.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
