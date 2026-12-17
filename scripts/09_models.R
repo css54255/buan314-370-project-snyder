@@ -1,8 +1,8 @@
 # 09_models.R
 # Part 8 of the project: planning the two models (Prompt 8.1), the linear
 # regression for points (Prompt 8.2) and the linear probability model for scoring
-# (Prompt 8.3). Ordinary linear regression only, fitted on
-# all rows of the processed data.
+# (Prompt 8.3), and predictions for three cases (Prompt 8.4). Ordinary linear
+# regression only, fitted on all rows of the processed data.
 #
 # It reads data/processed/drives.csv and never changes it. Labels come from
 # documentation/codebook.md; the figure style from scripts/07_figure_style.R.
@@ -17,6 +17,8 @@
 #   model_score_estimates.csv, model_score_fit.csv, model_score_check.csv: the same
 #                              for the scoring model
 #   model_score_classification.csv  predicted against actual, cutoff 0.5
+#   model_scenarios.csv        both predictions for three cases (Prompt 8.4)
+#   model_scenarios_check.csv  Case 2 worked out by hand
 # Figures are saved in output/figures as PNG and PDF:
 #   fig_points_predicted_actual, fig_points_errors, fig_score_probability
 #
@@ -352,3 +354,49 @@ fig_score <- ggplot(h, aes(mid, share)) +
                                    "to the right of it are predicted to score."), 92), "\n", source_note)) +
   theme_project() + theme(strip.text = element_text(hjust = 0), panel.grid.major.x = element_blank())
 save_figure(fig_score, "fig_score_probability", 5.8)
+
+# ---- 9. Predictions for three cases (Prompt 8.4) ---------------------------------
+cases <- data.frame(
+  Case = c("1. Takeaway, standard call", "2. Takeaway, deep shot", "3. Ordinary drive (after a kickoff)"),
+  start_type = c("takeaway", "takeaway", "other"), yards_to_end_zone = c(50, 50, 75),
+  first_play_deep = c(0, 1, 0), score_margin = -4, half_seconds_left = 480, home_offense = 0, spread_offense = -3)
+cases$after_takeaway <- as.integer(cases$start_type == "takeaway")
+newdata <- cases
+newdata$start_type <- factor(newdata$start_type, levels = levels(model_data$start_type))
+
+# Is any value outside the range seen in the data?
+check_vars <- c(numeric_candidates, "home_offense", "first_play_deep", "after_takeaway")
+ranges <- vapply(check_vars, function(v) range(drives[[v]]), numeric(2))
+cat("\nRange of each predictor in the data:\n"); print(ranges)
+outside <- vapply(seq_len(nrow(cases)), function(i) {
+  x <- unlist(cases[i, check_vars])
+  bad <- check_vars[x < ranges[1, ] | x > ranges[2, ]]
+  if (!cases$start_type[i] %in% drives$start_type) bad <- c(bad, "start_type")
+  if (length(bad)) paste("Yes:", paste(bad, collapse = ", ")) else "No"
+}, "")
+scenarios <- data.frame(
+  Case = cases$Case, "How the drive started" = starts[cases$start_type],
+  "Yards to the end zone" = cases$yards_to_end_zone,
+  "First play a deep pass" = ifelse(cases$first_play_deep == 1, "Yes", "No"),
+  "Score margin" = cases$score_margin, "Seconds left in the half" = cases$half_seconds_left,
+  "Home or away" = ifelse(cases$home_offense == 1, "Home", "Away"), "Pregame spread" = cases$spread_offense,
+  "Predicted points" = round(predict(points_model, newdata), 3),
+  "Predicted probability of a score" = round(predict(score_model, newdata), 4),
+  "Any value outside the range in the data" = outside,
+  Note = "The deep pass is in the points model only, not in the scoring model",
+  check.names = FALSE, row.names = NULL)
+save_table(scenarios, "model_scenarios.csv", "Predictions for three cases")
+
+# Case 2 by hand from the rounded equations
+case <- 2
+by_hand <- do.call(rbind, lapply(list(list("Points", points_model, 4), list("Probability of a score", score_model, 5)), function(k) {
+  b <- rounded(k[[2]], k[[3]])
+  x <- model.matrix(delete.response(terms(k[[2]])), newdata, xlev = k[[2]]$xlevels)[case, names(b)]
+  script <- unname(predict(k[[2]], newdata[case, ]))
+  stopifnot(abs(sum(x * b) - script) < 0.01)
+  data.frame(Model = k[[1]], Case = cases$Case[case], Term = unname(term_labels[names(b)]), Value = unname(x),
+             Slope = unname(b), "Value x slope" = round(unname(x * b), k[[3]]),
+             "Sum by hand" = round(sum(x * b), k[[3]] - 1), "Script's prediction" = round(script, k[[3]] - 1),
+             check.names = FALSE)
+}))
+save_table(by_hand, "model_scenarios_check.csv", "Case 2 by hand")

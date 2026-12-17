@@ -1,0 +1,4 @@
+"Case","How the drive started","Yards to the end zone","First play a deep pass","Score margin","Seconds left in the half","Home or away","Pregame spread","Predicted points","Predicted probability of a score","Any value outside the range in the data","Note"
+"1. Takeaway, standard call","Takeaway",50,"No",-4,480,"Away",-3,2.706,0.5258,"No","The deep pass is in the points model only, not in the scoring model"
+"2. Takeaway, deep shot","Takeaway",50,"Yes",-4,480,"Away",-3,3.199,0.5258,"No","The deep pass is in the points model only, not in the scoring model"
+"3. Ordinary drive (after a kickoff)","Other",75,"No",-4,480,"Away",-3,1.543,0.3063,"No","The deep pass is in the points model only, not in the scoring model"

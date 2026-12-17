@@ -1,0 +1,19 @@
+"Model","Case","Term","Value","Slope","Value x slope","Sum by hand","Script's prediction"
+"Points","2. Takeaway, deep shot","Constant",1,4.5325,4.5325,3.198,3.199
+"Points","2. Takeaway, deep shot","Yards to the opponent's end zone at the start of the drive",50,-0.041,-2.05,3.198,3.199
+"Points","2. Takeaway, deep shot","Pregame point spread from the offense's side",-3,0.0539,-0.1617,3.198,3.199
+"Points","2. Takeaway, deep shot","Seconds left in the half at the start of the drive",480,0.000409,0.1963,3.198,3.199
+"Points","2. Takeaway, deep shot","Offense's score minus defense's score at the start of the drive",-4,-0.0122,0.0488,3.198,3.199
+"Points","2. Takeaway, deep shot","Started after a takeaway",1,0.1388,0.1388,3.198,3.199
+"Points","2. Takeaway, deep shot","Started after a turnover on downs",0,-0.2458,0,3.198,3.199
+"Points","2. Takeaway, deep shot","Offense is the home team",0,0.0281,0,3.198,3.199
+"Points","2. Takeaway, deep shot","First counted play was a pass thrown 20 or more air yards",1,0.5514,0.5514,3.198,3.199
+"Points","2. Takeaway, deep shot","Deep first pass x started after a takeaway",1,-0.0583,-0.0583,3.198,3.199
+"Probability of a score","2. Takeaway, deep shot","Constant",1,0.88551,0.88551,0.5257,0.5258
+"Probability of a score","2. Takeaway, deep shot","Yards to the opponent's end zone at the start of the drive",50,-0.00782,-0.391,0.5257,0.5258
+"Probability of a score","2. Takeaway, deep shot","Pregame point spread from the offense's side",-3,0.00776,-0.02328,0.5257,0.5258
+"Probability of a score","2. Takeaway, deep shot","Seconds left in the half at the start of the drive",480,5.86e-05,0.02813,0.5257,0.5258
+"Probability of a score","2. Takeaway, deep shot","Offense's score minus defense's score at the start of the drive",-4,-0.00059,0.00236,0.5257,0.5258
+"Probability of a score","2. Takeaway, deep shot","Started after a takeaway",1,0.02403,0.02403,0.5257,0.5258
+"Probability of a score","2. Takeaway, deep shot","Started after a turnover on downs",0,-0.04588,0,0.5257,0.5258
+"Probability of a score","2. Takeaway, deep shot","Offense is the home team",0,0.00361,0,0.5257,0.5258
