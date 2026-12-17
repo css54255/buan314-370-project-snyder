@@ -994,11 +994,39 @@ Part 8
 - Received: Claude read the Part 9 instructions and the project's current state and drafted Prompt 9.1 (master script and README) for my approval; nothing was run or changed. Draft changes from the course wording: the recording and slides are left out (no longer part of the assignment); the static and interactive report links are marked "to be added" because those reports are not built yet; the problem statements are taken word for word from documentation/proposal.md; the Verify step also asks whether scripts 08 and 09 still end with error code 127. Open choice: write the AI-use statement myself (Option A) or have Claude draft it for me to reword (Option B).
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Started new session to start part 9 tomorrow
 
 ## 2026-12-16 - End of the session (second)
 - Asked: Prompt for the end of the session, as I pasted it ("Context: I am finishing for today. Ask: List every file created or changed since the last commit. Check that the wrangling log, codebook and prompt log reflect today's work and fix any gaps. Then commit and push. Constraints: Show me the commit message before you commit. It must say what changed and why, in a sentence a classmate would understand. Verify: Tell me the date and message of the latest commit on GitHub, and three bullet points on where to pick up next time.")
 - Received: one changed file since the last commit (this log, with my "What I did" notes on three entries). The wrangling log and codebook needed nothing (no data or variable changed since the last commit). Claude added the two missing entries for this session and showed the commit message before committing.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry and the one above)
+- What I did: Finished up, read where to pick up next time and signed off
+
+## 2026-12-17 - Draft of Prompt 9.1
+- Asked: "Draft prompt 9.1 please"
+- Received: Claude showed the draft of Prompt 9.1 (master script and README) again for my approval, with the same changes from the course wording as the 2026-12-16 draft; nothing was run or changed. Still open: who writes the AI-use statement (Option A: me; Option B: Claude drafts, I reword).
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-17 - Choice for the AI-use statement in Prompt 9.1
+- Asked: "Draft it for me"
+- Received: Option B chosen: in Prompt 9.1, Claude drafts the AI-use statement for me to reword before it goes in the README. Claude showed the final wording of Prompt 9.1 for my approval; nothing was run yet.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-17 - Prompt 9.1: master script and README
+- Asked: "Send as written" (Prompt 9.1 as approved: "Context: The analysis is complete. A reader who has never seen this project must be able to reproduce it. Ask: Write a master script that runs every numbered script in order from a clean session and reports each step as it finishes. Then rewrite the README with: the project title and my name; my three problem statements; links to the static report and the interactive report; the data source, license and how to obtain the data; software needed and versions; how to run everything; a map of the folders; the script table; the expected run time; and my AI-use statement. Constraints: The run instructions must fit in five steps and assume the reader has only R and RStudio installed. Build the script table by reading the scripts, not from memory. The static and interactive reports are not finished yet, so mark those links "to be added." Leave out the recording and slides; they are no longer part of the assignment. Use my problem statements word for word from documentation/proposal.md. For the AI-use statement, draft one for me to reword before it goes in. Verify: Run the master script from a clean session and show me the time it took and the list of files it wrote. Tell me whether any script ends with an error, including the error code 127 I saw from scripts 08 and 09.")
+- Received: a master script, run_all.R, that runs the nine scripts in order, each in a new R session, and reports each one; it stops if a script does not reach its last line. A new README with the problem statements word for word, data source and license, software, five run steps, folder map, script table (built by reading the scripts), run time and a space for the AI-use statement. Claude's draft of the statement was shown to me and not put in the README. Two runs from a clean session: all nine scripts finished, in 3.2 and 3.4 minutes, writing or rewriting 70 files; all 29 data tests passed. The processed data, all 44 tables, all PNG figures, the codebook, wrangling log and audit came out identical to the committed files; the nine PDF figures differ only in the creation date stored inside them. Error code 127: it comes from R closing after the package rlang (used by ggplot2) has been loaded, after the script's work is done; it happens even in a one-line test, so it is a problem with the R installation on this computer (Intel R on a Snapdragon processor), not the scripts. run_all.R reports it and carries on.
+- Problems: the download script found that nflverse re-published all five raw files on 2026-12-17 (09:03 Pacific), so my files in data/raw no longer match the publisher's checksums. The script left my files alone, but it rewrote the download facts in documentation/data_provenance.md ("Matches publisher" now says NO). A stranger downloading today may get different raw files. Not fixed; waiting for my decision.
+- Files changed: run_all.R (new), README.md, documentation/data_provenance.md (rewritten by script 01), output/figures/*.pdf (same figures, new creation date), documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-17 - AI-use statement and the provenance record
+- Asked: my AI-use statement (I kept Claude's draft as written), then "I will go with your recommendation to restore the committed version, if you think that would cause the least trouble in the process"
+- Received: the AI-use statement is now in the README word for word. documentation/data_provenance.md was put back to the committed version (all five raw files matched the publisher on 2026-12-07). Note: running run_all.R again will rewrite that section and say NO until the question of nflverse's new files is settled in Prompt 9.3.
+- Problems: none
+- Files changed: README.md, documentation/data_provenance.md (restored), documentation/prompt_log.md (this entry)
 - What I did:
