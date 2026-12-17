@@ -52,7 +52,7 @@ for (i in seq_along(scripts)) {
   cat(sprintf("\n===== [%d/%d] %s =====\n", i, length(scripts), s))
   marker <- tempfile("finished_")
   # A new R session sources the script, then leaves a marker file if it reached the end
-  code <- sprintf("source('scripts/%s'); file.create('%s')", s, gsub("\\\\", "/", marker))
+  code <- sprintf("source('scripts/%s'); invisible(file.create('%s'))", s, gsub("\\\\", "/", marker))
   t0 <- Sys.time()
   exit <- system2(rscript, c("--vanilla", "-e", shQuote(code)))
   secs <- as.numeric(difftime(Sys.time(), t0, units = "secs"))

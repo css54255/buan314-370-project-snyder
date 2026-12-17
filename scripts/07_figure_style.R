@@ -59,6 +59,28 @@ scale_fill_correlation <- function(...) {
 }
 
 # ---- Everything below is skipped when another script loads this one ---------
+# ---- Saving a figure ----------------------------------------------------------
+# Draws the figure into a temporary file, then copies it into place. On this
+# computer the project folder is synced by OneDrive, and twice during a full
+# run (2026-12-17) a PDF could not be opened for writing for a moment. Copying,
+# with up to 10 tries a second apart, gets past that; every retry is reported,
+# and the script stops if the file still cannot be written. The figure itself
+# is the same as when ggsave() writes it directly.
+save_safely <- function(filename, plot, ...) {
+  tmp <- tempfile(fileext = paste0(".", tools::file_ext(filename)))
+  on.exit(unlink(tmp))
+  ggsave(tmp, plot, ...)
+  for (attempt in 1:10) {
+    if (file.copy(tmp, filename, overwrite = TRUE) &&
+        identical(unname(tools::md5sum(tmp)), unname(tools::md5sum(filename)))) {
+      if (attempt > 1) cat(sprintf("Note: %s was busy; written on try %d.\n", filename, attempt))
+      return(invisible(filename))
+    }
+    Sys.sleep(1)
+  }
+  stop("Could not write ", filename, " after 10 tries. Is it open in another program?")
+}
+
 if (!exists("style_only") || !isTRUE(style_only)) {
 
   # Color file for the HTML report

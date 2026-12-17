@@ -25,27 +25,32 @@ BUAN 314 course project, University of San Diego, Fall 2026
 - **Source:** NFL play-by-play data for the 2021-2025 seasons, published by [nflverse](https://github.com/nflverse/nflverse-data/releases/tag/pbp). Data dictionary: <https://nflreadr.nflverse.com/articles/dictionary_pbp.html>.
 - **License:** CC-BY-4.0. Credit: nflverse.
 - **How to obtain it:** the raw files are not in this repository because they contain player names. `scripts/01_download_data.R` downloads them into `data/raw` (about 85 MB; no account or password needed). The master script runs it for you.
-- **Which version:** nflverse updates these files from time to time. The files used here were downloaded on 2026-12-07; their sizes and SHA-256 checksums are in [documentation/data_provenance.md](documentation/data_provenance.md). The download script compares any file in `data/raw` with the publisher's current checksum and warns if they differ.
+- **Which version:** nflverse updates these files from time to time. The files used here were downloaded on 2026-12-07; their sizes and SHA-256 checksums are in [documentation/data_provenance.md](documentation/data_provenance.md). nflverse published new versions of all five files on 2026-12-17, so a download made after that gets the newer files, not the ones used here. The download script compares any file in `data/raw` with the publisher's current checksum and warns if they differ; it never replaces a file that is already there.
 
 ## Software
 
-- R 4.6.1 (any recent R 4.x should work) and RStudio.
+- R 4.6 (4.6.1 was used) and RStudio.
 - R packages: ggplot2, jsonlite, digest, colorspace, farver, scales, ragg. The exact versions used, with the 18 packages these depend on, are recorded in `renv.lock`; a plain-text copy is in [documentation/software_versions.txt](documentation/software_versions.txt).
-- To install exactly those versions instead of the latest ones (step 3 below), run `install.packages("renv")` once and then `renv::restore(lockfile = "renv.lock", library = .libPaths()[1])` in the RStudio console with the project open. renv then installs the listed versions into your usual R package library.
+- Step 3 below installs exactly those versions from a copy of CRAN frozen on 2026-12-16 (Posit Package Manager), which keeps ready-made Windows versions of them, so nothing has to be built on Windows.
 - An internet connection for the first script.
 
 ## How to run
 
 1. Download this repository: on GitHub, click **Code**, then **Download ZIP**, and unzip it.
 2. Double-click `BUAN314_project_snyder.Rproj` to open the project in RStudio.
-3. In the RStudio console, install the packages once:
-   `install.packages(c("ggplot2", "jsonlite", "digest", "colorspace", "farver", "scales", "ragg"))`
+3. In the RStudio console, install the packages once, at the versions used:
+   `install.packages(c("ggplot2", "jsonlite", "digest", "colorspace", "farver", "scales", "ragg"), repos = "https://packagemanager.posit.co/cran/2026-12-16")`
 4. In the console, run `source("run_all.R")`. It runs the nine numbered scripts in order, each in a new R session, and reports each one as it finishes.
 5. When it ends, it prints a summary of each script and the list of files it wrote. The tables are in `output/tables`, the figures in `output/figures` and the processed data in `data/processed/drives.csv`.
 
-**Expected run time:** about 3 minutes once the raw files are downloaded (3.2 and 3.4 minutes in two runs on the author's laptop), plus the time to download about 85 MB the first time. The audit script (02) takes about 2 of those minutes.
+**Expected run time:** about 3 minutes once the raw files are downloaded (3.2 to 3.4 minutes in each full run on the author's laptop), plus the time to download about 85 MB the first time. The audit script (02) takes about 2 of those minutes.
 
-**Known problem:** on some Windows computers, R closes with an error code (127 or 255) after a script that uses ggplot2 has finished all its work. `run_all.R` checks whether each script reached its last line, so such a script is reported as "finished (R closed with code ... afterwards)" and the run continues. A script that really fails stops the run with its name.
+**Known problems:**
+
+- On some Windows computers, R closes with an error code (127 or 255) after a script that uses ggplot2 has finished all its work. `run_all.R` checks whether each script reached its last line, so such a script is reported as "finished (R closed with code ... afterwards)" and the run continues. A script that really fails stops the run with its name.
+- With R 4.6.1, the scripts that use ggplot2 print "package 'ggplot2' was built under R version 4.6.2". This is only a notice: versions within R 4.6 work with each other.
+- The PDF figures store the date they were made, so each run gives PDFs that differ from the committed ones in that date only. The PNG figures and all tables are identical from run to run.
+- If the project folder is synced by OneDrive (or a similar service), a figure file can be busy for a moment while it is being uploaded. Scripts 08 and 09 then try again, up to 10 times, and print a note such as "... was busy; written on try 2"; the run continues. If a file is open in another program, close it before running.
 
 ## Folders
 
@@ -70,13 +75,13 @@ Run order is the number at the start of each name. `run_all.R` runs them all; ea
 
 | Order | Script | What it does | Reads | Writes | Packages |
 |---|---|---|---|---|---|
-| 1 | `01_download_data.R` | Downloads the five season files and the data dictionary if they are missing; checks each file against the publisher's checksum; never replaces a file already in `data/raw` | Publisher's file list on GitHub (internet); `data/raw` | `data/raw/play_by_play_2021.rds` to `_2025.rds`, `data/raw/dictionary_pbp.html`; the download facts section of `documentation/data_provenance.md` | jsonlite, digest |
+| 1 | `01_download_data.R` | Downloads the five season files and the data dictionary if they are missing; checks each file against the publisher's checksum; never replaces a file already in `data/raw` | Publisher's file list on GitHub (internet); `data/raw` | `data/raw/play_by_play_2021.rds` to `_2025.rds`, `data/raw/dictionary_pbp.html`; the download facts section of `documentation/data_provenance.md` (only when it downloads a file) | jsonlite, digest |
 | 2 | `02_audit_data.R` | Audits the raw files (types, missing values, odd values) and reports only; fixes and saves no data | `data/raw` (five season files and the dictionary) | `documentation/data_audit.md` | jsonlite |
 | 3 | `03_clean_data.R` | Carries out the 22 approved cleaning steps, turning plays into one row per drive; stops if any count differs from the plan | `data/raw` (five season files) | `data/processed/drives.csv`; its rows in `documentation/wrangling_log.md` | none (base R) |
 | 4 | `04_write_codebook.R` | Writes the codebook, with definitions quoted from the publisher's dictionary or the cleaning plan, and checks every variable against its allowed values | `data/processed/drives.csv`, `data/raw/dictionary_pbp.html` | `documentation/codebook.md` | jsonlite |
 | 5 | `05_validate_data.R` | Runs 29 tests on the processed data, with the rules read from the codebook, wrangling log and provenance record; stops if any test fails | `data/processed/drives.csv`, `documentation/codebook.md`, `documentation/wrangling_log.md`, `documentation/data_provenance.md`, `data/raw` | nothing (prints the test results) | digest |
 | 6 | `06_explore.R` | Computes the summary tables for the 12 sub-questions, the three checks on sub-question 9 and the correlation matrix | `data/processed/drives.csv`, `documentation/codebook.md` | 30 tables in `output/tables` (`01a_...` to `12b_...`, `correlation_matrix.csv`, `correlation_pairs.csv`); `output/figures/correlation_heatmap.png` | ggplot2 |
-| 7 | `07_figure_style.R` | Defines the one style and the fixed colors used by every figure; checks the colors for color-vision deficiency | `data/processed/drives.csv` | `output/figure_colors.json`, `output/figures/style_sample.png` | ggplot2, jsonlite, colorspace, farver, scales, ragg |
+| 7 | `07_figure_style.R` | Defines the one style and the fixed colors used by every figure, and the function scripts 08 and 09 use to save figures; checks the colors for color-vision deficiency | `data/processed/drives.csv` | `output/figure_colors.json`, `output/figures/style_sample.png` | ggplot2, jsonlite, colorspace, farver, scales, ragg |
 | 8 | `08_figures.R` | Makes the six report figures and checks each figure's numbers against the tables from script 6 | `data/processed/drives.csv`, `documentation/codebook.md`, tables from script 6, `scripts/07_figure_style.R` | `fig05_...`, `fig06_...`, `fig07_...`, `fig09_...`, `fig09a_...`, `fig_correlation_heatmap` in `output/figures` (PNG and PDF) | ggplot2, ragg |
 | 9 | `09_models.R` | Plans and fits the two linear regressions (points, and the linear probability model for scoring) on all rows, checks predictions by hand, predicts three cases and computes turnover rates | `data/processed/drives.csv`, `documentation/codebook.md`, `output/tables/correlation_matrix.csv`, `scripts/07_figure_style.R` | 14 tables in `output/tables` (`model_...csv`); `fig_points_predicted_actual`, `fig_points_errors`, `fig_score_probability` in `output/figures` (PNG and PDF) | ggplot2, ragg |
 

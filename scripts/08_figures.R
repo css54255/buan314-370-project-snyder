@@ -29,9 +29,9 @@ comma <- function(x) format(x, big.mark = ",", trim = TRUE)
 wrap <- function(s, width) paste(strwrap(s, width), collapse = "\n")
 source_note <- function(n) sprintf("Source: nflverse play-by-play, 2021-2025 regular seasons. %s drives.", comma(n))
 save_figure <- function(plot, name, height) {
-  ggsave(file.path("output/figures", paste0(name, ".png")), plot, width = 6.5, height = height,
+  save_safely(file.path("output/figures", paste0(name, ".png")), plot, width = 6.5, height = height,
          dpi = 300, device = ragg::agg_png)
-  ggsave(file.path("output/figures", paste0(name, ".pdf")), plot, width = 6.5, height = height,
+  save_safely(file.path("output/figures", paste0(name, ".pdf")), plot, width = 6.5, height = height,
          device = cairo_pdf)
   cat("Saved output/figures/", name, ".png and .pdf\n", sep = "")
 }

@@ -13,6 +13,9 @@
 # - A data file already in data/raw is checked against the checksum the
 #   publisher lists on GitHub. If they match, it is not downloaded again.
 #   If they differ, the script leaves the file alone and warns you.
+# - The download facts in data_provenance.md are written only when a file is
+#   downloaded (or the record does not exist yet), so they keep describing the
+#   files as they were when downloaded.
 # - No passwords or keys are used. (GitHub's public address needs none.)
 # Packages used: jsonlite, digest (both already installed).
 
@@ -101,6 +104,13 @@ if (any(facts$match == "NO")) {
 }
 
 # ---- 5. Write the download facts into the provenance record ---------------
+# The record describes the files at the time they were downloaded. If nothing
+# was downloaded in this run, it is left as it is (the check above still warns
+# in the console), so re-running the project does not rewrite it.
+downloaded_any <- any(facts$action == "downloaded")
+prov_exists <- file.exists("documentation/data_provenance.md") &&
+  any(grepl("^<!-- BEGIN download facts", readLines("documentation/data_provenance.md", warn = FALSE)))
+if (downloaded_any || !prov_exists) {
 # Only the section between the two markers is replaced, so anything else in
 # the provenance file (filled in by hand later) is kept.
 fmt_num <- function(x) ifelse(is.na(x), "", format(x, big.mark = ",", scientific = FALSE, trim = TRUE))
@@ -145,5 +155,9 @@ if (length(start) == 1 && length(end) == 1) {
   prov <- c(prov, "", section)
 }
 writeLines(prov, prov_path)
+cat("Download facts written to documentation/data_provenance.md\n")
+} else {
+  cat("Nothing was downloaded, so documentation/data_provenance.md was left unchanged.\n")
+}
 
 print(facts[, c("file", "action", "bytes", "match", "rows", "columns")], row.names = FALSE)

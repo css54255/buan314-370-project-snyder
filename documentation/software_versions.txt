@@ -9,9 +9,9 @@ Packages the scripts load:
   colorspace   2.1-4
   digest       0.6.39
   farver       2.1.2
-  ggplot2      4.0.3
+  ggplot2      4.0.5
   jsonlite     2.0.0
-  ragg         1.5.2
+  ragg         1.6.0
   scales       1.4.0
 
 Packages that are part of R itself (come with R 4.6.1): grDevices, grid, and R's other built-in packages, such as stats and utils
@@ -28,14 +28,16 @@ Packages those depend on (18), needed to reinstall the same versions:
   R6           2.6.1
   RColorBrewer 1.1-3
   rlang        1.3.0
-  S7           0.2.2
+  S7           1.0.1
   stringi      1.8.9
-  systemfonts  1.3.2
-  textshaping  1.0.5
-  vctrs        0.7.3
+  systemfonts  1.3.6
+  textshaping  1.1.0
+  vctrs        0.7.4
   viridisLite  0.4.3
   withr        3.0.3
 
+Every version above is in the copy of CRAN dated 2026-12-16 at Posit Package Manager: https://packagemanager.posit.co/cran/2026-12-16
+
 How to restore these versions:
-The file renv.lock in the project folder lists every package above with its exact version and where it came from.
-To install those versions, run install.packages("renv") once and then renv::restore(lockfile = "renv.lock", library = .libPaths()[1]) in the RStudio console with the project open; renv then installs the listed versions into your usual R package library.
+With R 4.6 and the project open in RStudio, run this in the console: install.packages(c("colorspace", "digest", "farver", "ggplot2", "jsonlite", "ragg", "scales"), repos = "https://packagemanager.posit.co/cran/2026-12-16")
+It installs these exact versions, and the packages they depend on, as they were on CRAN on 2026-12-16, ready-made for Windows, so nothing has to be built on Windows; renv.lock holds the same record for readers who use renv.
