@@ -859,7 +859,7 @@ Part 8
 - Received: Case 1: 2.706 points and 0.5258 probability of a score; Case 2: 3.199 and 0.5258; Case 3: 1.543 and 0.3063. No case has a value outside the range in the data. Case 2 worked out by hand (3.198 points, 0.5257) matches the script's apart from rounding. Cases 1 and 2 have the same probability because the deep pass is only in the points model.
 - Problems: none
 - Files changed: scripts/09_models.R, output/tables/model_scenarios.csv and model_scenarios_check.csv (new), documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Asked for suggestion for the 3 possible cases, liked what Claude provided and went with those for the prompt
 
 ## 2026-12-16 - First draft of my interpretation, and questions about the rest
 - Asked: "POINTS MODEL (slopes in points)
@@ -889,7 +889,7 @@ Part 8
 - Received: the numeric slope sentences follow the right pattern, with two corrections (the yards slopes are per 1 yard, not per 10; the scoring sentences should say percentage points of what). Claude explained how to read group slopes, the product, the fit measures and the three unexpected signs, with a made-up example, and left the sentences to me.
 - Problems: the two yards sentences used the wrong unit.
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Gave my interpretations of the outputs, and asked for guidance from Claude for certain aspects that I did not fully grasp
 
 ## 2026-12-16 - Second draft of my interpretation, for review
 - Asked: "POINTS MODEL
@@ -913,11 +913,43 @@ Part 8
 - Received: a list of problems, without rewritten sentences. In the points model: the takeaway and turnover on downs sentences name the wrong group, the deep pass sentence needs to say which drives it covers, and the product sentence describes a different gap. In the scoring model: the takeaway sentence says both less and more, the turnover on downs sentence has no direction, and the home sentence has the wrong sign. In the surprises: 2.02 should be 2.01, and the reasons should be worded as possible.
 - Problems: Claude's earlier guidance left out that the 0.1388 takeaway slope applies to drives that did not open with a deep pass, because the product is in the model. Claude corrected this in the review.
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Updated my interpretations and asked for review from Claude
 
 ## 2026-12-16 - Fixes to my interpretation, made by Claude
 - Asked: "Please make the necessary fixes"
 - Received: Claude edited 12 of my sentences, keeping my wording where it could: the 9 it had listed, "in the probability of scoring" added to the three remaining scoring sentences (spread, seconds left, score margin). The others are unchanged. Claude put the full set into a draft of Prompt 8.5 and asked me to read each edit and change anything I would not say myself, since the course wants the interpretation in my words.
 - Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked Claude to make the minor fixes still necessary in my interpretations, more were minor wording errors
+
+## 2026-12-16 - Prompt 8.5: Check my reading of the models
+- Asked: "Are each of these logical and sound? I asked for your fixes because they all seemed minor", then "Edit and run 8.5" (Prompt 8.5 as drafted by Claude and shown to me, with two edits Claude suggested, in sentences 19 and 20: "Context: The estimates for both models are in output/tables. My interpretation is: [the 21 sentences below]. Ask: Check each of my sentences against the estimates. List every place where I state a slope in the wrong units, read a percentage-point change as a percent change, forget "holding the other predictors fixed," treat an association as a cause, or claim the model will predict new cases as well as it fits these. Constraints: List problems only. Do not rewrite my sentences. Verify: Quote the estimate each of my sentences depends on.")
+- My interpretation, final wording (written by me, then edited by Claude at my request):
+  - Points model
+    1. Each extra yard to the end zone goes with 0.0410 less points, holding the other predictors fixed.
+    2. Each extra point in the pregame spread goes with 0.0539 more points, holding the other predictors fixed.
+    3. Each extra second left in the half goes with 0.000409 more points, holding the other predictors fixed.
+    4. Each extra point in the score margin goes with 0.0122 fewer points scored, holding the other predictors fixed.
+    5. Among drives without a deep first pass, drives after a takeaway are predicted to score 0.1388 more points than Other drives, holding all other predictors fixed.
+    6. Drives after a turnover on downs are predicted to score 0.2458 points less than Other drives, holding all other predictors fixed.
+    7. Drives for the home team are predicted to score 0.0281 more points than drives for the away team, holding all other predictors fixed. For home offense, the 95% range includes 0, so the direction is not settled.
+    8. Among drives that did not start after a takeaway, drives with a first play deep pass are predicted to score 0.5514 more points than drives without a first play deep pass, holding all other predictors fixed.
+    9. The predicted gap between drives with and without a first play deep pass is 0.0583 points smaller after a takeaway (0.4931) than on drives that did not start after a takeaway (0.5514), holding all other predictors fixed. The 95% range includes 0, so the direction is not settled.
+    10. With a 0.071 R^2 and 2.76 points typical error, the model accounts for 7.1% of the variation in points between drives, leaving most of the variance unexplained. The typical error of 2.76 is the usual size of a miss. This was measured on the same drives used to fit the model, so it doesn't show how well it would predict new ones.
+  - Scoring model
+    11. Each extra yard to the end zone goes with 0.782 less percentage points for the probability of scoring, holding all other predictors fixed.
+    12. Each extra point on the pregame spread goes with 0.776 more percentage points in the probability of scoring, holding the other predictors fixed.
+    13. Each extra second left in the half goes with 0.00586 more percentage points in the probability of scoring, holding the other predictors fixed.
+    14. Each extra point in the score margin goes with 0.059 fewer percentage points in the probability of scoring, holding the other predictors fixed.
+    15. Drives after a takeaway are predicted to have a scoring probability 2.40 percentage points higher than Other drives, holding all other predictors fixed.
+    16. Drives after a turnover on downs are predicted to have a scoring probability 4.59 percentage points lower than Other drives, holding all other predictors fixed.
+    17. Home teams are predicted to have a scoring probability 0.36 percentage points higher than the away team, holding all other predictors fixed. The 95% range includes 0, so the direction is not settled.
+    18. The scoring model is right 4.2 percentage points more often than always guessing "no score." This was measured on the same drives used to fit the model, so it doesn't show how well it would predict new ones.
+  - Signs that surprised me
+    19. Turnover on downs: I expected a plus because of momentum, but the slope was negative in both models. Based on simple averages, these drives score slightly more than other drives (2.01 vs 1.96 points), while also typically starting closer at 62 yards from the end zone compared to 75. This would suggest that their closer start may account for the higher average, since from the same yard line, with the other predictors held fixed, Other drives are predicted to score more points.
+    20. First-play deep pass: I expected that this would be negative because of the harder difficulty of completing a deep pass, but the slope was positive (0.5514). However, this may reflect the high risk-high reward factor of calling that deep pass, so the deep passes that are successful may make up for that difficulty. Also, the data only count passes that were thrown, so plays that ended in a sack are in the "not deep" group, which may make deep passes look better than they are.
+    21. Deep pass x takeaway: Only 126 takeaway drives opened with a deep pass, and the range runs from -0.574 to 0.458. This is not enough data to conclude that my expectation was wrong.
+- Received: none of the five kinds of mistake was found, and every number matches the saved tables. Two small gaps: sentence 20 gives 0.5514 without its unit or "holding the other predictors fixed," and sentence 21 gives its range without saying it is in points. The estimate behind each sentence was quoted.
+- Problems: Claude edited some of these sentences, so this is partly a check of its own work.
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
