@@ -1,0 +1,31 @@
+"Case","Game","Drive","Term","Value","Slope","Value x slope","Sum by hand","Script's prediction","Actual points"
+1,"2024_02_SF_MIN",9,"Constant",1,4.5325,4.5325,2.978,2.979,7
+1,"2024_02_SF_MIN",9,"Yards to the opponent's end zone at the start of the drive",65,-0.041,-2.665,2.978,2.979,7
+1,"2024_02_SF_MIN",9,"Pregame point spread from the offense's side",4.5,0.0539,0.2426,2.978,2.979,7
+1,"2024_02_SF_MIN",9,"Seconds left in the half at the start of the drive",278,0.000409,0.1137,2.978,2.979,7
+1,"2024_02_SF_MIN",9,"Offense's score minus defense's score at the start of the drive",-10,-0.0122,0.122,2.978,2.979,7
+1,"2024_02_SF_MIN",9,"Started after a takeaway",1,0.1388,0.1388,2.978,2.979,7
+1,"2024_02_SF_MIN",9,"Started after a turnover on downs",0,-0.2458,0,2.978,2.979,7
+1,"2024_02_SF_MIN",9,"Offense is the home team",0,0.0281,0,2.978,2.979,7
+1,"2024_02_SF_MIN",9,"First counted play was a pass thrown 20 or more air yards",1,0.5514,0.5514,2.978,2.979,7
+1,"2024_02_SF_MIN",9,"Deep first pass x started after a takeaway",1,-0.0583,-0.0583,2.978,2.979,7
+2,"2025_17_SEA_CAR",20,"Constant",1,4.5325,4.5325,3.58,3.58,7
+2,"2025_17_SEA_CAR",20,"Yards to the opponent's end zone at the start of the drive",25,-0.041,-1.025,3.58,3.58,7
+2,"2025_17_SEA_CAR",20,"Pregame point spread from the offense's side",6.5,0.0539,0.3504,3.58,3.58,7
+2,"2025_17_SEA_CAR",20,"Seconds left in the half at the start of the drive",220,0.000409,0.09,3.58,3.58,7
+2,"2025_17_SEA_CAR",20,"Offense's score minus defense's score at the start of the drive",10,-0.0122,-0.122,3.58,3.58,7
+2,"2025_17_SEA_CAR",20,"Started after a takeaway",0,0.1388,0,3.58,3.58,7
+2,"2025_17_SEA_CAR",20,"Started after a turnover on downs",1,-0.2458,-0.2458,3.58,3.58,7
+2,"2025_17_SEA_CAR",20,"Offense is the home team",0,0.0281,0,3.58,3.58,7
+2,"2025_17_SEA_CAR",20,"First counted play was a pass thrown 20 or more air yards",0,0.5514,0,3.58,3.58,7
+2,"2025_17_SEA_CAR",20,"Deep first pass x started after a takeaway",0,-0.0583,0,3.58,3.58,7
+3,"2024_11_MIN_TEN",1,"Constant",1,4.5325,4.5325,1.896,1.898,0
+3,"2024_11_MIN_TEN",1,"Yards to the opponent's end zone at the start of the drive",75,-0.041,-3.075,1.896,1.898,0
+3,"2024_11_MIN_TEN",1,"Pregame point spread from the offense's side",-6,0.0539,-0.3234,1.896,1.898,0
+3,"2024_11_MIN_TEN",1,"Seconds left in the half at the start of the drive",1794,0.000409,0.7337,1.896,1.898,0
+3,"2024_11_MIN_TEN",1,"Offense's score minus defense's score at the start of the drive",0,-0.0122,0,1.896,1.898,0
+3,"2024_11_MIN_TEN",1,"Started after a takeaway",0,0.1388,0,1.896,1.898,0
+3,"2024_11_MIN_TEN",1,"Started after a turnover on downs",0,-0.2458,0,1.896,1.898,0
+3,"2024_11_MIN_TEN",1,"Offense is the home team",1,0.0281,0.0281,1.896,1.898,0
+3,"2024_11_MIN_TEN",1,"First counted play was a pass thrown 20 or more air yards",0,0.5514,0,1.896,1.898,0
+3,"2024_11_MIN_TEN",1,"Deep first pass x started after a takeaway",0,-0.0583,0,1.896,1.898,0

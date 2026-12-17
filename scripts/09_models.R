@@ -1,16 +1,23 @@
 # 09_models.R
-# Part 8 of the project. So far it holds only the planning step (Prompt 8.1): the
-# evidence for each candidate predictor. NO MODEL IS FITTED HERE YET.
+# Part 8 of the project: planning the two models (Prompt 8.1) and the linear
+# regression for points (Prompt 8.2). Ordinary linear regression only, fitted on
+# all rows of the processed data.
 #
 # It reads data/processed/drives.csv and never changes it. Labels come from
-# documentation/codebook.md. Tables are saved in output/tables:
-#   model_plan_evidence.csv   correlation or group averages for each candidate
-#   model_plan_deep_pass.csv  the same for the first-play deep pass, split by start
-#   model_plan_pairs.csv      correlations between the candidates themselves
-#   model_plan_excluded.csv   columns not proposed, with the reason
+# documentation/codebook.md; the figure style from scripts/07_figure_style.R.
+# Tables are saved in output/tables:
+#   model_plan_evidence.csv    correlation or group averages for each candidate
+#   model_plan_deep_pass.csv   the same for the first-play deep pass, split by start
+#   model_plan_pairs.csv       correlations between the candidates themselves
+#   model_plan_excluded.csv    columns not proposed, with the reason
+#   model_points_estimates.csv the estimates of the points model
+#   model_points_fit.csv       its equation, R-squared, error size and row counts
+#   model_points_check.csv     three predictions worked out by hand
+# Figures are saved in output/figures as PNG and PDF:
+#   fig_points_predicted_actual, fig_points_errors
 #
 # Usage (project folder as working directory): Rscript scripts/09_models.R
-# Packages used: none.
+# Packages used (already installed): ggplot2, ragg (figures only).
 
 drives <- read.csv("data/processed/drives.csv", stringsAsFactors = FALSE)
 out_dir <- "output/tables"
@@ -131,3 +138,138 @@ theirs <- c(in_matrix(ev$Candidate, ev$Target), in_matrix(rep("first_play_deep",
             in_matrix(p$First, p$Second))
 stopifnot(!anyNA(theirs), abs(ours - theirs) < 1e-9)
 cat("\nCheck passed:", length(ours), "correlations match correlation_matrix.csv\n")
+
+# ---- 6. Points model (Prompt 8.2) ----------------------------------------------
+# Categories are compared with: start_type "other", home_offense 0 (away),
+# first_play_deep 0 (not deep). The last term is the product of the deep pass and
+# a takeaway start. Nothing is transformed.
+model_data <- drives
+model_data$start_type <- factor(model_data$start_type, levels = c("other", "takeaway", "turnover_on_downs"))
+points_vars <- c("points", "yards_to_end_zone", "spread_offense", "half_seconds_left", "score_margin",
+                 "start_type", "home_offense", "first_play_deep", "after_takeaway")
+missing_points <- colSums(is.na(model_data[points_vars]))
+points_model <- lm(points ~ yards_to_end_zone + spread_offense + half_seconds_left + score_margin +
+                     start_type + home_offense + first_play_deep + first_play_deep:after_takeaway,
+                   data = model_data)
+term_labels <- c(
+  "(Intercept)" = "Constant",
+  yards_to_end_zone = lab("yards_to_end_zone"), spread_offense = lab("spread_offense"),
+  half_seconds_left = lab("half_seconds_left"), score_margin = lab("score_margin"),
+  start_typetakeaway = "Started after a takeaway", start_typeturnover_on_downs = "Started after a turnover on downs",
+  home_offense = lab("home_offense"), first_play_deep = lab("first_play_deep"),
+  "first_play_deep:after_takeaway" = "Deep first pass x started after a takeaway")
+compared <- c(start_typetakeaway = "Other starts", start_typeturnover_on_downs = "Other starts",
+              home_offense = "Away offense", first_play_deep = "First play not a deep pass")
+
+estimate_table <- function(model, unit) {
+  s <- summary(model)$coefficients; ci <- confint(model)
+  stopifnot(rownames(s) %in% names(term_labels), !anyNA(coef(model)))
+  data.frame(Term = rownames(s), Label = unname(term_labels[rownames(s)]),
+             "Compared with" = ifelse(is.na(compared[rownames(s)]), "", compared[rownames(s)]),
+             Estimate = signif(s[, 1], 6), "Standard error" = signif(s[, 2], 4),
+             "95% low" = signif(ci[, 1], 4), "95% high" = signif(ci[, 2], 4),
+             "p-value" = signif(s[, 4], 3), Unit = unit, Drives = nobs(model),
+             check.names = FALSE, row.names = NULL)
+}
+est <- estimate_table(points_model, "points")
+save_table(est, "model_points_estimates.csv", "Points model: estimates")
+
+# The equation as it will be printed: 4 decimals, 6 for seconds (a very small slope)
+rounded <- function(model) {
+  b <- coef(model)
+  round(b, ifelse(names(b) == "half_seconds_left", 6, 4))
+}
+as_text <- function(name, x) if (name == "half_seconds_left") sprintf("%.6f", x) else sprintf("%.4f", x)
+equation <- function(model, target) {
+  b <- rounded(model)
+  parts <- vapply(names(b)[-1], function(k)
+    paste0(if (b[k] < 0) " - " else " + ", as_text(k, abs(b[k])), " x [", term_labels[k], "]"), "")
+  paste0("Predicted ", target, " = ", as_text("", b[1]), paste(parts, collapse = ""))
+}
+predicted <- fitted(points_model)
+error <- model_data$points - predicted          # actual minus predicted
+rmse <- sqrt(mean(error^2))
+fit <- data.frame(
+  Measure = c("Fitted equation", "R-squared", "Root mean squared error (points)", "Drives used",
+              "Drives left out for missing values", "Smallest prediction (points)", "Largest prediction (points)",
+              "Mean actual points", "Standard deviation of actual points"),
+  Value = c(equation(points_model, "points"), sprintf("%.4f", summary(points_model)$r.squared), sprintf("%.3f", rmse),
+            nobs(points_model), nrow(model_data) - nobs(points_model),
+            sprintf("%.3f", c(min(predicted), max(predicted), mean(model_data$points), sd(model_data$points)))))
+write.csv(fit, file.path(out_dir, "model_points_fit.csv"), row.names = FALSE)
+cat("\n==== Points model: fit  [model_points_fit.csv]\n")
+for (i in seq_len(nrow(fit))) cat(fit$Measure[i], ": ", fit$Value[i], "\n", sep = "")
+cat("Missing values by variable:\n"); print(missing_points)
+stopifnot(nobs(points_model) == nrow(drives), sum(missing_points) == 0,
+          abs(mean(predicted) - mean(drives$points)) < 1e-8)
+
+# Check: three drives worked out by hand from the rounded equation. One per start
+# group, drawn at random; the takeaway drive must have opened with a deep pass.
+set.seed(314)
+pick <- function(keep) { i <- which(keep); i[sample.int(length(i), 1)] }
+rows <- c(pick(drives$start_type == "takeaway" & drives$first_play_deep == 1),
+          pick(drives$start_type == "turnover_on_downs"), pick(drives$start_type == "other"))
+b <- rounded(points_model)
+X <- model.matrix(points_model)
+check <- do.call(rbind, lapply(seq_along(rows), function(j) {
+  x <- X[rows[j], ]
+  data.frame(Case = j, Game = drives$game_id[rows[j]], Drive = drives$drive_number[rows[j]],
+             Term = unname(term_labels[names(b)]), Value = unname(x), Slope = unname(b),
+             "Value x slope" = round(unname(x * b), 4), check.names = FALSE)
+}))
+totals <- data.frame(Case = seq_along(rows), start = drives$start_type[rows],
+                     by_hand = round(vapply(seq_along(rows), function(j) sum(X[rows[j], ] * b), 0), 3),
+                     script = round(unname(predicted[rows]), 3), actual = drives$points[rows])
+check$"Sum by hand" <- totals$by_hand[check$Case]
+check$"Script's prediction" <- totals$script[check$Case]
+check$"Actual points" <- totals$actual[check$Case]
+save_table(check, "model_points_check.csv", "Points model: three predictions by hand")
+print(totals, row.names = FALSE)
+stopifnot(abs(totals$by_hand - totals$script) < 0.01)
+
+# ---- 7. Figures for the points model --------------------------------------------
+style_only <- TRUE
+source("scripts/07_figure_style.R")
+comma <- function(x) format(x, big.mark = ",", trim = TRUE)
+wrap <- function(s, width) paste(strwrap(s, width), collapse = "\n")
+save_figure <- function(plot, name, height) {
+  ggsave(file.path("output/figures", paste0(name, ".png")), plot, width = 6.5, height = height,
+         dpi = 300, device = ragg::agg_png)
+  ggsave(file.path("output/figures", paste0(name, ".pdf")), plot, width = 6.5, height = height, device = cairo_pdf)
+  cat("Saved output/figures/", name, ".png and .pdf\n", sep = "")
+}
+source_note <- sprintf("Source: nflverse play-by-play, 2021-2025 regular seasons. %s drives.", comma(nrow(drives)))
+
+# Points takes five values, so dots would pile up on five lines. Each dot is moved
+# up or down at random by at most 0.3 points and drawn faintly. Only the picture is
+# affected; the model and every number use the true values.
+spread <- 0.3
+set.seed(314)
+dots <- data.frame(predicted = predicted, shown = drives$points + runif(nrow(drives), -spread, spread))
+dots$error_shown <- dots$shown - dots$predicted
+x_scale <- function(high) scale_x_continuous(limits = c(-0.6, high), breaks = 0:8, expand = c(0, 0))
+spread_note <- sprintf(paste("Each faint dot is one drive, moved up or down at random by at most %.1f points so that",
+                             "overlapping dots can be seen; darker areas hold more drives."), spread)
+
+fig_pa <- ggplot(dots, aes(predicted, shown)) +
+  geom_point(shape = 16, size = 0.5, alpha = 0.12, color = "#3A3A3A") +
+  geom_abline(slope = 1, intercept = 0, color = ink[["text"]], linewidth = 0.7, linetype = "dashed") +
+  annotate("text", x = 5.5, y = 5.0, label = "Predicted = actual", hjust = 0, size = 3.5, color = ink[["text"]]) +
+  x_scale(8.4) + scale_y_continuous(limits = c(-0.6, 8.4), breaks = c(0, 3, 6, 7, 8), expand = c(0, 0)) +
+  coord_fixed() +
+  labs(title = "PLACEHOLDER: Predicted and actual points", x = "Predicted points on the drive",
+       y = "Actual points on the drive",
+       caption = paste0(wrap(spread_note, 92), "\n", source_note)) +
+  theme_project()
+save_figure(fig_pa, "fig_points_predicted_actual", 6.9)
+
+fig_err <- ggplot(dots, aes(predicted, error_shown)) +
+  geom_point(shape = 16, size = 0.5, alpha = 0.12, color = "#3A3A3A") +
+  geom_hline(yintercept = 0, color = ink[["text"]], linewidth = 0.7, linetype = "dashed") +
+  x_scale(6.2) + scale_y_continuous(breaks = seq(-8, 8, 2)) +
+  labs(title = "PLACEHOLDER: Prediction errors by predicted points", x = "Predicted points on the drive",
+       y = "Error (actual minus predicted points)",
+       caption = paste0(wrap(paste(spread_note, "The five bands are the five possible results (0, 3, 6, 7, 8).",
+                                   "Dots above the dashed line scored more than predicted."), 92), "\n", source_note)) +
+  theme_project()
+save_figure(fig_err, "fig_points_errors", 5.4)

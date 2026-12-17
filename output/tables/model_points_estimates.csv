@@ -1,0 +1,11 @@
+"Term","Label","Compared with","Estimate","Standard error","95% low","95% high","p-value","Unit","Drives"
+"(Intercept)","Constant","",4.53245,0.09499,4.346,4.719,0,"points",28403
+"yards_to_end_zone","Yards to the opponent's end zone at the start of the drive","",-0.0409829,0.001186,-0.04331,-0.03866,3.72e-256,"points",28403
+"spread_offense","Pregame point spread from the offense's side","",0.053894,0.002865,0.04828,0.05951,1.84e-78,"points",28403
+"half_seconds_left","Seconds left in the half at the start of the drive","",0.000409442,2.924e-05,0.0003521,0.0004668,2.1e-44,"points",28403
+"score_margin","Offense's score minus defense's score at the start of the drive","",-0.0122357,0.001727,-0.01562,-0.00885,1.43e-12,"points",28403
+"start_typetakeaway","Started after a takeaway","Other starts",0.138777,0.0626,0.01607,0.2615,0.0266,"points",28403
+"start_typeturnover_on_downs","Started after a turnover on downs","Other starts",-0.245768,0.07808,-0.3988,-0.09273,0.00165,"points",28403
+"home_offense","Offense is the home team","Away offense",0.0280997,0.03395,-0.03845,0.09465,0.408,"points",28403
+"first_play_deep","First counted play was a pass thrown 20 or more air yards","First play not a deep pass",0.551439,0.07778,0.399,0.7039,1.37e-12,"points",28403
+"first_play_deep:after_takeaway","Deep first pass x started after a takeaway","",-0.0583105,0.2633,-0.5744,0.4578,0.825,"points",28403

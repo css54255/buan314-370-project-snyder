@@ -801,14 +801,14 @@ Part 8
 - Received: the same six candidates for both targets (yards to the end zone, pregame spread, seconds left in the half, score margin, how the drive started, home or away), each with its evidence on 28,403 drives. All six are known at the first snap, and no two are correlated above 0.8 (largest: -0.44, yards to the end zone with a takeaway start). The first-play deep pass is known only after the snap: deep passes average 2.55 points (1,461 drives) and other first plays 2.04 (26,942); after a takeaway, 3.23 (126) and 2.94 (2,796). Correlations match correlation_matrix.csv. No model was fitted; I choose the predictors.
 - Problems: none
 - Files changed: scripts/09_models.R (new), output/tables/model_plan_evidence.csv, model_plan_deep_pass.csv, model_plan_pairs.csv and model_plan_excluded.csv (new), documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Accepted the prompt drafted by Claude, no additional changes
 
 ## 2026-12-16 - Options for each predictor
 - Asked: "what are my options for each predictor"
 - Received: for each candidate, the choices (use it in the points model, the scoring model, both or neither) and what a positive or negative expected direction would mean. Claude left the choice of predictors, the directions and the reasons to me.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Gained clarification on which predictors I should be using
 
 ## 2026-12-16 - My predictors and expected directions (before any model was fitted)
 - Asked: "Setup: suggested / my changes:
@@ -824,18 +824,25 @@ Part 8
 - Received: seven of the nine make sense as written, with one optional wording fix (seconds left in the half). The two deep-pass reasons explain how often a deep pass is called, not whether drives that start with one score more, so Claude asked me to rethink those two. Claude read the setup as the suggested one: the six candidates in both models, plus the deep pass and its product with a takeaway start in the points model only.
 - Problems: the two deep-pass reasons answer a different question; to be revised before fitting.
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: gave the expected direction and reasoning for each predictor for points scored. Asked to verify if my answers were sufficient and made sense
 
 ## 2026-12-16 - Revised reasons for three predictors (before any model was fitted)
 - Asked: "first play deep pass, -, because taking all drives into account, many start well behind midfield, and success from further away from the end zone is less likely. Deep pass x takeaway, +, because the momentum from the takeaway gives play callers and offensive players more confidence to execute a deep pass. also please make that fic for seconds left, i agree, and yes to the setup that is correct"
 - Received: the revised reasons are recorded here; all nine directions are unchanged. Seconds left in the half now reads (wording edited by Claude at my request): "+, because if there are more seconds left in the half, the teams have more time to make decisions and are less rushed, which leads to better drives." Setup confirmed: the six candidates in both models, plus the deep pass and its product with a takeaway start in the points model only. Claude said the product reason now fits, but the first-play deep pass reason is about field position, which the model already holds fixed through yards to the end zone. Claude also drafted Prompt 8.2 for my approval.
 - Problems: the first-play deep pass reason may need one more revision before fitting.
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Received advice from Claude for fixing my prediction expectations, made necessary changes
 
 ## 2026-12-16 - Final reason for the first-play deep pass (before any model was fitted)
 - Asked: "for the first-play deep pass, change the reasoning to because deep passes are less likely to be executed compared to a run or shorter pass due to the need for pass blocking to hold up, and differing quarterback ability across the league"
 - Received: the new reason replaces the earlier one; the expected direction is still minus. Claude said it fits, because it is about the throw itself and not field position. All nine directions and reasons are now final. Prompt 8.2 is drafted and waiting for my approval.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: Fixed the final discrepancy within the first play deep pass prediction explanation
+
+## 2026-12-16 - Prompt 8.2: Linear regression for points
+- Asked: "Run as written" (Prompt 8.2 as drafted by Claude and shown to me: "Context: My numeric target is points, the points the offense scored on the drive (0-8). The predictors I chose are: yards_to_end_zone, spread_offense, half_seconds_left, score_margin, start_type, home_offense, first_play_deep, and the product of first_play_deep and after_takeaway. The processed data are in data/processed. Ask: Add to the modeling script (scripts/09_models.R) a linear regression of the target on those predictors, using all rows of the processed data. Save the table of estimates in output/tables. Write out the fitted equation with the estimated numbers. Report R-squared, the root mean squared error in the target's units, and the number of rows used. Save two figures in the project style: predicted against actual with a 45-degree line, and prediction errors against predicted values. Constraints: Ordinary linear regression only. Do not split the data, add or drop predictors, or transform variables unless I ask. Say how many rows were left out for missing values and which variable caused it. For each categorical predictor, name the category the others are compared with; for start_type, use "other". Do not interpret the results. Points takes only five values, so make sure overlapping dots can still be read, and say in the caption how. Use placeholder titles that I will rewrite. Verify: Pick three rows of the processed data, including one takeaway drive that opened with a deep pass. For each, show the predictor values, the prediction worked out step by step from the fitted equation, and the actual value.")
+- Received: the model fitted on all 28,403 drives, with none left out for missing values. R-squared 0.0710; root mean squared error 2.761 points. The estimates, the equation, two figures and a check of three drives are saved; the predictions by hand (2.978, 3.580, 1.896) match the script's (2.979, 3.580, 1.898) apart from rounding. Three slopes came out with the opposite sign from what I expected: after a turnover on downs (-0.2458), first-play deep pass (0.5514) and deep pass x takeaway (-0.0583).
+- Problems: the first version of one figure cut off a label and the other had empty space on the right. Claude fixed both. Both titles are placeholders.
+- Files changed: scripts/09_models.R, output/tables/model_points_estimates.csv, model_points_fit.csv and model_points_check.csv (new), output/figures/fig_points_predicted_actual and fig_points_errors (.png and .pdf, new), documentation/prompt_log.md (this entry)
 - What I did:
