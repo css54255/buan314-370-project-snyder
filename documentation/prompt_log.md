@@ -966,4 +966,11 @@ Part 8
 - Received: one changed file since the last commit (this log, with my note on the titles). The wrangling log needed nothing (the processed data did not change today) and the codebook is current (rebuilt from its script with no change; all 29 data tests pass). Claude showed the commit message before committing.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: Finished up for the day and reviewed my work
+
+## 2026-12-16 - Question: the model figures in the HTML report, and two wording points
+- Asked: "What do you suggest we do about the 3 models to HTML and the 2 wording points"
+- Received: suggestions only; nothing was built or changed. For the HTML report: keep the three model figures static, and draw the two points figures from one fixed sample of 5,000 drives so they keep the same look, with the sample stated in the caption. For the 10% turnover limit: report the observed turnover rates after a takeaway, with and without a deep first pass, with counts, and state that neither model predicts turnovers. For the moment of prediction: say the scoring model predicts at the first snap, and the points model compares what is expected if the first play is a deep pass or not.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
