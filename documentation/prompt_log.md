@@ -959,4 +959,11 @@ Part 8
 - Received: the three model figures now carry the titles suggested by Claude and approved by me: "The points model never predicts more than 5.8 points, so it falls short on every touchdown drive"; "The points model's typical miss is 2.76 points, more than the 2.06 points an average drive scores"; "The scoring model predicted a score for 24.9% of the drives that scored, compared with 9.0% of the drives that did not". The script now stops if a number in a title no longer matches the model. Only the titles changed.
 - Problems: the figure scripts (08 and 09) finish all their work, but R then closes with an error code (127). It was already there in script 08 before this change; to be looked at in Part 9.
 - Files changed: scripts/09_models.R, output/figures/ (fig_points_predicted_actual, fig_points_errors and fig_score_probability, .png and .pdf), documentation/prompt_log.md (this entry)
+- What I did: Accepted the titles suggested by Claude, reviewed the prediction figures that Claude made
+
+## 2026-12-16 - End of the session
+- Asked: Prompt for the end of the session, as I pasted it ("Context: I am finishing for today. Ask: List every file created or changed since the last commit. Check that the wrangling log, codebook and prompt log reflect today's work and fix any gaps. Then commit and push. Constraints: Show me the commit message before you commit. It must say what changed and why, in a sentence a classmate would understand. Verify: Tell me the date and message of the latest commit on GitHub, and three bullet points on where to pick up next time.")
+- Received: one changed file since the last commit (this log, with my note on the titles). The wrangling log needed nothing (the processed data did not change today) and the codebook is current (rebuilt from its script with no change; all 29 data tests pass). Claude showed the commit message before committing.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did:
