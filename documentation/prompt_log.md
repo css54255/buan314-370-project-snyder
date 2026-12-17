@@ -920,7 +920,7 @@ Part 8
 - Received: Claude edited 12 of my sentences, keeping my wording where it could: the 9 it had listed, "in the probability of scoring" added to the three remaining scoring sentences (spread, seconds left, score margin). The others are unchanged. Claude put the full set into a draft of Prompt 8.5 and asked me to read each edit and change anything I would not say myself, since the course wants the interpretation in my words.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: Asked Claude to make the minor fixes still necessary in my interpretations, more were minor wording errors
+- What I did: Asked Claude to make the minor fixes still necessary in my interpretations, most were minor wording errors
 
 ## 2026-12-16 - Prompt 8.5: Check my reading of the models
 - Asked: "Are each of these logical and sound? I asked for your fixes because they all seemed minor", then "Edit and run 8.5" (Prompt 8.5 as drafted by Claude and shown to me, with two edits Claude suggested, in sentences 19 and 20: "Context: The estimates for both models are in output/tables. My interpretation is: [the 21 sentences below]. Ask: Check each of my sentences against the estimates. List every place where I state a slope in the wrong units, read a percentage-point change as a percent change, forget "holding the other predictors fixed," treat an association as a cause, or claim the model will predict new cases as well as it fits these. Constraints: List problems only. Do not rewrite my sentences. Verify: Quote the estimate each of my sentences depends on.")
@@ -952,4 +952,11 @@ Part 8
 - Received: none of the five kinds of mistake was found, and every number matches the saved tables. Two small gaps: sentence 20 gives 0.5514 without its unit or "holding the other predictors fixed," and sentence 21 gives its range without saying it is in points. The estimate behind each sentence was quoted.
 - Problems: Claude edited some of these sentences, so this is partly a check of its own work.
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: asked for one last check on the logic for each interpretation, ensured everything was up to standard
+
+## 2026-12-16 - Titles for the three model figures
+- Asked: "Suggest titles", then "Use the full titles"
+- Received: the three model figures now carry the titles suggested by Claude and approved by me: "The points model never predicts more than 5.8 points, so it falls short on every touchdown drive"; "The points model's typical miss is 2.76 points, more than the 2.06 points an average drive scores"; "The scoring model predicted a score for 24.9% of the drives that scored, compared with 9.0% of the drives that did not". The script now stops if a number in a title no longer matches the model. Only the titles changed.
+- Problems: the figure scripts (08 and 09) finish all their work, but R then closes with an error code (127). It was already there in script 08 before this change; to be looked at in Part 9.
+- Files changed: scripts/09_models.R, output/figures/ (fig_points_predicted_actual, fig_points_errors and fig_score_probability, .png and .pdf), documentation/prompt_log.md (this entry)
 - What I did:

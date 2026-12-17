@@ -257,13 +257,19 @@ x_scale <- function(high) scale_x_continuous(limits = c(-0.6, high), breaks = 0:
 spread_note <- sprintf(paste("Each faint dot is one drive, moved up or down at random by at most %.1f points so that",
                              "overlapping dots can be seen; darker areas hold more drives."), spread)
 
+# The numbers typed in the titles of the two points figures
+stopifnot(sprintf("%.1f", max(predicted)) == "5.8", all(predicted[drives$touchdown == 1] < drives$points[drives$touchdown == 1]),
+          sprintf("%.2f", c(rmse, mean(drives$points))) == c("2.76", "2.06"))
+
 fig_pa <- ggplot(dots, aes(predicted, shown)) +
   geom_point(shape = 16, size = 0.5, alpha = 0.12, color = "#3A3A3A") +
   geom_abline(slope = 1, intercept = 0, color = ink[["text"]], linewidth = 0.7, linetype = "dashed") +
   annotate("text", x = 5.5, y = 5.0, label = "Predicted = actual", hjust = 0, size = 3.5, color = ink[["text"]]) +
   x_scale(8.4) + scale_y_continuous(limits = c(-0.6, 8.4), breaks = c(0, 3, 6, 7, 8), expand = c(0, 0)) +
   coord_fixed() +
-  labs(title = "PLACEHOLDER: Predicted and actual points", x = "Predicted points on the drive",
+  labs(title = wrap(paste("The points model never predicts more than 5.8 points,",
+                          "so it falls short on every touchdown drive"), 62),
+       x = "Predicted points on the drive",
        y = "Actual points on the drive",
        caption = paste0(wrap(spread_note, 92), "\n", source_note)) +
   theme_project()
@@ -273,7 +279,9 @@ fig_err <- ggplot(dots, aes(predicted, error_shown)) +
   geom_point(shape = 16, size = 0.5, alpha = 0.12, color = "#3A3A3A") +
   geom_hline(yintercept = 0, color = ink[["text"]], linewidth = 0.7, linetype = "dashed") +
   x_scale(6.2) + scale_y_continuous(breaks = seq(-8, 8, 2)) +
-  labs(title = "PLACEHOLDER: Prediction errors by predicted points", x = "Predicted points on the drive",
+  labs(title = wrap(paste("The points model's typical miss is 2.76 points,",
+                          "more than the 2.06 points an average drive scores"), 62),
+       x = "Predicted points on the drive",
        y = "Error (actual minus predicted points)",
        caption = paste0(wrap(paste(spread_note, "The five bands are the five possible results (0, 3, 6, 7, 8).",
                                    "Dots above the dashed line scored more than predicted."), 92), "\n", source_note)) +
@@ -341,6 +349,7 @@ stopifnot(sum(h$drives) == n,
 said <- data.frame(panel = factor(panel, levels = panel),
                    label = sprintf("%s predicted yes\n(%.1f%%)", comma(tab[1, 2:3]), 100 * unlist(tab[1, 2:3]) / unlist(tab[3, 2:3])))
 cat("\nNumbers behind the figure:\n"); print(h[h$drives > 0, ], row.names = FALSE, digits = 3); print(said)
+stopifnot(sprintf("%.1f", 100 * unlist(tab[1, 2:3]) / unlist(tab[3, 2:3])) == c("24.9", "9.0"))   # typed in the title
 fig_score <- ggplot(h, aes(mid, share)) +
   geom_col(width = 0.0235, fill = "#A8A8A8") +
   geom_vline(xintercept = cutoff, color = ink[["text"]], linewidth = 0.7, linetype = "dashed") +
@@ -348,7 +357,9 @@ fig_score <- ggplot(h, aes(mid, share)) +
             lineheight = 0.95, color = ink[["text"]]) +
   facet_wrap(~panel, ncol = 1) +
   scale_x_continuous(breaks = seq(-0.2, 1, 0.1)) + scale_y_continuous(expand = expansion(mult = c(0, 0.22))) +
-  labs(title = "PLACEHOLDER: Predicted probability of a score", x = "Predicted probability of a touchdown or field goal",
+  labs(title = wrap(paste("The scoring model predicted a score for 24.9% of the drives that scored,",
+                          "compared with 9.0% of the drives that did not"), 62),
+       x = "Predicted probability of a touchdown or field goal",
        y = "Percent of the panel's drives",
        caption = paste0(wrap(paste("Each bar covers 0.025 of probability. The dashed line is the 0.5 cutoff: drives at or",
                                    "to the right of it are predicted to score."), 92), "\n", source_note)) +
