@@ -1120,7 +1120,7 @@ Part 8
 - Received: step-by-step RStudio instructions (download the ZIP from GitHub to a folder outside OneDrive, open the .Rproj, optionally run the README's install command, run source("run_all.R"), then a short R snippet that compares drives.csv, the 44 tables, the 12 PNG figures, the codebook and the wrangling log with my project). Answer on RStudio against plain R: only one R is installed (4.6.1), and RStudio uses it; run_all.R runs each script in its own new R session, so RStudio's own session does not affect results. Things that may look different in RStudio: the detailed output of each script may not all show in the RStudio console (not tested), installing packages while they are loaded can make RStudio ask to restart R, and the project must be opened through the .Rproj file so the working directory is right. Nothing in the project was changed.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: Claude prompted me that it ran master script in R directly, wanted to test it myslef in Rstudio to make sure nothing would go wrong where I am actually doing my project (R studio)
+- What I did: Claude prompted me that it ran master script in R directly, wanted to test it myself in Rstudio to make sure nothing would go wrong where I am actually doing my project (R studio) with a fresh download from Github
 
 ## 2026-12-17 - Screenshot: run_all.R started in RStudio
 - Asked: (a screenshot of RStudio, with source("run_all.R") running in C:/Users/css54/fresh_test, showing only "[1/9] 01_download_data.R")
@@ -1163,11 +1163,32 @@ Part 8
 - Received: Claude checked first and did not delete. Good: no project file refers to fresh_test; everything is committed and GitHub matches my computer (commit 9ea51d7), apart from today's new prompt-log entries; no file in fresh_test changed in the 5 minutes before the check. Not good: Windows reported the folder as in use. A File Explorer window is open on fresh_test/buan314-370-project-snyder-main, and RStudio's R session (running since 12:01) is still open, with RStudio's record of the last project still pointing at fresh_test. Claude did not close either program.
 - Problems: the folder is in use, so it was not deleted.
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Told Claude also to delete my test run folder so that there was no confusion moving forward
 
 ## 2026-12-17 - fresh_test folder deleted
 - Asked: "Both are closed now, delete the fresh_test folder"
 - Received: Claude checked again: no R or RStudio program running, no File Explorer window on the folder, no file changed in the last 5 minutes, and the folder was not in use. It then deleted C:/Users/css54/fresh_test (95 MB, including the raw files with player names) and confirmed it no longer exists. RStudio's list of recent projects may still show it; that entry is harmless.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
+- What I did: Checked that Claude deleted what was necessary - success
+
+## 2026-12-17 - Request for Prompt 9.4
+- Asked: "Draft prompt 9.4 please"
+- Received: Claude searched the course instructions: Part 9 has only Prompts 9.1 to 9.3, followed by a checkpoint, and there is no Prompt 9.4. Claude offered an optional prompt of its own, labelled as not from the course, to check the Part 9 checkpoint (no passwords, keys or personal data; no file GitHub will reject; a stranger can follow the README; what the package still lacks), to run only after my approval.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Mistakenly requested to draft prompt 9.4, which is not a step in the project
+
+## 2026-12-17 - No classmate test
+- Asked: "I do not have any contact info for classmates, going to hope that my own check will suffice"
+- Received: Claude noted the decision and pointed out what my own check covered: I downloaded the repository from GitHub into a folder outside the project, opened it in RStudio, ran source("run_all.R"), and 58 of 58 compared files matched. It does not show whether someone new to the project can follow the README without questions. Claude suggested recording in the README that the README was tested this way, and that no classmate test was done.
+- Problems: the checkpoint's classmate test was not done.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Forewent having a classmate test my README because I do not have a contact for any classmates, with the hope that my own test will suffice
+
+## 2026-12-17 - README: how the run steps were tested
+- Asked: "Add the line"
+- Received: Claude added a "How these steps were tested" paragraph to the README, after the five run steps: my own test in RStudio from a fresh ZIP (58 of 58 compared files identical), Claude's test without RStudio (every output matched; PDFs differ only in their stored date; the provenance record and audit differ because of nflverse's update), and that no classmate has followed the steps.
+- Problems: none
+- Files changed: README.md, documentation/prompt_log.md (this entry)
 - What I did:

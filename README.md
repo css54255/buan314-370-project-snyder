@@ -46,6 +46,8 @@ BUAN 314 course project, University of San Diego, Fall 2026
 4. In the console, run `source("run_all.R")`. It runs the nine numbered scripts in order, each in a new R session, and reports each one as it finishes.
 5. When it ends, it prints a summary of each script and the list of files it wrote. The tables are in `output/tables`, the figures in `output/figures` and the processed data in `data/processed/drives.csv`.
 
+**How these steps were tested:** on 2026-12-17 the author downloaded this repository from GitHub as a ZIP into a new folder outside the project, followed steps 2 to 5 in RStudio on Windows 11, and compared the outputs with the originals: the processed data, all 44 tables, all 11 PNG figures, the codebook and the wrangling log were identical (58 of 58 files). The same test, run without RStudio and with the packages installed into an empty library, also matched every output, with the PDF figures differing only in their stored creation date; the only other differences were the provenance record and the audit, which reflect nflverse's update of the raw files on 2026-12-17 (see Data above). No classmate has followed these steps.
+
 **Expected run time:** about 3 to 6 minutes once the raw files are downloaded, plus the time to download about 85 MB the first time. On the author's laptop, full runs took 3.2 to 3.4 minutes when R was started on its own, and 5.4 minutes (6.5 with the download) inside RStudio, where every script was slower. The audit script (02) takes the longest: about 2 minutes on its own, 3.6 minutes inside RStudio.
 
 **Known problems:**
