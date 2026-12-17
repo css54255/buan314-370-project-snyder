@@ -890,3 +890,27 @@ Part 8
 - Problems: the two yards sentences used the wrong unit.
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-16 - Second draft of my interpretation, for review
+- Asked: "POINTS MODEL
+  Yards to the end zone (corrected): Each extra yard to the end zone goes with 0.0410 less points, holding the other predictors fixed.
+  After a takeaway vs. other: Drives with a deep first pass after a takeaway are predicted to score 0.1388 more points than Other drives, holding all other predictors fixed
+  After a turnover on downs vs. other: Drives with a deep first pass after a takeaway are predicted to score 0.2458 points less than Other drives, holding all other predictors fixed
+  Home vs. away: Drives for the home team are predicted to score 0.0281 more points than drives for the away team, holding all other predictors fixed. For home offense, the 95% range includes 0, so the direction is not settled.
+  First-play deep pass: Drives with a first play deep pass are predicted to score 0.5514 more points than drives without a first play deep pass, holding all other predictors fixed
+  Deep pass x takeaway: Drives starting after a takeaway with a first play deep pass are predicted to score 0.0583 less points than drives after a takeaway without a first play deep pass, holding all other predictors fixed
+  How well it fits: With a 0.071 R^2 and 2.76 points typical error, the model accounts for 7.1% of the variation in points between drives, leaving most of the variance unexplained. The typical error of 2.76 is the usual size of a miss. This was measured on the same drives used to fit the model, so it doesn't show how well it would predict new ones.
+  SCORING MODEL
+  Yards to the end zone (corrected): Each extra yard to the end zone goes with 0.782 less percentage points for the probability of scoring, holding all other predictors fixed
+  After a takeaway vs. other: Drives after a takeaway are predicted to score on 2.40 percentage points less for probability of scoring more than Other drives
+  After a turnover on downs vs. other: Drives after a turnover on downs are predicted to have a scoring probability 4.59 percentage points for the probability to score than Other drives, holding all other predictors fixed
+  Home vs. away: Home teams are predicted to have a 0.36 less percentage points for the probability of scoring compared to the away team, holding all other predictors fixed
+  How well it fits: The scoring model is right 4.2 percentage points more often than always guessing "no score." This was measured on the same drives used to fit the model, so it doesn't show how well it would predict new ones.
+  SURPRISES
+  After a turnover on downs: Based on simple averages, these drives score slightly more than other drives (2.02 vs 1.96 points), while also starting closer at 62 yards from the end zone compared to 75. This would suggest that once all other predictors are held fixed, Other drives typically score more points
+  First-play deep pass: I expected that this would be negative because of the harder difficulty of completing a deep pass. However, this takes into account the high risk-high reward factor of calling that deep pass, so the deep passes that are successful make up for that difficulty. Also, the data only count passes that were thrown, so plays that ended in a sack are in the "not deep" group
+  Deep pass x takeaway: Only 126 takeaway drives opened with a deep pass, and the range runs from -0.574 to 0.458. This is not enough data to conclude that my expectation was wrong -- please review"
+- Received: a list of problems, without rewritten sentences. In the points model: the takeaway and turnover on downs sentences name the wrong group, the deep pass sentence needs to say which drives it covers, and the product sentence describes a different gap. In the scoring model: the takeaway sentence says both less and more, the turnover on downs sentence has no direction, and the home sentence has the wrong sign. In the surprises: 2.02 should be 2.01, and the reasons should be worded as possible.
+- Problems: Claude's earlier guidance left out that the 0.1388 takeaway slope applies to drives that did not open with a deep pass, because the product is in the model. Claude corrected this in the review.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
