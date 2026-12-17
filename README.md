@@ -25,7 +25,8 @@ BUAN 314 course project, University of San Diego, Fall 2026
 - **Source:** NFL play-by-play data for the 2021-2025 seasons, published by [nflverse](https://github.com/nflverse/nflverse-data/releases/tag/pbp). Data dictionary: <https://nflreadr.nflverse.com/articles/dictionary_pbp.html>.
 - **License:** CC-BY-4.0. Credit: nflverse.
 - **How to obtain it:** the raw files are not in this repository because they contain player names. `scripts/01_download_data.R` downloads them into `data/raw` (about 85 MB; no account or password needed). The master script runs it for you.
-- **Which version:** nflverse updates these files from time to time. The files used here were downloaded on 2026-12-07; their sizes and SHA-256 checksums are in [documentation/data_provenance.md](documentation/data_provenance.md). nflverse published new versions of all five files on 2026-12-17, so a download made after that gets the newer files, not the ones used here. The download script compares any file in `data/raw` with the publisher's current checksum and warns if they differ; it never replaces a file that is already there.
+- **Which version:** nflverse rebuilds these files from time to time and keeps only the newest. The files used here were downloaded on 2026-12-07; their sizes and SHA-256 checksums are in [documentation/data_provenance.md](documentation/data_provenance.md). The download script compares any file in `data/raw` with the publisher's current checksum and warns if they differ; it never replaces a file that is already there.
+- **Publisher update on 2026-12-17:** nflverse replaced all five files with a rebuilt version, so a download made after that date gets the newer files. They were compared with the files used here: same plays and columns; the only changes are a cleaned-up `surface` column and rounding noise (at most 0.000000000000007) in some of nflverse's own probability and EPA columns. None of these columns is used by the cleaning script. A test copy run with the newer files gave the same processed data, tables, figures, codebook, wrangling log and validation results. Two documentation files will differ in such a copy: the download facts in `documentation/data_provenance.md` (new date and checksums) and `documentation/data_audit.md` (findings 15 and 16, both about `surface`, drop to 0 rows). Details: section "Publisher update after download" in [documentation/data_provenance.md](documentation/data_provenance.md); evidence in `output/tables/publisher_update_summary.csv` and `output/tables/publisher_update_columns.csv`.
 
 ## Software
 
@@ -59,6 +60,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 | `run_all.R` | Master script: runs every numbered script in order |
 | `renv.lock` | The R and package versions used, for reinstalling them with renv |
 | `record_versions.R` | Writes `renv.lock` and `documentation/software_versions.txt`; run only when package versions change |
+| `compare_publisher_update.R` | Compares the raw files used here with a newer release from nflverse (counts and column names only); not part of the run, because it needs both versions |
 | `scripts` | The nine numbered R scripts |
 | `data/raw` | Files as downloaded; created by `01_download_data.R`, not on GitHub |
 | `data/processed` | `drives.csv`, the analysis-ready data: one row per drive |
