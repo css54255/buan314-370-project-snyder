@@ -1114,3 +1114,39 @@ Part 8
 - Problems: none in the run. Remaining limits: tested on this laptop only; CRAN will move to newer package versions over time.
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did:
+
+## 2026-12-17 - Steps for running the fresh-copy test in RStudio myself
+- Asked: "to run it in rstudio myself, please write me the script. also, will the R / R studio distinction cause an issue?"
+- Received: step-by-step RStudio instructions (download the ZIP from GitHub to a folder outside OneDrive, open the .Rproj, optionally run the README's install command, run source("run_all.R"), then a short R snippet that compares drives.csv, the 44 tables, the 12 PNG figures, the codebook and the wrangling log with my project). Answer on RStudio against plain R: only one R is installed (4.6.1), and RStudio uses it; run_all.R runs each script in its own new R session, so RStudio's own session does not affect results. Things that may look different in RStudio: the detailed output of each script may not all show in the RStudio console (not tested), installing packages while they are loaded can make RStudio ask to restart R, and the project must be opened through the .Rproj file so the working directory is right. Nothing in the project was changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-17 - Screenshot: run_all.R started in RStudio
+- Asked: (a screenshot of RStudio, with source("run_all.R") running in C:/Users/css54/fresh_test, showing only "[1/9] 01_download_data.R")
+- Received: Claude checked the test folder (read only): all five raw files and the dictionary had finished downloading at 15:08, so script 01 was working normally. It explained that the script prints its output only when it finishes.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-17 - Screenshot: error in Claude's comparison snippet
+- Asked: (a screenshot of RStudio: run_all.R had finished; the comparison snippet stopped with "unused argument (perl = TRUE)")
+- Received: Claude's mistake: list.files() does not accept perl = TRUE. Claude gave a corrected snippet that lists all tables and then leaves out the two publisher_update tables in a separate step. Nothing in the project was changed.
+- Problems: the first snippet was wrong
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+- Correction: Claude ran the corrected snippet on my fresh_test folder: 58 of 58 files identical. Claude had told me to expect 59 and had written "12 PNG figures" in the Prompt 9.3 rerun entry above and in its report; there are 11 PNG figures. The 59 identical files in that rerun were drives.csv, 44 tables, 11 PNG figures, figure_colors.json, the codebook and the wrangling log.
+
+## 2026-12-17 - Screenshot: my RStudio run finished
+- Asked: (screenshots of the end of my run in RStudio: "All 9 scripts finished in 6.5 minutes." and "70 files written or rewritten", with the list)
+- Received: Claude confirmed the run is complete: the 70 files are the same list as Claude's own fresh-copy run (drives.csv, 4 documentation files, figure_colors.json, 11 PNG and 9 PDF figures, 44 tables), and the comparison gave 58 of 58 identical. The run took 6.5 minutes in RStudio against 3.5 minutes in Claude's run; the README says about 3 minutes.
+- Problems: the README's run time is lower than what I saw in RStudio.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did:
+
+## 2026-12-17 - Screenshot: timings of my RStudio run; README run time updated
+- Asked: (a screenshot of the summary table of my RStudio run: 61.4, 216.1, 36.0, 1.0, 27.5, 10.0, 6.9, 15.1 and 14.2 seconds for scripts 01 to 09)
+- Received: every script was slower than in Claude's run started without RStudio (for example 02: 216.1 against 125.9 seconds; 03: 36.0 against 20.4; 08: 15.1 against 7.0), so the extra time was spread over all scripts, not the download alone. Scripts 02 to 09 took 326.8 seconds (5.4 minutes) in RStudio. Claude changed the README's run-time line to "about 3 to 6 minutes once the raw files are downloaded", with both measurements, and the audit script at about 2 minutes on its own and 3.6 inside RStudio. The cause of the slowdown in RStudio was not investigated. The summary table wraps in a narrow RStudio console (the seconds print below the status); this is only how it is displayed.
+- Problems: none
+- Files changed: README.md, documentation/prompt_log.md (this entry)
+- What I did:

@@ -46,7 +46,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 4. In the console, run `source("run_all.R")`. It runs the nine numbered scripts in order, each in a new R session, and reports each one as it finishes.
 5. When it ends, it prints a summary of each script and the list of files it wrote. The tables are in `output/tables`, the figures in `output/figures` and the processed data in `data/processed/drives.csv`.
 
-**Expected run time:** about 3 minutes once the raw files are downloaded (3.2 to 3.4 minutes in each full run on the author's laptop), plus the time to download about 85 MB the first time. The audit script (02) takes about 2 of those minutes.
+**Expected run time:** about 3 to 6 minutes once the raw files are downloaded, plus the time to download about 85 MB the first time. On the author's laptop, full runs took 3.2 to 3.4 minutes when R was started on its own, and 5.4 minutes (6.5 with the download) inside RStudio, where every script was slower. The audit script (02) takes the longest: about 2 minutes on its own, 3.6 minutes inside RStudio.
 
 **Known problems:**
 
