@@ -1766,3 +1766,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.6 as written
+
+## 2026-12-18 - The PDF report does not load on my phone
+- Asked: "The interactive report loads on my phone but the pdf does not. Also, both of them work on my computer"
+- Received: The PDF itself is intact (the copy on GitHub is identical to report/static_report.pdf). The page links to GitHub's file viewer, not to the PDF; at phone size in Claude's browser that viewer stayed on its loading circle too. Correction to Prompt 11.6: the PDF link was listed as working because the address answered, but that test did not check that the PDF displays on a phone. Proposed fix, not made yet: keep a copy of the PDF in docs/ so GitHub Pages serves it directly, and point the page's 4 PDF links to it.
+- Problems: The PDF link on the page does not show the report on a phone
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Tested the published page and the PDF link on my phone and computer
