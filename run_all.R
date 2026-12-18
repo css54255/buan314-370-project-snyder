@@ -39,7 +39,7 @@ scripts <- c("01_download_data.R", "02_audit_data.R", "03_clean_data.R", "04_wri
 rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
 
 # Files present before the run, with their time stamps, to list what was written
-watched <- c("data/processed", "output", "documentation", "report/static")
+watched <- c("data/processed", "output", "documentation", "report/static", "docs")
 snapshot <- function() {
   f <- list.files(watched, recursive = TRUE, full.names = TRUE)
   setNames(file.mtime(f), f)

@@ -2,6 +2,8 @@
 # Builds the data the interactive report needs (Prompt 11.1) and saves them as one
 # file: output/page_data.json. Each part of the file is one view listed in
 # documentation/interactive_plan.md: the nine report figures and the explorer.
+# It then writes the same data into the marked PAGE DATA block of docs/index.html
+# (Prompt 11.2), replacing what was there; the rest of the page is not touched.
 #
 # Everything is worked out again from data/processed/drives.csv, which is never
 # changed, and checked against the tables in output/tables (or, for the two
@@ -270,6 +272,27 @@ teams <- unique(c(drives$offense, drives$defense))
 stopifnot(!any(vapply(unique(drives$game_id), grepl, TRUE, x = text, fixed = TRUE)),
           !any(vapply(paste0("\"", teams, "\""), grepl, TRUE, x = text, fixed = TRUE)),
           !grepl("\"(game_id|drive_number|offense|defense|week|player[a-z_]*)\":", text))
+
+# ---- Write the same data into the page (Prompt 11.2) --------------------------
+# docs/index.html holds the data between two marker lines. Everything between
+# them is replaced with the file written above, so the page is rebuilt whenever
+# the data change. "</" is written as "<\/" so the data cannot end the block
+# early; JSON reads both the same way.
+page_file <- "docs/index.html"
+html <- readLines(page_file, warn = FALSE, encoding = "UTF-8")
+begin <- grep("<!-- BEGIN PAGE DATA", html, fixed = TRUE)
+end <- grep("<!-- END PAGE DATA -->", html, fixed = TRUE)
+stopifnot(length(begin) == 1, length(end) == 1, end - begin >= 3,
+          html[begin + 1] == '<script type="application/json" id="page-data">', html[end - 1] == "</script>")
+block <- gsub("</", "<\\/", text, fixed = TRUE)
+html <- c(html[seq_len(begin + 1)], block, html[(end - 1):length(html)])
+con <- file(page_file, open = "wb")
+writeLines(enc2utf8(html), con, sep = "\n", useBytes = TRUE)
+close(con)
+inside <- readLines(page_file, warn = FALSE, encoding = "UTF-8")
+inside <- inside[(grep("<!-- BEGIN PAGE DATA", inside, fixed = TRUE) + 2):(grep("<!-- END PAGE DATA -->", inside, fixed = TRUE) - 2)]
+stopifnot(identical(jsonlite::fromJSON(paste(inside, collapse = "\n")), back))
+cat(sprintf("Wrote the data into %s (page is now %s bytes).\n", page_file, format(file.size(page_file), big.mark = ",")))
 
 # ---- Report -------------------------------------------------------------------
 records <- data.frame(
