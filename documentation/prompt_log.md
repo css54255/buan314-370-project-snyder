@@ -1858,3 +1858,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked for the links to test both reports
+
+## 2026-12-18 - Which sections are the appendices?
+- Asked: "Are A and B the appendices?"
+- Received: Yes, and C too: A is the codebook (Tables 9 and 10), B the wrangling log (Table 11), C the AI-use statement. The headings show only the letter, while the text says "Appendix A" and "Appendix B". Nothing was changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked while testing the PDF report
