@@ -1717,3 +1717,10 @@ Part 8
 - Problems: none
 - Files changed: docs/index.html, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.4 as written
+
+## 2026-12-17 - Draft of Prompt 11.5 (audit)
+- Asked: "Draft 11.5"
+- Received: Claude showed Prompt 11.5 as the course gives it (it has no blanks to fill): check that every static-report figure has a page counterpart drawn by the page, every number in the page's text against its source, that the page is one file loading nothing from elsewhere, that it works copied alone to an empty folder, and that every figure and control works at phone width; report only. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.5
