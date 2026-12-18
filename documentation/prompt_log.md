@@ -1528,3 +1528,10 @@ Part 8
 - Problems: Rscript is not on the computer's PATH, so Claude ran R from C:\Program Files (x86)\R\R-4.6.1. A first check for identifiers was too broad (it matched the word "offense" in a label) and was replaced by a check for game IDs and team codes.
 - Files changed: scripts/11_page_data.R (new), run_all.R, output/page_data.json (new), documentation/wrangling_log.md, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.1 as written
+
+## 2026-12-17 - Draft of Prompt 11.2
+- Asked: "Draft 11.2"
+- Received: Claude showed Prompt 11.2 filled in, with the course's "What the page must be" text pasted in, and pointed out that the prompt uses my static report wording unless I mark what to shorten (the report's sections hold about 7,200 words, appendices included). Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.2
