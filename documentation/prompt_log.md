@@ -1668,3 +1668,10 @@ Part 8
 - Problems: none
 - Files changed: docs/index.html, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.3 for Figure 7 as written
+
+## 2026-12-17 - Draft of Prompt 11.3 (Figure 8)
+- Asked: "Draft Figure 8"
+- Received: Claude showed Prompt 11.3 filled in for Figure 8 (points model prediction errors, actual minus predicted against predicted points as faint dots with a dashed line at zero; in the page the same 5,000-drive sample as Figure 7; static as planned in interactive_plan.md) with its final title. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.3 for Figure 8
