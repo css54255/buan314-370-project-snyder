@@ -426,7 +426,6 @@ main <- c(
   sprintf(r"({\large %s\par})", md_inline(parts[["author"]])), r"(\vspace{0.5cm})",
   sprintf(r"(%s\par)", md_inline(parts[["course"]])), sprintf(r"(%s\par)", md_inline(parts[["date"]])),
   r"(\vspace{1.5cm})", sprintf(r"(Repository: \url{%s}\par)", parts[["repository"]]),
-  "% NOTE FOR COLE: replace the placeholder below with the GitHub Pages address once Part 11 is published.",
   paste0(title_extra, r"(\par)"), r"(\end{titlepage})", "", inputs, "", r"(\end{document})")
 write_tex("main.tex", main)
 

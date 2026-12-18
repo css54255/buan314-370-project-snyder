@@ -4,7 +4,7 @@
 
 Beyond Field Position: Testing for Momentum After NFL Turnovers, Cole Snyder, BUAN 314 - Dr. Levkoff, December 17, 2026, https://github.com/css54255/buan314-370-project-snyder
 
-Interactive report: [GitHub Pages address, to be added after Part 11]
+Interactive report: https://css54255.github.io/buan314-370-project-snyder/
 
 ## Executive summary
 
@@ -204,4 +204,4 @@ Carl S, Baldwin B (2026). *nflfastR: Functions to Efficiently Access NFL Play by
 
 ## Appendix C: AI-use statement
 
-I used Claude Code (Anthropic's Claude, model Claude Opus 5.5) as an AI assistant on this project. I made the decisions: the research questions, the data source, every cleaning step, the variables in the models, and the figure titles. Claude wrote and ran all of the R code, drafted the documentation, and drafted prompts that I reviewed before sending. For this report, Claude also gave me short guide drafts for each section, which I used to write my own text, and made small wording fixes at my request. I checked its work by approving each cleaning step and model before it ran, comparing reported numbers with the saved tables, relying on scripts that stop when a number does not match the plan and on 29 automatic data tests, and re-running everything from the raw data with one master script. Every prompt and its result is recorded in documentation/prompt_log.md.
+I used Claude Code (Anthropic's Claude, model Claude Opus 5.5) as an AI assistant on this project. I made the decisions: the research questions, the data source, every cleaning step, the variables in the models, and the figure titles. Claude wrote and ran all of the R code, wrote the HTML, CSS and JavaScript for the interactive report, drafted the documentation, and drafted prompts that I reviewed before sending. For this report, Claude also gave me short guide drafts for each section, which I used to write my own text, and made small wording fixes at my request. I checked its work by approving each cleaning step and model before it ran, comparing reported numbers with the saved tables, relying on scripts that stop when a number does not match the plan and on 29 automatic data tests, and re-running everything from the raw data with one master script. Every prompt and its result is recorded in documentation/prompt_log.md.

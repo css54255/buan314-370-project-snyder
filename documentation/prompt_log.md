@@ -1794,3 +1794,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Tested the new PDF link on my phone; it opens
+
+## 2026-12-18 - Four updates after publishing, and a new Overleaf zip
+- Asked: "Make all four"
+- Received: (1) README: live page address added to the deliverables table. (2) Title page of the PDF report: the placeholder replaced with the live address, in the report draft; the reminder comment about it was removed from scripts/10_report.R. (3) Appendix B now has all 25 wrangling steps (23 to 25 added by rerunning scripts/10_report.R, which reads the wrangling log). (4) AI-use statement: "wrote the HTML, CSS and JavaScript for the interactive report" added to the PDF report and the page, and also to the README, which carries the same statement. The rebuilt LaTeX differs from before only in these places. New zip: report/overleaf_upload.zip, 32 files, identical to report/static apart from the empty .gitkeep, every file the LaTeX refers to is in it. LaTeX is not installed on this computer, so it has not been compiled.
+- Problems: none; the PDF in report/ and docs/ is still the old one until I recompile in Overleaf
+- Files changed: README.md, docs/index.html, documentation/report_draft.md, scripts/10_report.R, report/static/main.tex, report/static/sections/12_appendix_wrangling_log.tex, report/static/sections/13_appendix_ai_use_statement.tex, report/overleaf_upload.zip (not on GitHub), documentation/prompt_log.md (this entry)
+- What I did: Approved all four updates

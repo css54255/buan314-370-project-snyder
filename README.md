@@ -17,7 +17,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 | Item | Link |
 |---|---|
 | Static report (PDF) | [static_report.pdf](https://css54255.github.io/buan314-370-project-snyder/static_report.pdf) |
-| Interactive report | To be added |
+| Interactive report | [css54255.github.io/buan314-370-project-snyder](https://css54255.github.io/buan314-370-project-snyder/) |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) (not written yet) |
 
 ## Data
@@ -97,4 +97,4 @@ Random elements use a fixed seed (314), so every run gives the same numbers and 
 
 ## AI-use statement
 
-I used Claude Code (Anthropic's Claude, model Claude Opus 5.5) as an AI assistant on this project. I made the decisions: the research questions, the data source, every cleaning step, the variables in the models, and the figure titles. Claude wrote and ran all of the R code, drafted the documentation, and drafted prompts that I reviewed before sending. I checked its work by approving each cleaning step and model before it ran, comparing reported numbers with the saved tables, relying on scripts that stop when a number does not match the plan and on 29 automatic data tests, and re-running everything from the raw data with one master script. Every prompt and its result is recorded in documentation/prompt_log.md.
+I used Claude Code (Anthropic's Claude, model Claude Opus 5.5) as an AI assistant on this project. I made the decisions: the research questions, the data source, every cleaning step, the variables in the models, and the figure titles. Claude wrote and ran all of the R code, wrote the HTML, CSS and JavaScript for the interactive report, drafted the documentation, and drafted prompts that I reviewed before sending. I checked its work by approving each cleaning step and model before it ran, comparing reported numbers with the saved tables, relying on scripts that stop when a number does not match the plan and on 29 automatic data tests, and re-running everything from the raw data with one master script. Every prompt and its result is recorded in documentation/prompt_log.md.
