@@ -108,6 +108,25 @@
   .heat-wrap svg { width: auto; flex: none; }
   .heat-scroll { overflow-x: auto; flex: 1 1 auto; min-width: 0; }
   .heat-hint { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem; }
+  /* Explorer: two groups of choice buttons, a summary and the chart */
+  .ex-instruction { margin: 0.5rem 0 0.75rem; }
+  .ex-controls { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-bottom: 1rem; }
+  .ex-controls fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .ex-controls legend { font-weight: 600; font-size: 0.95rem; padding: 0; margin-bottom: 0.35rem; }
+  .ex-options { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .ex-options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ex-options label {
+    display: inline-block; padding: 0.45rem 0.8rem; min-height: 2.75rem; box-sizing: border-box; line-height: 1.8rem;
+    border: 1px solid #B9C3CF; border-radius: 0.4rem; cursor: pointer; font-size: 0.95rem; background: #FFFFFF;
+  }
+  .ex-options input:checked + label { background: var(--takeaway); border-color: var(--takeaway); color: #FFFFFF; }
+  .ex-options input:focus-visible + label { outline: 3px solid var(--downs); outline-offset: 2px; }
+  .ex-summary { background: #F6F8FB; border-left: 0.3rem solid var(--takeaway); padding: 0.75rem 1rem; margin-bottom: 1rem; }
+  .ex-summary .ex-gap { font-size: 1.35rem; font-weight: 700; margin: 0 0 0.25rem; }
+  .ex-summary p { margin: 0.15rem 0; }
+  .ex-summary .ex-small { color: var(--muted); font-size: 0.9rem; }
+  .ex-message { background: #FFF6EC; border-left: 0.3rem solid var(--downs); padding: 0.75rem 1rem; }
+  .ex-note { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0 0; }
   .tip {
     position: absolute; z-index: 2; pointer-events: none; max-width: 17rem;
     background: #FFFFFF; border: 1px solid var(--grid); border-radius: 0.4rem;
@@ -276,7 +295,7 @@
   <p>Table 3 in the PDF report gives the same-band gaps for each season, with touchdown rate gaps in percentage points. The points gap ranges from 0.073 to 0.837 vs TOD, and from &minus;0.616 to 0.101 vs Other. The <a href="#explorer">explorer</a> below shows the points gap for one season at a time.</p>
 
   <figure id="explorer" class="explorer" aria-labelledby="explorer-title">
-    <p class="fig-title" id="explorer-title"><span class="fig-num">Explorer.</span> The same-band gap, season by season (title to be written)</p>
+    <p class="fig-title" id="explorer-title"><span class="fig-num">Explorer.</span> Choose a season and a comparison group to see whether the same-band gap after a takeaway holds year by year</p>
     <div class="placeholder" data-figure="explorer">The explorer will be built here: choose a season and a comparison group to see mean points by 10-yard band and the same-band gap.</div>
   </figure>
 
@@ -1458,6 +1477,208 @@
     " cutoff: drives at or to the right of it are predicted to score.",
     SOURCE
   ]);
+
+  // ---- Explorer: one season and one comparison group at a time -----------------
+  (function () {
+    var ex = DATA.explorer, bands = DATA.bands;
+    var ph = document.querySelector('.placeholder[data-figure="explorer"]');
+    if (!ph) { return; }
+    var state = { season: ex.seasons[0], group: ex.compared_with[0] };   // All seasons, Turnover on downs
+
+    // The vertical axis is the same for every choice, so seasons can be compared
+    var maxMean = Math.max.apply(null, ex.means.filter(function (m) { return m.mean !== null; }).map(function (m) { return m.mean; }));
+    var yMax = Math.ceil(maxMean / 2) * 2;
+
+    function find(season, group, band) {
+      for (var i = 0; i < ex.means.length; i++) {
+        var m = ex.means[i];
+        if (m.season === season && m.group === group && m.band === band) { return m; }
+      }
+      return { season: season, group: group, band: band, drives: 0, mean: null };
+    }
+    function summaryRow(season, group) {
+      for (var i = 0; i < ex.summary.length; i++) {
+        if (ex.summary[i].season === season && ex.summary[i].compared_with === group) { return ex.summary[i]; }
+      }
+      return null;
+    }
+    function seasonText(s) { return s === "All seasons" ? "all seasons" : "the " + s + " season"; }
+
+    // Build the pieces: instruction, controls, summary, chart, note, caption
+    var wrapEl = document.createElement("div");
+    ph.parentNode.replaceChild(wrapEl, ph);
+    var intro = document.createElement("p");
+    intro.className = "ex-instruction";
+    intro.textContent = "Choose a season and the group to compare takeaway drives with; the chart and the gap below update.";
+    wrapEl.appendChild(intro);
+
+    var controls = document.createElement("div");
+    controls.className = "ex-controls";
+    wrapEl.appendChild(controls);
+    function radioGroup(name, legendText, values, key) {
+      var fs = document.createElement("fieldset");
+      var lg = document.createElement("legend");
+      lg.textContent = legendText;
+      fs.appendChild(lg);
+      var box = document.createElement("div");
+      box.className = "ex-options";
+      fs.appendChild(box);
+      values.forEach(function (v, i) {
+        var id = "ex-" + name + "-" + i;
+        var input = document.createElement("input");
+        input.type = "radio"; input.name = "ex-" + name; input.id = id; input.value = v;
+        input.checked = v === state[key];
+        input.addEventListener("change", function () { if (input.checked) { state[key] = v; update(); } });
+        var lab = document.createElement("label");
+        lab.htmlFor = id;
+        lab.textContent = v;
+        box.appendChild(input); box.appendChild(lab);
+      });
+      controls.appendChild(fs);
+    }
+    radioGroup("season", "Season", ex.seasons, "season");
+    radioGroup("group", "Compare takeaway drives with", ex.compared_with, "group");
+
+    var summary = document.createElement("div");
+    summary.className = "ex-summary";
+    summary.setAttribute("aria-live", "polite");
+    wrapEl.appendChild(summary);
+    var chart = document.createElement("div");
+    chart.className = "chart";
+    chart.setAttribute("data-figure", "explorer");
+    wrapEl.appendChild(chart);
+    var note = document.createElement("p");
+    note.className = "ex-note";
+    wrapEl.appendChild(note);
+    var cap = document.createElement("figcaption");
+    cap.className = "fig-caption";
+    [ "Mean points in each 10-yard band for takeaway drives and the chosen group. Shading marks bands where the takeaway " +
+      "mean is higher. Open dots and dashed lines: fewer than 30 drives. The same-band gap is the gap inside each band, " +
+      "averaged so that bands with more takeaway drives count more; bands with no drives in the chosen group are left out.",
+      SOURCE ].forEach(function (t) { var p = document.createElement("p"); p.textContent = t; cap.appendChild(p); });
+    wrapEl.parentNode.appendChild(cap);
+
+    function update() {
+      var s = summaryRow(state.season, state.group), comp = state.group;
+      var rowsT = bands.map(function (b) { return find(state.season, "Takeaway", b); });
+      var rowsC = bands.map(function (b) { return find(state.season, comp, b); });
+      var nT = rowsT.reduce(function (a, r) { return a + r.drives; }, 0), nC = rowsC.reduce(function (a, r) { return a + r.drives; }, 0);
+      summary.textContent = "";
+      chart.textContent = "";
+      note.textContent = "";
+      // A selection with no drives in either group gets a message instead of a chart
+      if (!s || nT === 0 || nC === 0) {
+        var msg = document.createElement("p");
+        msg.className = "ex-message";
+        msg.textContent = "There are no " + (nT === 0 ? "takeaway" : comp.toLowerCase()) + " drives in " + seasonText(state.season) +
+          ", so there is nothing to compare. Choose another season or group.";
+        summary.appendChild(msg);
+        drawnAt = 0;
+        return;
+      }
+      var all = summaryRow("All seasons", comp);
+      var p1 = document.createElement("p");
+      p1.className = "ex-gap";
+      p1.textContent = "Same-band gap: " + signed(s.same_band_gap, 2) + " points";
+      var p2 = document.createElement("p");
+      p2.textContent = "Takeaway minus " + comp.toLowerCase() + ", " + seasonText(state.season) +
+        (state.season === "All seasons" ? "." : ". All seasons: " + signed(all.same_band_gap, 2) + " points.");
+      var missing = bands.filter(function (b, i) { return rowsC[i].drives === 0; });
+      var p3 = document.createElement("p");
+      p3.className = "ex-small";
+      p3.textContent = comma(s.takeaway_drives) + " takeaway and " + comma(s.comparison_drives) + " " + comp.toLowerCase() +
+        " drives; " + s.bands_compared + " of " + bands.length + " bands compared" +
+        (s.no_comparison > 0 ? " (" + comma(s.no_comparison) + " takeaway drives in the " + missing.join(", ") +
+          " band left out: no " + comp.toLowerCase() + " drives there)" : "") + ".";
+      [p1, p2, p3].forEach(function (p) { summary.appendChild(p); });
+      var empty = [];
+      bands.forEach(function (b, i) {
+        if (rowsT[i].drives === 0) { empty.push("takeaway drives in the " + b + " band"); }
+        if (rowsC[i].drives === 0) { empty.push(comp.toLowerCase() + " drives in the " + b + " band"); }
+      });
+      if (empty.length) { note.textContent = "No " + empty.join(" and no ") + " in " + seasonText(state.season) + ", so that band has no dot."; }
+      drawnAt = 0;
+      render();
+    }
+
+    function drawExplorer(W) {
+      var narrow = W < NARROW, comp = state.group;
+      var ML = narrow ? 30 : 64, MR = 12, legendH = 30, plotH = narrow ? 230 : 300;
+      var x = scale(0.5, 10.5, ML, W - MR), bw = x(2) - x(1);
+      var top = (narrow ? 22 : 0) + legendH, y = scale(0, yMax, top + plotH, top);
+      var tickH = narrow ? 40 : 18;
+      var axisTitle = wrapText(DATA.labels.yards_to_end_zone + ", in 10-yard bands", 15, W - ML - MR);
+      var H = top + plotH + tickH + 12 + axisTitle.length * 19;
+      var rowsT = bands.map(function (b) { return find(state.season, "Takeaway", b); });
+      var rowsC = bands.map(function (b) { return find(state.season, comp, b); });
+      var yTitle = DATA.labels.points.replace(/^Points/, "Mean points");
+      var svg = newSvg(chart, W, H, "Line chart of mean points per drive by 10-yard band for takeaway drives and " +
+        comp.toLowerCase() + " drives, " + seasonText(state.season) + ". " + bands.map(function (b, i) {
+          return b + ": takeaway " + (rowsT[i].mean === null ? "no drives" : fixed(rowsT[i].mean, 2)) + ", " + comp.toLowerCase() + " " +
+            (rowsC[i].mean === null ? "no drives" : fixed(rowsC[i].mean, 2));
+        }).join("; ") + ".");
+
+      // Legend: the two lines
+      var lx = ML;
+      ["Takeaway", comp].forEach(function (g) {
+        var ly = (narrow ? 22 : 0) + 14;
+        el("line", { x1: lx, x2: lx + 26, y1: ly, y2: ly, stroke: groupColor(g), "stroke-width": 2.6 }, svg);
+        el("circle", { cx: lx + 13, cy: ly, r: 5, fill: groupColor(g) }, svg);
+        label(svg, lx + 34, ly, g, { "font-size": 15, "font-weight": 700, "dominant-baseline": "middle" });
+        lx += 34 + textWidth(g, 15) + 26;
+      });
+
+      bands.forEach(function (b, i) {
+        if (rowsT[i].mean !== null && rowsC[i].mean !== null && rowsT[i].mean > rowsC[i].mean) {
+          el("rect", { x: x(i + 1) - bw / 2, y: top, width: bw, height: plotH, fill: "#E4ECF5" }, svg);
+        }
+      });
+      for (var v = 0; v <= yMax; v += 2) {
+        el("line", { x1: ML, x2: W - MR, y1: y(v), y2: y(v), stroke: INK.grid, "stroke-width": 1 }, svg);
+        label(svg, ML - 8, y(v), String(v), { "font-size": 13, "text-anchor": "end", "dominant-baseline": "middle" });
+      }
+      [[comp, rowsC], ["Takeaway", rowsT]].forEach(function (pair) {
+        var color = groupColor(pair[0]), rows = pair[1];
+        for (var i = 0; i < rows.length - 1; i++) {
+          var a = rows[i], b = rows[i + 1];
+          if (a.mean === null || b.mean === null) { continue; }
+          el("line", { x1: x(i + 1), y1: y(a.mean), x2: x(i + 2), y2: y(b.mean), stroke: color, "stroke-width": 2.6,
+            "stroke-dasharray": (a.drives < 30 || b.drives < 30) ? "5 4" : undefined }, svg);
+        }
+        rows.forEach(function (m, i) {
+          if (m.mean === null) { return; }
+          el("circle", m.drives < 30
+            ? { cx: x(i + 1), cy: y(m.mean), r: 4.4, fill: "#FFFFFF", stroke: color, "stroke-width": 2.4 }
+            : { cx: x(i + 1), cy: y(m.mean), r: 5, fill: color }, svg);
+        });
+      });
+      bands.forEach(function (b, i) {
+        var by = top + plotH + (narrow ? 12 : 18);
+        label(svg, 0, 0, b.replace(" to ", "-"), narrow
+          ? { "font-size": 12, "text-anchor": "end", transform: "translate(" + (x(i + 1) + 4) + "," + by + ") rotate(-45)" }
+          : { "font-size": 13, "text-anchor": "middle", transform: "translate(" + x(i + 1) + "," + by + ")" });
+      });
+      axisTitle.forEach(function (line, j) {
+        label(svg, (ML + W - MR) / 2, top + plotH + tickH + 24 + j * 19, line, { "font-size": 15, "text-anchor": "middle" });
+      });
+      if (narrow) {
+        label(svg, 0, 14, yTitle, { "font-size": 14, "font-weight": 600 });
+      } else {
+        label(svg, 0, 0, yTitle, { "font-size": 15, "text-anchor": "middle", transform: "translate(18," + (top + plotH / 2) + ") rotate(-90)" });
+      }
+    }
+
+    var drawnAt = 0, timer = null;
+    function render() {
+      var w = Math.round(chart.clientWidth);
+      if (!w || w === drawnAt || !summary.querySelector(".ex-gap")) { return; }
+      drawnAt = w;
+      chart.textContent = "";
+      drawExplorer(w);
+    }
+    window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(render, 120); });
+    update();
+  })();
 })();
 </script>
 
