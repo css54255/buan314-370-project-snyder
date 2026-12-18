@@ -1738,3 +1738,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked for the end-of-day check; approved the commit message ("Commit and push")
+
+## 2026-12-18 - Question: does the LaTeX report need updating?
+- Asked: "Does the LaTeX need updated?"
+- Received: Yes, in two places, best done together once the page is published: the GitHub Pages placeholder on the title page (report/static/main.tex), and Appendix B, which stops at wrangling step 22 while documentation/wrangling_log.md now runs to step 25 (the page data steps). One choice for me: the AI-use statement says Claude wrote the R code but does not mention the interactive page's HTML, CSS and JavaScript. No report table, figure or result has changed since the PDF was compiled. Nothing in the report was changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked whether the LaTeX report was out of date
