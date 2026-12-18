@@ -8,7 +8,7 @@ Interactive report: [GitHub Pages address, to be added after Part 11]
 
 ## Executive summary
 
-An NFL play caller wants to know if drives after a takeaway produce more due to factors beyond field position. Using data from 28,403 regular-season drives from 2021 to 2025, drives following a takeaway averaged 2.95 points scored per drive compared to 2.0 points per drive for other drives. Drives following a takeaway started at a median of 50 yards from the end zone, which is 25 yards shorter than the 75 yard median for other drives. As drives start farther from the end zone, points scored falls. After comparing drives within the same 10-yard band, the advantage that takeaway drives had falls to -0.10 points compared with other drives, and the remaining advantage over drives after a turnover-on-downs largely comes from the 4th quarter. Two linear models built on information known at the first snap explain only 7-8% of the variation from drive-to-drive. I recommend that the play caller should call post-takeaway drives in accordance with field position and game situation rather than taking more risks because of an assumed gain in momentum.
+An NFL play caller wants to know if drives after a takeaway produce more due to factors beyond field position. Using data from 28,403 regular-season drives from 2021 to 2025, drives following a takeaway averaged 2.95 points scored per drive compared to 1.96 points per drive for other drives. Drives following a takeaway started at a median of 50 yards from the end zone, which is 25 yards shorter than the 75 yard median for other drives. As drives start farther from the end zone, points scored falls. After comparing drives within the same 10-yard band, the advantage that takeaway drives had falls to -0.10 points compared with other drives, and the remaining advantage over drives after a turnover-on-downs largely comes from the 4th quarter. Two linear models built on information known at the first snap explain only 7-8% of the variation from drive-to-drive. I recommend that the play caller should call post-takeaway drives in accordance with field position and game situation rather than taking more risks because of an assumed gain in momentum.
 
 ## 1. Business problem
 
@@ -25,14 +25,14 @@ With these predictions based on drives from the 2021-2025 NFL regular seasons, t
 
 ## 2. Data
 
-The data are nflverse's public play-by-play files from the 2021 to 2025 NFL regular seasons. They were downloaded by script and validated against nflverse's checksums. In the raw files, there are 247,284 plays. After data cleaning, rows became one offensive drive, which came out to 28,403 drives from the regular seasons. Table 1 lists the variables that were used.
+The data are nflverse's public play-by-play files from the 2021 to 2025 NFL regular seasons. They were downloaded by script and validated against nflverse's checksums. In the raw files, there are 247,284 plays. After data cleaning, rows became one offensive drive, which came out to 28,403 drives from the regular seasons. Table 1 lists the variables that were used. The full codebook is in Appendix A.
 
 [TABLE 1: key variables, built from documentation/codebook.md: start_type, yards_to_end_zone, field_band, points, touchdown, any_score, score_margin, half_seconds_left, home_offense, spread_offense, first_play_deep, turnover]
 
 ## 3. Preparing the data
 
 
-There were 4 decisions that had the biggest impact in shaping the data. Postseason data (11,351 plays) were removed because the questions are based on the regular season, and with higher stakes in the postseason, situational nuance is factored in more heavily with the season on the line. Drives in which the offense did not run a play, along with drives where the offense only knelt to run out the clock (228 and 939 drives, respectively) were removed because there was not an attempt to score on these drives. Takeaways included turnovers caused by special teams, because these takeaways give the offense the ball unexpectedly just as takeaways by the defense do. These cleaning decisions took the data from 247,284 plays to 28,403 drives.
+There were 4 decisions that had the biggest impact in shaping the data. Postseason data (11,351 plays) were removed because the questions are based on the regular season, and with higher stakes in the postseason, situational nuance is factored in more heavily with the season on the line. Drives in which the offense did not run a play, along with drives where the offense only knelt to run out the clock (228 and 939 drives, respectively) were removed because there was not an attempt to score on these drives. Takeaways included turnovers caused by special teams, because these takeaways give the offense the ball unexpectedly just as takeaways by the defense do. These cleaning decisions took the data from 247,284 plays to 28,403 drives. Every cleaning step, with the rows before and after it, is listed in Appendix B.
 
 ## 4. Exploratory analysis
 
@@ -94,7 +94,7 @@ Same-band gaps, with touchdown rate gaps in percentage points: 2021: Points vs T
 
 ### Sub-question 11: Does the answer change when special teams takeaways are left out?
 
-Takeaway averages and same-band gaps, with touchdown rate gaps in percentage points. Including muffed-kick drives (2,922 takeaway drives): Mean points 2.948, Touchdown rate 31.72%, Points vs TOD 0.466, Points vs Other -0.102, TD rate vs TOD 6.74, TD rate vs other -2.27; Excluding muffed-kick drives (2,840 takeaway drives): Mean points 2.926, TD rate 31.55%, Points vs TOD 0.480, Points vs Other -0.079, TD rate vs TOD 6.91, TD rate vs Other -1.85. The difference was only 0.014 vs TOD, and it was a 0.023 vs Other. Overall, these are similar, with the bigger difference showing when compared to Other drives.
+Takeaway averages and same-band gaps, with touchdown rate gaps in percentage points. Including muffed-kick drives (2,922 takeaway drives): Mean points 2.948, Touchdown rate 31.72%, Points vs TOD 0.466, Points vs Other -0.102, TD rate vs TOD 6.74, TD rate vs other -2.27; Excluding muffed-kick drives (2,840 takeaway drives): Mean points 2.926, TD rate 31.55%, Points vs TOD 0.480, Points vs Other -0.079, TD rate vs TOD 6.91, TD rate vs Other -1.85. The difference was only 0.014 vs TOD, and 0.023 vs Other. Overall, these are similar, with the bigger difference showing when compared to Other drives.
 
 ### Sub-question 12: Do drives with unusual starting situations change the answer?
 
@@ -158,7 +158,7 @@ Of the 28,403 predicted probabilities, only 20 fell outside the 0 to 1 (0.07%), 
 
 ### 5.3 Predictions for three cases
 
-In the same game situation, a drive after a takeaway that starts at midfield is predicted to score 2.71 points, compared to 1.54 points predicted for a drive starting at the offense's own 25, which is a difference of 1.16 points. Most of this gap comes from the difference in starting field position, not the takeaway term (0.14). After adding a first play deep-pass, the prediction rises to 3.20 points, but with only 126 takeaway drives to pull from, the estimate is uncertain. The scoring model predicts a 0.5258 probability of a score for both takeaway drives, which are the same because the deep pass is not in the scoring model, compared with 0.3063 for the drive starting at the offense's own 25.
+In the same game situation (an away team that was a 3-point underdog, trailing by 4 with 480 seconds left in the half), a drive after a takeaway that starts at midfield is predicted to score 2.71 points, compared to 1.54 points predicted for a drive starting at the offense's own 25, which is a difference of 1.16 points. Most of this gap comes from the difference in starting field position, not the takeaway term (0.14). After adding a first play deep-pass, the prediction rises to 3.20 points, but with only 126 takeaway drives to pull from, the estimate is uncertain. The scoring model predicts a 0.5258 probability of a score for both takeaway drives, which are the same because the deep pass is not in the scoring model, compared with 0.3063 for the drive starting at the offense's own 25.
 
 ### 5.4 Signs that surprised me
 

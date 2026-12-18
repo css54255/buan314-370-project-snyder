@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Key variables in the processed data, one row per drive. Full definitions are in the codebook (Appendix~\ref{app:codebook}).}
+\label{tab:key-variables}
+\begin{tabular}{L{3.2cm}L{4.4cm}L{1.9cm}L{5.8cm}}
+\toprule
+Name & Label & Units & Allowed values \\
+\midrule
+\texttt{start\_\allowbreak{}type} & How the drive started, in three groups & none & takeaway; turnover\_on\_downs; other (Cleaning plan, steps 9 and 10) \\
+\texttt{yards\_\allowbreak{}to\_\allowbreak{}end\_\allowbreak{}zone} & Yards to the opponent's end zone at the start of the drive & Yards & 1 to 99 (Rules: the ball is between the goal lines) \\
+\texttt{field\_\allowbreak{}band} & 10-yard band of the starting position & Yards to the end zone & 1 to 10; 11 to 20; 21 to 30; 31 to 40; 41 to 50; 51 to 60; 61 to 70; 71 to 80; 81 to 90; 91 to 99 (Cleaning plan, step 11 (written ``1 to 10'' so Excel does not read it as a date)) \\
+\texttt{points} & Points the offense scored on the drive & Points & 0, 3, 6, 7, 8 (Rules: field goal 3; touchdown 6 plus 0, 1 or 2 on the try) \\
+\texttt{touchdown} & Drive ended in the offense's touchdown & none & 0 = no, 1 = yes; 1 only with 6 to 8 points (Cleaning plan, step 13) \\
+\texttt{any\_\allowbreak{}score} & Drive ended in a touchdown or field goal by the offense & none & 0 = no, 1 = yes; 1 exactly when points are above 0 (Cleaning plan, step 13) \\
+\texttt{score\_\allowbreak{}margin} & Offense's score minus defense's score at the start of the drive & Points & Any whole number (Rules: no limit on scores) \\
+\texttt{half\_\allowbreak{}seconds\_\allowbreak{}left} & Seconds left in the half at the start of the drive & Seconds & 0 to 1,800; in overtime 0 to 600 (Rules: two 15-minute quarters per half, 10-minute regular season overtime) \\
+\texttt{home\_\allowbreak{}offense} & Offense is the home team & none & 0 = no, 1 = yes (Cleaning plan, step 18) \\
+\texttt{spread\_\allowbreak{}offense} & Pregame point spread from the offense's side & Points & Multiples of 0.5; positive means the offense was favored (Point spreads are quoted in half points) \\
+\texttt{first\_\allowbreak{}play\_\allowbreak{}deep} & First counted play was a pass thrown 20 or more air yards & none & 0 = no, 1 = yes (Cleaning plan, steps 15 and 16) \\
+\texttt{turnover} & Drive ended with the offense losing the ball on an interception or fumble & none & 0 = no, 1 = yes; never 1 together with \texttt{touchdown} (Cleaning plan, step 14) \\
+\bottomrule
+\end{tabular}
+\end{table}

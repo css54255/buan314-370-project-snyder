@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Scoring model (linear probability model): estimates (in percentage points) and fit}
+\label{tab:score-model}
+\begin{tabular}{L{4.3cm}L{2.2cm}R{1.5cm}R{1.5cm}R{1.5cm}R{1.5cm}R{1.4cm}}
+\toprule
+Term & Compared with & Estimate & Standard error & 95\% low & 95\% high & p-value \\
+\midrule
+Constant &  & 88.55 & 1.605 & 85.41 & 91.70 & $<$0.001 \\
+Yards to the opponent's end zone at the start of the drive &  & $-$0.7819 & 0.02009 & $-$0.8213 & $-$0.7426 & $<$0.001 \\
+Pregame point spread from the offense's side &  & 0.7758 & 0.04850 & 0.6807 & 0.8709 & $<$0.001 \\
+Seconds left in the half at the start of the drive &  & 0.005863 & 0.0004945 & 0.004893 & 0.006832 & $<$0.001 \\
+Offense's score minus defense's score at the start of the drive &  & $-$0.05859 & 0.02924 & $-$0.1159 & $-$0.001268 & 0.045 \\
+Started after a takeaway & Other starts & 2.403 & 1.039 & 0.3656 & 4.440 & 0.021 \\
+Started after a turnover on downs & Other starts & $-$4.588 & 1.322 & $-$7.179 & $-$1.996 & $<$0.001 \\
+Offense is the home team & Away offense & 0.3611 & 0.5750 & $-$0.7658 & 1.488 & 0.530 \\
+\midrule
+\multicolumn{7}{L{15.6cm}}{\textbf{Fit.} R-squared: 0.0791; Drives used: 28,403; Drives left out for missing values: 0; Smallest predicted probability: $-$0.0150; Largest predicted probability: 1.0854; Predictions below 0: 3 (0.01\%); Predictions above 1: 17 (0.06\%); Predictions below 0 or above 1: 20 (0.07\%); Classified correctly (cutoff 0.5): 18565 of 28403 (65.36\%); Correct by always guessing the more common category (no score): 17385 of 28403 (61.21\%); Share of yes drives in the data: 0.387917; Average predicted probability: 0.387917} \\
+\multicolumn{7}{L{15.6cm}}{\textbf{Fitted equation.} Predicted probability of a score = 0.88551 $-$ 0.00782 x [Yards to the opponent's end zone at the start of the drive] + 0.00776 x [Pregame point spread from the offense's side] + 0.0000586 x [Seconds left in the half at the start of the drive] $-$ 0.00059 x [Offense's score minus defense's score at the start of the drive] + 0.02403 x [Started after a takeaway] $-$ 0.04588 x [Started after a turnover on downs] + 0.00361 x [Offense is the home team]} \\
+\bottomrule
+\end{tabular}
+\end{table}

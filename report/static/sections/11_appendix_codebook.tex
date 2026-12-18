@@ -1,0 +1,76 @@
+\section{Codebook}
+\label{app:codebook}
+
+\begin{landscape}
+{
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{L{2.2cm}L{2.6cm}L{1.4cm}L{1.4cm}L{3.0cm}L{0.9cm}L{2.0cm}L{2.6cm}L{4.8cm}}
+\caption{Codebook: one row per variable in the processed data}\label{tab:codebook} \\
+\toprule
+Name & Label & Type & Units & Allowed values & Missing & From & Transformation & Notes \\
+\midrule
+\endfirsthead
+\toprule
+Name & Label & Type & Units & Allowed values & Missing & From & Transformation & Notes \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{game\_\allowbreak{}id} & Game & Text & none & Season\_week\_away team\_home team, e.g. 2021\_01\_ARI\_TEN (Format of the values in the raw files) & 0\% & \texttt{game\_\allowbreak{}id} & None & Dictionary, \texttt{game\_\allowbreak{}id}: ``Ten digit identifier for NFL game.'' The values are not ten digits; they follow the format in Allowed values. With \texttt{drive\_\allowbreak{}number}, identifies the row. Observed: 1,359 distinct values. \\
+\texttt{drive\_\allowbreak{}number} & Drive number within the game & Whole number & none & 1 or more (Cleaning plan, step 4) & 0\% & \texttt{fixed\_\allowbreak{}drive}, \texttt{posteam} & Drives numbered in order within each game after one drive was split (step 4) & Dictionary, \texttt{fixed\_\allowbreak{}drive}: ``Manually created drive number in a game.'' Numbers skip drives dropped in steps 5 and 7. Observed: 1 to 35. \\
+\texttt{season} & NFL season & Whole number & Year the season began & 2021 to 2025 (Project scope (proposal)) & 0\% & \texttt{season} & None & Dictionary, \texttt{season}: ``4 digit number indicating to which season the game belongs to.'' Observed: 2021 to 2025. \\
+\texttt{week} & Week of the regular season & Whole number & Weeks & 1 to 18 (NFL regular season has 18 weeks since 2021) & 0\% & \texttt{week} & None & Dictionary, \texttt{week}: ``Season week.'' Observed: 1 to 18. \\
+\texttt{offense} & Team with the ball & Category & none & The 32 team abbreviations used in the raw files (Raw files (\texttt{home\_\allowbreak{}team}, \texttt{away\_\allowbreak{}team})) & 0\% & \texttt{posteam} & Renamed & Dictionary, \texttt{posteam}: ``String abbreviation for the team with possession.'' Observed: 32 distinct values. \\
+\texttt{defense} & Team on defense & Category & none & The 32 team abbreviations; never the same as \texttt{offense} (Raw files (\texttt{home\_\allowbreak{}team}, \texttt{away\_\allowbreak{}team})) & 0\% & \texttt{defteam} & Renamed & Dictionary, \texttt{defteam}: ``String abbreviation for the team on defense.'' Observed: 32 distinct values. \\
+\texttt{start\_\allowbreak{}type} & How the drive started, in three groups & Category & none & takeaway; turnover\_on\_downs; other (Cleaning plan, steps 9 and 10) & 0\% & \texttt{drive\_\allowbreak{}start\_\allowbreak{}transition} & Labels grouped (steps 9 and 10): takeaway = INTERCEPTION, FUMBLE, MUFFED\_PUNT, MUFFED\_KICKOFF, MUFFED\_FG; turnover\_on\_downs = DOWNS; other = all other labels & Defined in the cleaning plan, steps 9 and 10. Takeaways include special teams. Observed: 3 distinct values. \\
+\texttt{start\_\allowbreak{}detail} & How the offense got the ball (publisher's label) & Category & none & BLOCKED\_FG; BLOCKED\_FG,\_DOWNS; BLOCKED\_PUNT; BLOCKED\_PUNT,\_DOWNS; DOWNS; FUMBLE; INTERCEPTION; KICKOFF; MISSED\_FG; MUFFED\_FG; MUFFED\_KICKOFF; MUFFED\_PUNT; ONSIDE\_KICK; OWN\_KICKOFF; PUNT (Labels in the raw files; meanings written by Cole, see the table below) & 0\% & \texttt{drive\_\allowbreak{}start\_\allowbreak{}transition} & 2 labels corrected (step 8) & Dictionary, \texttt{drive\_\allowbreak{}start\_\allowbreak{}transition}: ``String indicating how the offense got the ball.'' The dictionary does not define the individual labels; their meanings are in the table below the codebook. Observed: 15 distinct values. \\
+\texttt{after\_\allowbreak{}takeaway} & Drive started after a takeaway & Yes/no & none & 0 = no, 1 = yes (Cleaning plan, step 9) & 0\% & \texttt{drive\_\allowbreak{}start\_\allowbreak{}transition} & 1 when \texttt{start\_\allowbreak{}type} is takeaway (step 9) & Coding: 1 = the drive started after a takeaway, 0 = it started any other way, including after a turnover on downs. Defined in the cleaning plan, step 9. Observed: 0 to 1. \\
+\texttt{yards\_\allowbreak{}to\_\allowbreak{}end\_\allowbreak{}zone} & Yards to the opponent's end zone at the start of the drive & Whole number & Yards & 1 to 99 (Rules: the ball is between the goal lines) & 0\% & \texttt{yardline\_\allowbreak{}100} & Value on the first offensive row, before any penalty (step 11) & Dictionary, \texttt{yardline\_\allowbreak{}100}: ``Numeric distance in the number of yards from the opponent's endzone for the posteam.'' Observed: 1 to 99. \\
+\texttt{field\_\allowbreak{}band} & 10-yard band of the starting position & Ordered category & Yards to the end zone & 1 to 10; 11 to 20; 21 to 30; 31 to 40; 41 to 50; 51 to 60; 61 to 70; 71 to 80; 81 to 90; 91 to 99 (Cleaning plan, step 11 (written ``1 to 10'' so Excel does not read it as a date)) & 0\% & \texttt{yardline\_\allowbreak{}100} & \texttt{yards\_\allowbreak{}to\_\allowbreak{}end\_\allowbreak{}zone} grouped in tens (step 11) & Defined in the cleaning plan, step 11. The CSV stores it as text, so set the order when reading it. Observed: 10 distinct values. \\
+\texttt{score\_\allowbreak{}margin} & Offense's score minus defense's score at the start of the drive & Whole number & Points & Any whole number (Rules: no limit on scores) & 0\% & \texttt{score\_\allowbreak{}differential} & Value on the first offensive row & Dictionary, \texttt{score\_\allowbreak{}differential}: ``Score differential between the posteam and defteam at the start of the play.'' Observed: $-$56 to 50. \\
+\texttt{half\_\allowbreak{}seconds\_\allowbreak{}left} & Seconds left in the half at the start of the drive & Whole number & Seconds & 0 to 1,800; in overtime 0 to 600 (Rules: two 15-minute quarters per half, 10-minute regular season overtime) & 0\% & \texttt{half\_\allowbreak{}seconds\_\allowbreak{}remaining} & Value on the first offensive row & Dictionary, \texttt{half\_\allowbreak{}seconds\_\allowbreak{}remaining}: ``Numeric seconds remaining in the half.'' In overtime it counts down the overtime period. Observed: 0 to 1800. \\
+\texttt{quarter} & Quarter at the start of the drive & Whole number & none & 1 to 4; 5 = overtime (Dictionary, \texttt{qtr}) & 0\% & \texttt{qtr} & Value on the first offensive row & Dictionary, \texttt{qtr}: ``Quarter of the game (5 is overtime).'' Observed: 1 to 5. \\
+\texttt{home\_\allowbreak{}offense} & Offense is the home team & Yes/no & none & 0 = no, 1 = yes (Cleaning plan, step 18) & 0\% & \texttt{posteam\_\allowbreak{}type} & 1 when home (step 18); listed home team kept at neutral sites & Coding: 1 = the offense is the home team, 0 = the offense is the away team. Dictionary, \texttt{posteam\_\allowbreak{}type}: ``String indicating whether the posteam team is home or away.'' At 26 neutral-site games (529 drives) the listed home team is kept. Observed: 0 to 1. \\
+\texttt{spread\_\allowbreak{}offense} & Pregame point spread from the offense's side & Number & Points & Multiples of 0.5; positive means the offense was favored (Point spreads are quoted in half points) & 0\% & \texttt{spread\_\allowbreak{}line}, \texttt{posteam\_\allowbreak{}type} & Sign flipped when the offense is the away team (step 17) & Dictionary, \texttt{spread\_\allowbreak{}line}: ``The closing spread line for the game. A positive number means the home team was favored by that many points, a negative number means the away team was favored by that many points. (Source: Pro-Football-Reference)'' Observed: $-$20.5 to 20.5. \\
+\texttt{points} & Points the offense scored on the drive & Whole number & Points & 0, 3, 6, 7, 8 (Rules: field goal 3; touchdown 6 plus 0, 1 or 2 on the try) & 0\% & \texttt{total\_\allowbreak{}home\_\allowbreak{}score}, \texttt{total\_\allowbreak{}away\_\allowbreak{}score}, \texttt{posteam\_\allowbreak{}score}, \texttt{touchdown}, \texttt{td\_\allowbreak{}team}, \texttt{field\_\allowbreak{}goal\_\allowbreak{}result} & Offense's touchdown (with its try) or field goal, built from the plays (step 12) & Defined in the cleaning plan, step 12. Opponent points are not subtracted. The dictionary says \texttt{total\_\allowbreak{}home\_\allowbreak{}score} and \texttt{total\_\allowbreak{}away\_\allowbreak{}score} are the score ``at the start of the play'', but in the files they already include the play's points (true on all 4,556 made field goals). Observed: 0 to 8. \\
+\texttt{touchdown} & Drive ended in the offense's touchdown & Yes/no & none & 0 = no, 1 = yes; 1 only with 6 to 8 points (Cleaning plan, step 13) & 0\% & \texttt{touchdown}, \texttt{td\_\allowbreak{}team} & Built from the plays (step 13) & Coding: 1 = the drive ended in a touchdown by the offense, 0 = it did not. Defined in the cleaning plan, step 13. Observed: 0 to 1. \\
+\texttt{any\_\allowbreak{}score} & Drive ended in a touchdown or field goal by the offense & Yes/no & none & 0 = no, 1 = yes; 1 exactly when points are above 0 (Cleaning plan, step 13) & 0\% & \texttt{touchdown}, \texttt{td\_\allowbreak{}team}, \texttt{field\_\allowbreak{}goal\_\allowbreak{}result} & Built from the plays (step 13) & Coding: 1 = the drive ended in a touchdown or field goal by the offense, 0 = it did not. Defined in the cleaning plan, step 13. Yes-or-no target of the classification problem. Observed: 0 to 1. \\
+\texttt{turnover} & Drive ended with the offense losing the ball on an interception or fumble & Yes/no & none & 0 = no, 1 = yes; never 1 together with \texttt{touchdown} (Cleaning plan, step 14) & 0\% & \texttt{interception}, \texttt{fumble\_\allowbreak{}lost}, \texttt{touchdown}, \texttt{td\_\allowbreak{}team} & Built from the plays (step 14) & Coding: 1 = the drive ended with an interception or lost fumble by the offense, 0 = it did not. Defined in the cleaning plan, step 14. Includes turnovers returned for a touchdown; turnovers on downs are not included. Observed: 0 to 1. \\
+\texttt{first\_\allowbreak{}play\_\allowbreak{}deep} & First counted play was a pass thrown 20 or more air yards & Yes/no & none & 0 = no, 1 = yes (Cleaning plan, steps 15 and 16) & 0\% & \texttt{play\_\allowbreak{}type}, \texttt{air\_\allowbreak{}yards} & Built from the first play that counted (steps 15 and 16) & Coding: 1 = the first counted play was a pass thrown 20 or more air yards, 0 = it was not. Defined in the cleaning plan, steps 15 and 16. Means thrown, not called: first-play sacks have no air yards and are 0. Dictionary, \texttt{air\_\allowbreak{}yards}: ``Numeric value for distance in yards perpendicular to the line of scrimmage at where the targeted receiver either caught or didn't catch the ball.'' Observed: 0 to 1. \\
+\end{longtable}
+}
+\end{landscape}
+
+{
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{L{3.4cm}R{1.2cm}L{2.6cm}L{8.2cm}}
+\caption{Meanings of the \texttt{start\_\allowbreak{}detail} labels}\label{tab:start-labels} \\
+\toprule
+Label & Drives & Group in \texttt{start\_\allowbreak{}type} & Meaning \\
+\midrule
+\endfirsthead
+\toprule
+Label & Drives & Group in \texttt{start\_\allowbreak{}type} & Meaning \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+BLOCKED\_FG & 25 & other & The other team's field goal try was blocked and this team recovered it \\
+BLOCKED\_FG,\_DOWNS & 13 & other & The other team's field goal try was blocked; they recovered it short of a first down, so this team got the ball on downs \\
+BLOCKED\_PUNT & 20 & other & The other team's punt was blocked and this team recovered it \\
+BLOCKED\_PUNT,\_DOWNS & 10 & other & The other team's punt was blocked; they recovered it short of a first down, so this team got the ball on downs \\
+DOWNS & 1,426 & turnover\_on\_downs & The other team ran a fourth-down play that did not gain a first down or score, so this team got the ball where the play ended \\
+FUMBLE & 1,141 & takeaway & A player on the other team lost a fumble and this team recovered it, including fumbles on kick, punt and interception returns \\
+INTERCEPTION & 1,699 & takeaway & A pass by the other team was caught by a player on this team \\
+KICKOFF & 13,195 & other & The other team kicked off to this team at the start of a half or overtime, or after a touchdown, field goal or safety \\
+MISSED\_FG & 602 & other & The other team's field goal try missed and this team took over \\
+MUFFED\_FG & 1 & takeaway & This team tried a field goal; the other team touched or fumbled the loose ball and this team recovered it \\
+MUFFED\_KICKOFF & 2 & takeaway & This team kicked off; the other team muffed the kick and this team recovered it \\
+MUFFED\_PUNT & 79 & takeaway & This team punted; the other team muffed the punt and this team recovered it \\
+ONSIDE\_KICK & 22 & other & This team kicked an onside kick and recovered it \\
+OWN\_KICKOFF & 1 & other & This team kicked off normally and recovered the ball after the other team failed to take possession \\
+PUNT & 10,167 & other & The other team punted and this team received the ball \\
+\end{longtable}
+}

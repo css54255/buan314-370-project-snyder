@@ -34,11 +34,12 @@ if (length(missing)) {
 }
 
 scripts <- c("01_download_data.R", "02_audit_data.R", "03_clean_data.R", "04_write_codebook.R",
-             "05_validate_data.R", "06_explore.R", "07_figure_style.R", "08_figures.R", "09_models.R")
+             "05_validate_data.R", "06_explore.R", "07_figure_style.R", "08_figures.R", "09_models.R",
+             "10_report.R")
 rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
 
 # Files present before the run, with their time stamps, to list what was written
-watched <- c("data/processed", "output", "documentation")
+watched <- c("data/processed", "output", "documentation", "report/static")
 snapshot <- function() {
   f <- list.files(watched, recursive = TRUE, full.names = TRUE)
   setNames(file.mtime(f), f)

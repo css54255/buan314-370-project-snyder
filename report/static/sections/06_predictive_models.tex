@@ -1,0 +1,89 @@
+\section{Predictive models}
+\label{sec:predictive_models}
+
+Two linear regression models were fitted on all 28,403 drives. The points model predicts the points scored on the drive (0 to 8), and the scoring model, a linear probability model, predicts whether the drive ends in a touchdown or field goal. Both models use the first seven predictors below; the first-play deep pass and deep pass x takeaway are in the points model only.
+
+\subsection*{Predictors and why I chose them}
+
+\begin{itemize}
+  \item Yards to the end zone: negative, because as you get further from the end zone, you have more distance to get into scoring position
+  \item Pregame spread: positive, because better teams with a higher point spread usually have more talent, which would give a better chance for scoring points
+  \item Seconds left in the half: positive, because if there are more seconds left in the half, the teams have more time to make decisions and are less rushed, which leads to better drives.
+  \item Score margin: negative, because a team that is down by more points is more likely to take risks to score more points
+  \item After a takeaway (vs. other): positive, because the momentum of the game shifts for the offense when the defense or special teams gets a takeaway
+  \item After a turnover on downs (vs. other): positive, because this also creates a momentum shift
+  \item Home offense: positive, because as fans are quieter for the home offense, they have an easier time running their offense, as well as being more comfortable
+  \item First-play deep pass: negative, because deep passes are less likely to be executed compared to a run or shorter pass due to the need for pass blocking to hold up, and differing quarterback ability across the league
+  \item Deep pass x takeaway: positive, because the momentum from the takeaway gives play callers and offensive players more confidence to execute a deep pass.
+\end{itemize}
+
+\subsection{Points model (regression)}
+\input{tables/points_model}
+
+\begin{enumerate}[start=1]
+  \item Each extra yard to the end zone goes with 0.0410 fewer points, holding the other predictors fixed (Table~\ref{tab:points-model}).
+  \item Each extra point in the pregame spread goes with 0.0539 more points, holding the other predictors fixed.
+  \item Each extra second left in the half goes with 0.000409 more points, holding the other predictors fixed.
+  \item Each extra point in the score margin goes with 0.0122 fewer points scored, holding the other predictors fixed.
+  \item Among drives without a deep first pass, drives after a takeaway are predicted to score 0.1388 more points than Other drives, holding all other predictors fixed.
+  \item Drives after a turnover on downs are predicted to score 0.2458 points less than Other drives, holding all other predictors fixed.
+  \item Drives for the home team are predicted to score 0.0281 more points than drives for the away team, holding all other predictors fixed. For home offense, the 95\% range includes 0, so the direction is not settled.
+  \item Among drives that did not start after a takeaway, drives with a first play deep pass are predicted to score 0.5514 more points than drives without a first play deep pass, holding all other predictors fixed.
+  \item The predicted gap between drives with and without a first play deep pass is 0.0583 points smaller after a takeaway (0.4931) than on drives that did not start after a takeaway (0.5514), holding all other predictors fixed. The 95\% range includes 0, so the direction is not settled.
+  \item With a 0.071 $R^2$ and 2.76 points typical error, the model accounts for 7.1\% of the variation in points between drives, leaving most of the variance unexplained. The typical error of 2.76 is the usual size of a miss (Figures~\ref{fig:fig-points-predicted-actual} and~\ref{fig:fig-points-errors}). This was measured on the same drives used to fit the model, so it doesn't show how well it would predict new ones.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/fig_points_predicted_actual.pdf}
+\caption{The points model never predicts more than 5.8 points, so it falls short on every touchdown drive}
+\label{fig:fig-points-predicted-actual}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/fig_points_errors.pdf}
+\caption{The points model's typical miss is 2.76 points, more than the 2.06 points an average drive scores}
+\label{fig:fig-points-errors}
+\end{figure}
+
+\subsection{Scoring model (linear probability model)}
+\input{tables/score_model}
+
+\begin{enumerate}[start=11]
+  \item Each extra yard to the end zone goes with 0.782 fewer percentage points for the probability of scoring, holding all other predictors fixed (Table~\ref{tab:score-model}).
+  \item Each extra point on the pregame spread goes with 0.776 more percentage points in the probability of scoring, holding the other predictors fixed.
+  \item Each extra second left in the half goes with 0.00586 more percentage points in the probability of scoring, holding the other predictors fixed.
+  \item Each extra point in the score margin goes with 0.059 fewer percentage points in the probability of scoring, holding the other predictors fixed.
+  \item Drives after a takeaway are predicted to have a scoring probability 2.40 percentage points higher than Other drives, holding all other predictors fixed.
+  \item Drives after a turnover on downs are predicted to have a scoring probability 4.59 percentage points lower than Other drives, holding all other predictors fixed.
+  \item Home teams are predicted to have a scoring probability 0.36 percentage points higher than the away team, holding all other predictors fixed. The 95\% range includes 0, so the direction is not settled.
+  \item The scoring model is right 4.2 percentage points more often than always guessing ``no score'' (Figure~\ref{fig:fig-score-probability}). This was measured on the same drives used to fit the model, so it doesn't show how well it would predict new ones.
+\end{enumerate}
+
+The scoring model has an $R^2$ of 0.0791. With a cutoff of 0.5, it classified 18,565 of 28,403 drives correctly (65.36\%), compared with 17,385 (61.21\%) by always guessing ``no score'' (see the classification table, Table~\ref{tab:classification}).
+
+\input{tables/classification}
+
+Of the 28,403 predicted probabilities, only 20 fell outside the 0 to 1 (0.07\%), so this weakness of the linear probability model does not have much of a practical effect.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/fig_score_probability.pdf}
+\caption{The scoring model predicted a score for 24.9\% of the drives that scored, compared with 9.0\% of the drives that did not}
+\label{fig:fig-score-probability}
+\end{figure}
+
+\subsection{Predictions for three cases}
+
+In the same game situation (an away team that was a 3-point underdog, trailing by 4 with 480 seconds left in the half), a drive after a takeaway that starts at midfield is predicted to score 2.71 points, compared to 1.54 points predicted for a drive starting at the offense's own 25, which is a difference of 1.16 points (Table~\ref{tab:cases}). Most of this gap comes from the difference in starting field position, not the takeaway term (0.14). After adding a first play deep-pass, the prediction rises to 3.20 points, but with only 126 takeaway drives to pull from, the estimate is uncertain. The scoring model predicts a 0.5258 probability of a score for both takeaway drives, which are the same because the deep pass is not in the scoring model, compared with 0.3063 for the drive starting at the offense's own 25.
+
+\input{tables/cases}
+
+\subsection{Signs that surprised me}
+
+\begin{enumerate}[start=19]
+  \item Turnover on downs: I expected a positive slope because of momentum, but the slope was negative in both models. Based on simple averages, these drives score slightly more than other drives (2.01 vs 1.96 points), while also typically starting closer at 62 yards from the end zone compared to 75. This would suggest that their closer start may account for the higher average, since from the same yard line, with the other predictors held fixed, Other drives are predicted to score more points.
+  \item First-play deep pass: I expected that this would be negative because of the harder difficulty of completing a deep pass, but the slope was positive (0.5514 points). However, this may reflect the high risk-high reward factor of calling that deep pass, so the deep passes that are successful may make up for that difficulty. Also, the data only count passes that were thrown, so plays that ended in a sack are in the ``not deep'' group, which may make deep passes look better than they are.
+  \item Deep pass x takeaway: Only 126 takeaway drives opened with a deep pass, and the range runs from $-$0.574 to 0.458 points. This is not enough data to conclude that my expectation was wrong.
+\end{enumerate}

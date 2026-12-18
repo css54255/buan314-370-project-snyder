@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Points model: estimates (in points) and fit}
+\label{tab:points-model}
+\begin{tabular}{L{4.3cm}L{2.2cm}R{1.5cm}R{1.5cm}R{1.5cm}R{1.5cm}R{1.4cm}}
+\toprule
+Term & Compared with & Estimate & Standard error & 95\% low & 95\% high & p-value \\
+\midrule
+Constant &  & 4.532 & 0.09499 & 4.346 & 4.719 & $<$0.001 \\
+Yards to the opponent's end zone at the start of the drive &  & $-$0.04098 & 0.001186 & $-$0.04331 & $-$0.03866 & $<$0.001 \\
+Pregame point spread from the offense's side &  & 0.05389 & 0.002865 & 0.04828 & 0.05951 & $<$0.001 \\
+Seconds left in the half at the start of the drive &  & 0.0004094 & 0.00002924 & 0.0003521 & 0.0004668 & $<$0.001 \\
+Offense's score minus defense's score at the start of the drive &  & $-$0.01224 & 0.001727 & $-$0.01562 & $-$0.008850 & $<$0.001 \\
+Started after a takeaway & Other starts & 0.1388 & 0.06260 & 0.01607 & 0.2615 & 0.027 \\
+Started after a turnover on downs & Other starts & $-$0.2458 & 0.07808 & $-$0.3988 & $-$0.09273 & 0.002 \\
+Offense is the home team & Away offense & 0.02810 & 0.03395 & $-$0.03845 & 0.09465 & 0.408 \\
+First counted play was a pass thrown 20 or more air yards & First play not a deep pass & 0.5514 & 0.07778 & 0.3990 & 0.7039 & $<$0.001 \\
+Deep first pass x started after a takeaway &  & $-$0.05831 & 0.2633 & $-$0.5744 & 0.4578 & 0.825 \\
+\midrule
+\multicolumn{7}{L{15.6cm}}{\textbf{Fit.} R-squared: 0.0710; Root mean squared error (points): 2.761; Drives used: 28,403; Drives left out for missing values: 0; Smallest prediction (points): $-$0.435; Largest prediction (points): 5.793; Mean actual points: 2.062; Standard deviation of actual points: 2.865} \\
+\multicolumn{7}{L{15.6cm}}{\textbf{Fitted equation.} Predicted points = 4.5325 $-$ 0.0410 x [Yards to the opponent's end zone at the start of the drive] + 0.0539 x [Pregame point spread from the offense's side] + 0.000409 x [Seconds left in the half at the start of the drive] $-$ 0.0122 x [Offense's score minus defense's score at the start of the drive] + 0.1388 x [Started after a takeaway] $-$ 0.2458 x [Started after a turnover on downs] + 0.0281 x [Offense is the home team] + 0.5514 x [First counted play was a pass thrown 20 or more air yards] $-$ 0.0583 x [Deep first pass x started after a takeaway]} \\
+\bottomrule
+\end{tabular}
+\end{table}

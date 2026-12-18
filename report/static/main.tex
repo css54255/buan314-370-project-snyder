@@ -1,0 +1,55 @@
+% main.tex: written by scripts/10_report.R from documentation/report_draft.md. Edit the draft, not this file.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{pdflscape}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\hypersetup{pdftitle={Beyond Field Position: Testing for Momentum After NFL Turnovers}, pdfauthor={Cole Snyder}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\LARGE\bfseries Beyond Field Position: Testing for Momentum After NFL Turnovers\par}
+\vspace{1.5cm}
+{\large Cole Snyder\par}
+\vspace{0.5cm}
+BUAN 314 - Dr. Levkoff\par
+December 17, 2026\par
+\vspace{1.5cm}
+Repository: \url{https://github.com/css54255/buan314-370-project-snyder}\par
+% NOTE FOR COLE: replace the placeholder below with the GitHub Pages address once Part 11 is published.
+Interactive report: [GitHub Pages address, to be added after Part 11]\par
+\end{titlepage}
+
+\input{sections/01_executive_summary}
+\input{sections/02_business_problem}
+\input{sections/03_data}
+\input{sections/04_preparing_the_data}
+\input{sections/05_exploratory_analysis}
+\input{sections/06_predictive_models}
+\input{sections/07_findings_and_recommendations}
+\input{sections/08_limitations}
+\input{sections/09_next_steps}
+\input{sections/10_references}
+\appendix
+\input{sections/11_appendix_codebook}
+\input{sections/12_appendix_wrangling_log}
+\input{sections/13_appendix_ai_use_statement}
+
+\end{document}
