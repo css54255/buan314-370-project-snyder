@@ -1514,3 +1514,17 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Decided to keep the report at its current length
+
+## 2026-12-17 - Draft of Prompt 11.1
+- Asked: "Lets start part 11"
+- Received: Claude read Part 11 of the course instructions (Prompts 11.1 to 11.6, plus publishing with GitHub Pages between 11.5 and 11.6) and showed Prompt 11.1 filled in with R for my approval. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Started Part 11
+
+## 2026-12-17 - Prompt 11.1: Export the data the page needs
+- Asked: "Send as written" (Prompt 11.1: Context: documentation/interactive_plan.md lists every figure and view the page will show and the data each one needs. The processed data and the summary tables are in this project. Ask: Write a numbered script in R that builds, from the processed data, exactly the data each view needs and saves them as one data file for the page. Add it to the master script. Run it and report the size of the file and the number of records for each view. Constraints: Only what the views need. Use the codebook labels. No identifiers of people. Where you summarize, sample or round, record how in the wrangling log. Verify: For each view, show one total or average from the data file next to the same number in output/tables.)
+- Received: Claude wrote scripts/11_page_data.R, added it to run_all.R and ran it. It saves output/page_data.json (115,744 bytes, 113.0 KB). Records: figure 5, 3 boxes and 55 dot positions (1,674 drives); figure 6, 99 yard lines and 2 band means; figure 9, 2 gap rows; figure 7, 30 means and 20 gaps; figure 9a, 3 parts of the game; heat map, 15 variables and 105 pairs; points-model figures, 5,000 of 28,403 drives; scoring-model figure, 92 bars (5 empty); explorer, 180 means (2 with no drives) and 12 summary rows. Every number is worked out from drives.csv and checked against output/tables; one per view matched exactly (e.g. figure 6, 1 to 10 band: 5.602 in both; explorer, 2021 vs turnover on downs: 0.073 in both). No game IDs, team codes or player names are in the file. Wrangling log steps 23 (summaries) and 24 (5,000-drive sample, seed 314, and rounding) added.
+- Problems: Rscript is not on the computer's PATH, so Claude ran R from C:\Program Files (x86)\R\R-4.6.1. A first check for identifiers was too broad (it matched the word "offense" in a label) and was replaced by a check for game IDs and team codes.
+- Files changed: scripts/11_page_data.R (new), run_all.R, output/page_data.json (new), documentation/wrangling_log.md, documentation/prompt_log.md (this entry)
+- What I did: Approved Prompt 11.1 as written
