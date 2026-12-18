@@ -103,6 +103,11 @@
   .chart { position: relative; }
   .chart [tabindex]:focus { outline: none; }
   .chart .focus-ring { fill: none; stroke: var(--downs); stroke-width: 3; }
+  /* Heat map: row names stay put while the cells scroll sideways on narrow screens */
+  .heat-wrap { display: flex; align-items: flex-start; }
+  .heat-wrap svg { width: auto; flex: none; }
+  .heat-scroll { overflow-x: auto; flex: 1 1 auto; min-width: 0; }
+  .heat-hint { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem; }
   .tip {
     position: absolute; z-index: 2; pointer-events: none; max-width: 17rem;
     background: #FFFFFF; border: 1px solid var(--grid); border-radius: 0.4rem;
@@ -1141,6 +1146,164 @@
       "Source: nflverse play-by-play, 2021-2025 regular seasons. " + comma(all.takeaway_drives + all.comparison_drives) + " drives."
     ]);
   })();
+
+  // ---- Figure 6: correlation heat map (static) ---------------------------------
+  // Colors run from pink (-1) through light gray (0) to green (+1), blended in
+  // the CIELAB color space as the prototype's color scale does.
+  function hexToLab(hex) {
+    var rgb = [1, 3, 5].map(function (i) {
+      var c = parseInt(hex.substr(i, 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    var X = (0.4124564 * rgb[0] + 0.3575761 * rgb[1] + 0.1804375 * rgb[2]) / 0.95047;
+    var Y = 0.2126729 * rgb[0] + 0.7151522 * rgb[1] + 0.0721750 * rgb[2];
+    var Z = (0.0193339 * rgb[0] + 0.1191920 * rgb[1] + 0.9503041 * rgb[2]) / 1.08883;
+    function f(t) { return t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116; }
+    return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))];
+  }
+  function labToHex(lab) {
+    var fy = (lab[0] + 16) / 116, fx = fy + lab[1] / 500, fz = fy - lab[2] / 200;
+    function g(t) { return t * t * t > 216 / 24389 ? t * t * t : (116 * t - 16) / (24389 / 27); }
+    var X = g(fx) * 0.95047, Y = g(fy), Z = g(fz) * 1.08883;
+    var rgb = [3.2404542 * X - 1.5371385 * Y - 0.4985314 * Z,
+               -0.9692660 * X + 1.8760108 * Y + 0.0415560 * Z,
+               0.0556434 * X - 0.2040259 * Y + 1.0572252 * Z];
+    return "#" + rgb.map(function (c) {
+      c = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+      var v = Math.round(Math.max(0, Math.min(1, c)) * 255).toString(16);
+      return v.length < 2 ? "0" + v : v;
+    }).join("").toUpperCase();
+  }
+  var CORR = DATA.colors.correlation;
+  var CORR_LAB = { neg: hexToLab(CORR.negative), zero: hexToLab(CORR.zero), pos: hexToLab(CORR.positive) };
+  function corrColor(r) {
+    var end = r < 0 ? CORR_LAB.neg : CORR_LAB.pos, t = Math.min(1, Math.abs(r));
+    return labToHex([0, 1, 2].map(function (k) { return CORR_LAB.zero[k] + t * (end[k] - CORR_LAB.zero[k]); }));
+  }
+  function corrText(r) { var s = fixed(r, 2); return s === "-0.00" ? "0.00" : s.replace("-", "\u2212"); }
+
+  function drawFigure6(chart, W) {
+    var hm = DATA.heatmap, vars = hm.variables, k = vars.length, narrow = W < NARROW;
+    var sections = [];
+    vars.forEach(function (v) { if (sections.indexOf(v.section) < 0) { sections.push(v.section); } });
+    // Vertical slot of each variable: one slot per variable plus one per section heading
+    var slot = vars.map(function (v, i) { return i + 1 + sections.indexOf(v.section) + 1; });
+    var headSlot = sections.map(function (s) {
+      for (var i = 0; i < k; i++) { if (vars[i].section === s) { return slot[i] - 1; } }
+    });
+    var nSlots = slot[k - 1];
+    function pair(row, col) {
+      for (var i = 0; i < hm.pairs.length; i++) { if (hm.pairs[i].row === row && hm.pairs[i].col === col) { return hm.pairs[i].r; } }
+      throw new Error("No correlation for " + row + ", " + col);
+    }
+
+    // Sizes: row names on the left, cells as square as the row names allow
+    var labelFont = narrow ? 11.5 : 12.5, lineH = labelFont + 2;
+    var LW = narrow ? 150 : Math.max(200, Math.min(270, W - 34 * k - 6));
+    var names = vars.map(function (v) { return wrapText(v.label + " (" + v.number + ")", labelFont, LW - 12); });
+    var maxLines = Math.max.apply(null, names.map(function (n) { return n.length; }));
+    var c = Math.max(30, Math.min(46, Math.floor((W - LW - 6) / k)));
+    var h = Math.max(c, maxLines * lineH + 4);
+    var gridW = c * k, gridH = h * nSlots;
+    var axisTitle = wrapText("The same variables, in the same order (number on the diagonal)", 14, Math.max(gridW, 300));
+    var H = gridH + 14 + axisTitle.length * 18 + 4;
+
+    var description = "Correlation heat map of " + k + " variables (" + hm.pairs.length + " pairs). Correlations with points: " +
+      vars.slice(4).filter(function (v) { return v.section === "Known when the drive starts"; }).map(function (v) {
+        return v.label + " " + corrText(pair(v.number, 1));
+      }).join("; ") + ".";
+
+    // On phones a horizontal color key sits above the chart, as the cells scroll
+    if (narrow) {
+      var hint = document.createElement("p");
+      hint.className = "heat-hint";
+      hint.textContent = "Swipe the cells sideways to see all 15 columns.";
+      chart.appendChild(hint);
+      var keyW = Math.min(W, 300), key = newSvg(chart, keyW, 50, "Color key: pink for correlations near \u22121, light gray near 0, green near +1.");
+      key.style.width = keyW + "px";
+      gradient(key, "heat-key-h", true);
+      label(key, 0, 14, "Correlation", { "font-size": 13, "font-weight": 600 });
+      el("rect", { x: 0, y: 20, width: keyW - 20, height: 12, fill: "url(#heat-key-h)" }, key);
+      [-1, -0.5, 0, 0.5, 1].forEach(function (t) {
+        var kx = (t + 1) / 2 * (keyW - 20);
+        label(key, kx, 46, signed(t, 1), { "font-size": 12, "text-anchor": t === -1 ? "start" : t === 1 ? "end" : "middle" });
+      });
+    }
+    function gradient(svg, id, horizontal) {
+      var defs = el("defs", {}, svg);
+      var lg = el("linearGradient", horizontal ? { id: id, x1: 0, x2: 1, y1: 0, y2: 0 } : { id: id, x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
+      for (var s = 0; s <= 40; s++) {
+        var r = horizontal ? -1 + s / 20 : 1 - s / 20;
+        el("stop", { offset: (s / 40 * 100) + "%", "stop-color": corrColor(r) }, lg);
+      }
+    }
+
+    var wrap = document.createElement("div");
+    wrap.className = "heat-wrap";
+    chart.appendChild(wrap);
+
+    // Left part: the row names, which do not scroll
+    var left = newSvg(wrap, LW, H, description);
+    left.style.width = LW + "px";
+    vars.forEach(function (v, i) {
+      var cy = (slot[i] - 0.5) * h, n = names[i];
+      n.forEach(function (line, j) {
+        label(left, LW - 10, cy + (j - (n.length - 1) / 2) * lineH, line,
+          { "font-size": labelFont, "text-anchor": "end", "dominant-baseline": "middle" });
+      });
+    });
+
+    // Right part: the cells, which scroll sideways when the screen is narrow
+    var scroller = document.createElement("div");
+    scroller.className = "heat-scroll";
+    wrap.appendChild(scroller);
+    var RW = Math.max(gridW + 4, narrow ? 0 : W - LW);
+    var right = el("svg", { width: RW, height: H, viewBox: "0 0 " + RW + " " + H, "aria-hidden": "true" }, scroller);
+    right.style.width = RW + "px";
+    var cellFont = c >= 38 ? 12 : 11;
+    for (var row = 1; row <= k; row++) {
+      for (var col = 1; col < row; col++) {
+        var r = pair(row, col), x0 = (col - 1) * c, y0 = (slot[row - 1] - 1) * h;
+        el("rect", { x: x0, y: y0, width: c, height: h, fill: corrColor(r), stroke: "#FFFFFF", "stroke-width": 1.5 }, right);
+        label(right, x0 + c / 2, y0 + h / 2, corrText(r), { "font-size": cellFont, "text-anchor": "middle",
+          "dominant-baseline": "central", fill: Math.abs(r) > 0.75 ? "#FFFFFF" : INK.text, style: "fill:" + (Math.abs(r) > 0.75 ? "#FFFFFF" : INK.text) });
+      }
+      // The variable's number on the diagonal
+      label(right, (row - 0.5) * c, (slot[row - 1] - 0.5) * h, String(row),
+        { "font-size": 13, "font-weight": 700, "text-anchor": "middle", "dominant-baseline": "central", "class": "note" });
+    }
+    sections.forEach(function (s, j) {
+      label(right, 2, (headSlot[j] - 0.5) * h + 6, s, { "font-size": 15, "font-weight": 700, "dominant-baseline": "middle" });
+    });
+    // Outline: how each starting condition is correlated with points (column 1)
+    var starts = vars.filter(function (v) { return v.section === "Known when the drive starts"; });
+    var firstStart = slot[starts[0].number - 1], lastStart = slot[starts[starts.length - 1].number - 1];
+    el("rect", { x: 1, y: (firstStart - 1) * h, width: c - 2, height: (lastStart - firstStart + 1) * h,
+      fill: "none", stroke: INK.text, "stroke-width": 2.5 }, right);
+    axisTitle.forEach(function (line, j) {
+      label(right, gridW / 2, gridH + 20 + j * 18, line, { "font-size": 14, "text-anchor": "middle" });
+    });
+
+    // Wide screens: vertical color key in the empty upper right corner
+    if (!narrow) {
+      gradient(right, "heat-key-v", false);
+      var kx = gridW - 70, ky = 12, kh = Math.min(5 * h, 180);
+      label(right, kx - 4, ky + 6, "Correlation", { "font-size": 14, "dominant-baseline": "middle" });
+      el("rect", { x: kx, y: ky + 22, width: 20, height: kh, fill: "url(#heat-key-v)" }, right);
+      [1, 0.5, 0, -0.5, -1].forEach(function (t) {
+        var ty = ky + 22 + (1 - t) / 2 * kh;
+        el("line", { x1: kx + 20, x2: kx + 24, y1: ty, y2: ty, stroke: INK.muted, "stroke-width": 1 }, right);
+        label(right, kx + 28, ty, signed(t, 1), { "font-size": 13, "dominant-baseline": "middle" });
+      });
+    }
+  }
+
+  mount("heatmap", drawFigure6, [
+    "The outline marks how each starting condition is correlated with points. A minus sign means one variable tends to be " +
+    "lower when the other is higher: drives that start farther away tend to score fewer points. Most of the strongest colors " +
+    "are pairs related by definition, such as points and touchdowns. Yes/no variables are coded 1 = yes and 0 = no.",
+    SOURCE
+  ]);
 })();
 </script>
 
