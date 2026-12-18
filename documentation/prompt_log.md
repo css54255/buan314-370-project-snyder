@@ -1591,3 +1591,10 @@ Part 8
 - Problems: The first version drew the dots a little smaller than the prototype (enlarged to match), and on phones the legend sat too close to the axis title (spaced out). Keyboard use is one tab stop plus arrow keys rather than 99 tab stops, so the rest of the page stays quick to tab through.
 - Files changed: docs/index.html, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.3 for Figure 2 as written
+
+## 2026-12-17 - Draft of Prompt 11.3 (Figure 3)
+- Asked: "Draft Figure 3"
+- Received: Claude showed Prompt 11.3 filled in for Figure 3 (mean points by 10-yard band, two panels comparing takeaway drives with turnover on downs and with Other drives; interactive as planned in interactive_plan.md: hover, tap or tab to a band to see both means, the gap and the number of drives in each group) with its final title. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.3 for Figure 3
