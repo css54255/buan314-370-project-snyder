@@ -1703,3 +1703,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked for the draft of Prompt 11.4
+
+## 2026-12-17 - Explorer title for Prompt 11.4
+- Asked: "Use your suggestion"
+- Received: Claude filled the title into the draft of Prompt 11.4: "Choose a season and a comparison group to see whether the same-band gap after a takeaway holds year by year". Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Chose Claude's suggested title for the explorer
