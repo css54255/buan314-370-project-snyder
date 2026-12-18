@@ -100,6 +100,18 @@
   .chart text { fill: var(--text); }
   .chart .tick, .chart .note { fill: var(--muted); }
   .chart .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; }
+  .chart { position: relative; }
+  .chart [tabindex]:focus { outline: none; }
+  .chart .focus-ring { fill: none; stroke: var(--downs); stroke-width: 3; }
+  .tip {
+    position: absolute; z-index: 2; pointer-events: none; max-width: 17rem;
+    background: #FFFFFF; border: 1px solid var(--grid); border-radius: 0.4rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); padding: 0.5rem 0.65rem;
+    font-size: 0.85rem; line-height: 1.4; color: var(--text);
+  }
+  .tip[hidden] { display: none; }
+  .tip strong { display: block; margin-bottom: 0.15rem; }
+  .tip .small { color: var(--muted); }
   .fig-caption { color: var(--muted); font-size: 0.875rem; line-height: 1.5; margin-top: 0.75rem; }
   .fig-caption p { margin: 0 0 0.35rem; }
 
@@ -506,8 +518,8 @@
     render();
     window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(render, 120); });
   }
-  function newSvg(chart, w, h, description) {
-    var svg = el("svg", { width: w, height: h, viewBox: "0 0 " + w + " " + h, role: "img", "aria-label": description }, chart);
+  function newSvg(chart, w, h, description, role) {
+    var svg = el("svg", { width: w, height: h, viewBox: "0 0 " + w + " " + h, role: role || "img", "aria-label": description }, chart);
     el("title", {}, svg).textContent = description;
     return svg;
   }
@@ -594,6 +606,157 @@
     "Whiskers reach the farthest drive within 1.5 box lengths of the box; dots are drives beyond that, spread up and " +
     "down so they can be seen. Other drives mostly follow a kickoff or punt (" + comma(DATA.fig05.other_after_kickoff_or_punt) +
     " of " + comma(DATA.fig05.other_drives) + ").",
+    SOURCE
+  ]);
+
+  // ---- Hover / tap / keyboard labels, shared by the interactive figures -------
+  // A small label box inside the figure. show() places it next to a point
+  // (x, y in figure pixels) and keeps it inside the figure.
+  function makeTip(chart) {
+    var tip = document.createElement("div");
+    tip.className = "tip";
+    tip.hidden = true;
+    tip.setAttribute("role", "status");
+    chart.appendChild(tip);
+    return {
+      show: function (html, x, y) {
+        tip.innerHTML = html;
+        tip.hidden = false;
+        var w = tip.offsetWidth, h = tip.offsetHeight, W = chart.clientWidth;
+        var left = x + 14 + w > W ? x - 14 - w : x + 14;
+        tip.style.left = Math.max(0, Math.min(W - w, left)) + "px";
+        tip.style.top = Math.max(0, y - h - 10) + "px";
+      },
+      hide: function () { tip.hidden = true; }
+    };
+  }
+  function fixed(v, d) { return Number(v).toFixed(d); }
+
+  // ---- Figure 2: mean points by starting yard line (scatter plot, interactive) -
+  function drawFigure2(chart, W) {
+    var f = DATA.fig06, pts = f.yard_lines, narrow = W < NARROW;
+    var yTitle = DATA.labels.points.replace(/^Points/, "Mean points");
+    var ML = narrow ? 30 : 70, MR = 16;
+    var legendH = narrow ? 76 : 0;
+    var top = (narrow ? 30 : 12) + legendH;
+    var plotH = Math.round(Math.max(260, Math.min(400, W * 0.56)));
+    var axisTitle = wrapText(DATA.labels.yards_to_end_zone, 15, W - ML - MR);
+    var H = top + plotH + 34 + axisTitle.length * 19 + 6;
+    var x = scale(-1, 101, ML, W - MR);
+    var y = scale(0, 8.1, top + plotH, top);
+    var maxDrives = Math.max.apply(null, pts.map(function (p) { return p.drives; }));
+    var rMax = narrow ? 12 : Math.min(20, W * 0.0275);   // about the prototype's largest dot
+    function radius(n) { return rMax * Math.sqrt(n / maxDrives); }   // area grows with drives
+    var few = pts.filter(function (p) { return p.drives < 30; }).length;
+    var close = f.band_means[0], far = f.band_means[1];
+    var svg = newSvg(chart, W, H, "Scatter plot of mean points for each of the " + pts.length +
+      " starting yard lines. Use the arrow keys to move from dot to dot.", "group");
+
+    // Horizontal grid lines and tick labels
+    for (var v = 0; v <= 8; v += 2) {
+      el("line", { x1: ML, x2: W - MR, y1: y(v), y2: y(v), stroke: INK.grid, "stroke-width": 1 }, svg);
+      label(svg, ML - 10, y(v), String(v), { "font-size": 13, "text-anchor": "end", "dominant-baseline": "middle" });
+    }
+    for (var t = 0; t <= 100; t += 20) {
+      label(svg, x(t), top + plotH + 20, String(t), { "font-size": 13, "text-anchor": "middle" });
+    }
+    axisTitle.forEach(function (line, j) {
+      label(svg, (x(0) + x(100)) / 2, top + plotH + 44 + j * 19, line, { "font-size": 15, "text-anchor": "middle" });
+    });
+    if (narrow) {
+      label(svg, 0, 14, yTitle, { "font-size": 14, "font-weight": 600 });
+    } else {
+      label(svg, 0, 0, yTitle, { "font-size": 14, "text-anchor": "middle",
+        transform: "translate(18," + (top + plotH / 2) + ") rotate(-90)" });
+    }
+    closerToScoring(svg, x, y(7.6));
+
+    // Size legend: top right inside the plot on wide screens, above the plot on phones
+    var sizes = [100, 1000, 5000], gap = 8, itemGap = 16, items = [];
+    sizes.forEach(function (n) {
+      var r = radius(n);
+      items.push({ n: n, r: r, w: 2 * r + gap + textWidth(comma(n), 14) });
+    });
+    var legendW = items.reduce(function (s, it) { return s + it.w; }, 0) + itemGap * (items.length - 1);
+    var lx = narrow ? 0 : W - MR - legendW, ly = narrow ? 70 : y(6.95);
+    label(svg, lx, narrow ? 46 : y(7.75), "Number of drives", { "font-size": 14 });
+    items.forEach(function (it) {
+      el("circle", { cx: lx + it.r, cy: ly, r: it.r, fill: "#3A3A3A" }, svg);
+      label(svg, lx + 2 * it.r + gap, ly, comma(it.n), { "font-size": 14, "dominant-baseline": "middle" });
+      lx += it.w + itemGap;
+    });
+
+    // Smoothed line (loess, calculated in R), then the two band averages
+    el("path", { d: pts.map(function (p, i) { return (i ? "L" : "M") + x(p.yards).toFixed(1) + "," + y(p.trend).toFixed(1); }).join(""),
+      fill: "none", stroke: INK.muted, "stroke-width": 1.6 }, svg);
+    el("line", { x1: x(0.5), x2: x(10.5), y1: y(close.mean), y2: y(close.mean), stroke: INK.text, "stroke-width": 4.5 }, svg);
+    el("line", { x1: x(90.5), x2: x(99.5), y1: y(far.mean), y2: y(far.mean), stroke: INK.text, "stroke-width": 4.5 }, svg);
+    el("line", { x1: x(16.3), y1: y(6.5), x2: x(10.6), y2: y(5.75), stroke: INK.muted, "stroke-width": 1 }, svg);
+    label(svg, x(17), y(6.65) - 9, "Average " + fixed(close.mean, 2), { "font-size": 15, "class": "halo" });
+    label(svg, x(17), y(6.65) + 11, "(" + comma(close.drives) + " drives)", { "font-size": 15, "class": "halo" });
+    label(svg, x(99), y(0.5), "Average " + fixed(far.mean, 2) + " (" + comma(far.drives) + " drives)",
+      { "font-size": 15, "text-anchor": "end", "class": "halo" });
+
+    // Dots: larger first so none hides its neighbors; open dots for fewer than 30 drives
+    var dots = {};
+    pts.slice().sort(function (a, b) { return b.drives - a.drives; }).forEach(function (p) {
+      var isFew = p.drives < 30;
+      dots[p.yards] = el("circle", isFew
+        ? { cx: x(p.yards), cy: y(p.mean), r: narrow ? 2.6 : 3.2, fill: "#FFFFFF", stroke: "#7A7A7A", "stroke-width": 1.3 }
+        : { cx: x(p.yards), cy: y(p.mean), r: Math.max(1.2, radius(p.drives)), fill: "#3A3A3A", stroke: "#FFFFFF", "stroke-width": 1 }, svg);
+    });
+
+    // Interaction: the dot nearest the pointer (or chosen with the arrow keys)
+    // gets a ring and a label with its yard line, mean points and drives.
+    var tip = makeTip(chart);
+    var ring = el("circle", { "class": "focus-ring", r: 0, visibility: "hidden" }, svg);
+    var target = el("rect", { x: ML, y: top, width: W - MR - ML, height: plotH, fill: "transparent", tabindex: 0,
+      "aria-label": "Dots for each yard line. Use the left and right arrow keys to move from dot to dot." }, svg);
+    target.style.cursor = "crosshair";
+    var current = -1;
+    function pick(i) {
+      current = Math.max(0, Math.min(pts.length - 1, i));
+      var p = pts[current], d = dots[p.yards];
+      var r = Number(d.getAttribute("r"));
+      ring.setAttribute("cx", d.getAttribute("cx"));
+      ring.setAttribute("cy", d.getAttribute("cy"));
+      ring.setAttribute("r", r + 3.5);
+      ring.setAttribute("visibility", "visible");
+      svg.appendChild(ring);
+      tip.show("<strong>" + p.yards + (p.yards === 1 ? " yard" : " yards") + " to the opponent's end zone at the start of the drive</strong>" +
+        yTitle + ": " + fixed(p.mean, 2) + "<br>Number of drives: " + comma(p.drives) +
+        (p.drives < 30 ? '<br><span class="small">Fewer than 30 drives</span>' : ""),
+        Number(d.getAttribute("cx")), Number(d.getAttribute("cy")) - r);
+    }
+    function clear() { current = -1; ring.setAttribute("visibility", "hidden"); tip.hide(); }
+    function nearest(evt) {
+      var box = svg.getBoundingClientRect();
+      var px = (evt.clientX - box.left) * (W / box.width);
+      var best = 0;
+      pts.forEach(function (p, i) { if (Math.abs(x(p.yards) - px) < Math.abs(x(pts[best].yards) - px)) { best = i; } });
+      return best;
+    }
+    target.addEventListener("pointermove", function (evt) { pick(nearest(evt)); });
+    target.addEventListener("pointerdown", function (evt) { pick(nearest(evt)); });
+    target.addEventListener("pointerleave", function (evt) { if (evt.pointerType === "mouse") { clear(); } });
+    target.addEventListener("focus", function () { pick(current < 0 ? 0 : current); });
+    target.addEventListener("blur", clear);
+    target.addEventListener("keydown", function (evt) {
+      var keys = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 };
+      if (keys[evt.key]) { pick((current < 0 ? 0 : current) + keys[evt.key]); evt.preventDefault(); }
+      else if (evt.key === "Home") { pick(0); evt.preventDefault(); }
+      else if (evt.key === "End") { pick(pts.length - 1); evt.preventDefault(); }
+      else if (evt.key === "Escape") { clear(); }
+    });
+    // A tap anywhere else on the page closes the label
+    document.addEventListener("pointerdown", function (evt) { if (evt.target !== target) { clear(); } });
+  }
+
+  mount("fig06", drawFigure2, [
+    "Each dot is the mean for one starting yard line. Open dots, all drawn at one size, have fewer than 30 drives (" +
+    DATA.fig06.yard_lines.filter(function (p) { return p.drives < 30; }).length + " of " + DATA.fig06.yard_lines.length +
+    "). The thin line is a smoothed average of the dots (loess), where yard lines with more drives count more. " +
+    "Hover over or tap a dot to see its numbers; with a keyboard, tab to the chart and use the arrow keys.",
     SOURCE
   ]);
 })();
