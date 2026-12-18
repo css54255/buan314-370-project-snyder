@@ -1773,3 +1773,10 @@ Part 8
 - Problems: The PDF link on the page does not show the report on a phone
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Tested the published page and the PDF link on my phone and computer
+
+## 2026-12-18 - The message my phone shows for the PDF
+- Asked: "It says 'Unable to render code block'"
+- Received: That wording is not in the PDF or in the interactive page, so it comes from GitHub's file viewer, which fits the cause already found. The proposed fix is the same (serve a copy of the PDF from docs/). Nothing was changed.
+- Problems: The PDF link still does not work on a phone
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Reported the message shown on my phone
