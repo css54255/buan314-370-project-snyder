@@ -1057,6 +1057,90 @@
     comma(DATA.fig09[0].takeaway_drives) + ".",
     SOURCE
   ]);
+
+  // ---- Figure 5: same-band gap by part of the game (lollipops, static) ---------
+  function drawFigure5(chart, W) {
+    var f = DATA.fig09a, narrow = W < NARROW;
+    var color = groupColor("Turnover on downs"), PALE = "#F0C08A";   // paler orange for the whole-game reference row
+    // Fourth quarter on top, rest of the game, then the whole game below a dotted line
+    var order = ["Fourth quarter", "Rest of the game, with overtime", "All drives"];
+    var names = { "Fourth quarter": "Fourth quarter:", "Rest of the game, with overtime": "Rest of the game:", "All drives": "Whole game:" };
+    var rows = order.map(function (p) {
+      for (var i = 0; i < f.parts.length; i++) { if (f.parts[i].part === p) { return f.parts[i]; } }
+      throw new Error("No row for " + p);
+    });
+    var ML = narrow ? 8 : 250, MR = narrow ? 14 : 30;
+    var x = scale(-0.1, 0.6, ML, W - MR);
+    var top = narrow ? 30 : 0;
+    var dirY = top + 66, firstRow = top + (narrow ? 176 : 150), rowH = narrow ? 112 : 105;
+    var plotBottom = firstRow + rowH * 2 + (narrow ? 34 : 50);
+    var axisTitle = wrapText("Gap in mean points per drive within the same 10-yard bands, takeaway minus turnover on downs", 15, W - ML - MR);
+    var H = plotBottom + 46 + axisTitle.length * 19;
+    var description = "Same-band gap in mean points per drive, takeaway minus turnover on downs: " +
+      rows.map(function (r) {
+        return names[r.part].replace(":", "") + " " + signed(r.same_band_gap, 2) + " (" + comma(r.takeaway_drives) +
+          " takeaway and " + comma(r.comparison_drives) + " turnover on downs drives)";
+      }).join("; ") + ".";
+    var svg = newSvg(chart, W, H, description);
+
+    // Grid lines, tick labels, the line of no difference and the direction arrow
+    for (var v = 0; v <= 0.6001; v += 0.2) {
+      if (v > 0) { el("line", { x1: x(v), x2: x(v), y1: top + 10, y2: plotBottom, stroke: INK.grid, "stroke-width": 1 }, svg); }
+      label(svg, x(v), plotBottom + 22, fixed(v, 1), { "font-size": 13, "text-anchor": "middle" });
+    }
+    el("line", { x1: x(0), x2: x(0), y1: top + 30, y2: plotBottom, stroke: INK.text, "stroke-width": 2 }, svg);
+    label(svg, x(0), top + 20, "No difference", { "font-size": 15, "font-weight": 700, "text-anchor": "middle", "class": "halo" });
+    el("line", { x1: x(0.02), x2: x(0.06) - 7, y1: dirY, y2: dirY, stroke: INK.muted, "stroke-width": 1.8 }, svg);
+    el("path", { d: "M" + x(0.06) + "," + dirY + " l-9,-5 l0,10 z", fill: INK.muted }, svg);
+    label(svg, x(0.06) + 8, dirY, "Takeaway averages more", { "font-size": narrow ? 14 : 15, "dominant-baseline": "middle", "class": "halo" });
+    axisTitle.forEach(function (line, j) {
+      label(svg, (ML + W - MR) / 2, plotBottom + 46 + j * 19, line, { "font-size": 15, "text-anchor": "middle" });
+    });
+
+    // Title of the rows: turned on wide screens, a line at the top on phones
+    if (narrow) {
+      label(svg, ML, 14, "Part of the game (drives)", { "font-size": 14, "font-weight": 600 });
+    } else {
+      label(svg, 0, 0, "Part of the game (drives)", { "font-size": 15, "text-anchor": "middle",
+        transform: "translate(18," + (firstRow + rowH) + ") rotate(-90)" });
+    }
+
+    // Dotted line that sets the whole-game reference row apart
+    var sepY = narrow ? firstRow + rowH * 2 - 84 : firstRow + rowH * 1.5;
+    el("line", { x1: narrow ? ML : ML - 20, x2: W - MR, y1: sepY, y2: sepY, stroke: INK.muted, "stroke-width": 1, "stroke-dasharray": "3 3" }, svg);
+
+    rows.forEach(function (r, i) {
+      var cy = firstRow + i * rowH, ref = r.part === "All drives", c = ref ? PALE : color;
+      var counts = comma(r.takeaway_drives) + " takeaway, " + comma(r.comparison_drives) + " turnover on downs";
+      if (narrow) {
+        var lines = wrapText(names[r.part] + " " + counts, 14, W - MR - x(0) - 10);
+        lines.forEach(function (line, j) {
+          label(svg, x(0) + 10, cy - 24 - (lines.length - 1 - j) * 17, line, { "font-size": 14, "class": "halo" });
+        });
+      } else {
+        var name = [names[r.part], comma(r.takeaway_drives) + " takeaway,", comma(r.comparison_drives) + " turnover on downs"];
+        name.forEach(function (line, j) {
+          label(svg, ML - 24, cy + (j - 1) * 20, line, { "font-size": 15, "text-anchor": "end", "dominant-baseline": "middle" });
+        });
+      }
+      el("line", { x1: x(0), x2: x(r.same_band_gap), y1: cy, y2: cy, stroke: c, "stroke-width": ref ? 3 : 5.5 }, svg);
+      el("circle", { cx: x(r.same_band_gap), cy: cy, r: ref ? 8 : 11, fill: c }, svg);
+      label(svg, x(r.same_band_gap) + (ref ? 16 : 19), cy, signed(r.same_band_gap, 2),
+        { "font-size": 17, "dominant-baseline": "middle", "class": "halo" });
+    });
+  }
+
+  (function () {
+    var f = DATA.fig09a, rest = f.parts[2], all = f.parts[0];
+    mount("fig09a", drawFigure5, [
+      "Rest of the game includes overtime and leaves out the 1 to 10 yard band (" + rest.no_comparison +
+      " takeaway drives), which has no turnover on downs drives to compare; without that band, the fourth-quarter gap is " +
+      fixed(f.fourth_quarter_without_1_to_10, 2) + ". The whole-game gap is larger mainly because " +
+      fixed(f.percent_in_fourth_quarter.turnover_on_downs, 0) + "% of turnover on downs drives start in the fourth quarter (takeaway: " +
+      fixed(f.percent_in_fourth_quarter.takeaway, 0) + "%), when both groups score less.",
+      "Source: nflverse play-by-play, 2021-2025 regular seasons. " + comma(all.takeaway_drives + all.comparison_drives) + " drives."
+    ]);
+  })();
 })();
 </script>
 
