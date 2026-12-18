@@ -16,7 +16,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 
 | Item | Link |
 |---|---|
-| Static report (PDF) | [report/static_report.pdf](report/static_report.pdf) |
+| Static report (PDF) | [static_report.pdf](https://css54255.github.io/buan314-370-project-snyder/static_report.pdf) |
 | Interactive report | To be added |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) (not written yet) |
 
@@ -74,7 +74,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 | `documentation` | Proposal, data provenance, audit, cleaning plan, codebook, wrangling log, exploration plan, interactive report plan, report draft, prompt log, postmortem |
 | `report` | The compiled static report (`static_report.pdf`, compiled in Overleaf) |
 | `report/static` | LaTeX source of the static report, written by `scripts/10_report.R` |
-| `docs` | Interactive report (`index.html`) |
+| `docs` | Interactive report (`index.html`) and the copy of the static report that its links open (`static_report.pdf`, same file as in `report`) |
 
 ## Script table
 
