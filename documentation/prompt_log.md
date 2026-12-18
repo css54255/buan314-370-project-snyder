@@ -1654,3 +1654,10 @@ Part 8
 - Problems: At desktop width the first version did not fit the column and scrolled sideways, cutting off the color key; the row-name column now narrows so the cells fit.
 - Files changed: docs/index.html, documentation/prompt_log.md (these two entries)
 - What I did: Asked Claude to finish Figure 6
+
+## 2026-12-17 - Draft of Prompt 11.3 (Figure 7)
+- Asked: "Draft Figure 7"
+- Received: Claude showed Prompt 11.3 filled in for Figure 7 (points model, predicted against actual points as a scatter plot of faint dots with the predicted = actual line; in the page a 5,000-drive sample drawn once with seed 314, with the stored up-and-down shift; static as planned in interactive_plan.md) with its final title. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.3 for Figure 7
