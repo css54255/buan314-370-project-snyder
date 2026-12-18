@@ -1535,3 +1535,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked for the draft of Prompt 11.2
+
+## 2026-12-17 - Where to shorten the page text
+- Asked: "Tell me where you think it should be shortened, and i will let you know if i agree"
+- Received: Claude counted the words in each report section (body about 4,200 words; codebook appendix about 1,900 and wrangling log appendix about 800) and suggested: (1) replace Appendices A and B with links to codebook.md and wrangling_log.md; (2) leave the 8 report tables out of the page and point the sentences that cite them to the PDF; (3) sub-question 6: keep only the closest and farthest band means and the correlation, since hovering on the figure gives each yard line; (4) sub-question 7: drop the list of small groups, which the figure marks with open dots; (5) Next steps: drop the repeated prescriptive statement, already in Section 1; (6) optionally fold the 16 slope sentences of the two models behind a "Show" button. Everything else kept as written. Figure, section and appendix numbers would be updated to match the page. Nothing was changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked where the page text should be shortened
