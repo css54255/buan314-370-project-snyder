@@ -35,14 +35,14 @@ Two linear regression models were fitted on all 28,403 drives. The points model 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/fig_points_predicted_actual.pdf}
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig_points_predicted_actual.pdf}
 \caption{The points model never predicts more than 5.8 points, so it falls short on every touchdown drive}
 \label{fig:fig-points-predicted-actual}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/fig_points_errors.pdf}
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig_points_errors.pdf}
 \caption{The points model's typical miss is 2.76 points, more than the 2.06 points an average drive scores}
 \label{fig:fig-points-errors}
 \end{figure}
@@ -58,10 +58,10 @@ Two linear regression models were fitted on all 28,403 drives. The points model 
   \item Drives after a takeaway are predicted to have a scoring probability 2.40 percentage points higher than Other drives, holding all other predictors fixed.
   \item Drives after a turnover on downs are predicted to have a scoring probability 4.59 percentage points lower than Other drives, holding all other predictors fixed.
   \item Drives for the home team are predicted to have a scoring probability 0.36 percentage points higher than drives for the away team, holding all other predictors fixed. The 95\% range includes 0, so the direction is not settled.
-  \item The scoring model is right 4.2 percentage points more often than always guessing ``no score'' (Figure~\ref{fig:fig-score-probability}). This was measured on the same drives used to fit the model, so it does not show how well it would predict new ones.
+  \item The scoring model has an $R^2$ of 0.0791 and is right 4.2 percentage points more often than always guessing ``no score'' (Figure~\ref{fig:fig-score-probability}). This was measured on the same drives used to fit the model, so it does not show how well it would predict new ones.
 \end{enumerate}
 
-The scoring model has an $R^2$ of 0.0791. With a cutoff of 0.5, it classified 18,565 of 28,403 drives correctly (65.36\%), compared with 17,385 (61.21\%) by always guessing ``no score'' (see the classification table, Table~\ref{tab:classification}).
+With a cutoff of 0.5, the scoring model classified 18,565 of 28,403 drives correctly (65.36\%), compared with 17,385 (61.21\%) by always guessing ``no score'' (see the classification table, Table~\ref{tab:classification}).
 
 \input{tables/classification}
 
@@ -69,7 +69,7 @@ Of the 28,403 predicted probabilities, only 20 fell outside the range of 0 to 1 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/fig_score_probability.pdf}
+\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{figures/fig_score_probability.pdf}
 \caption{The scoring model predicted a score for 24.9\% of the drives that scored, compared with 9.0\% of the drives that did not}
 \label{fig:fig-score-probability}
 \end{figure}

@@ -6,7 +6,7 @@
 # typed here.
 #
 # Reads:  documentation/report_draft.md, documentation/codebook.md,
-#         documentation/wrangling_log.md, output/tables (model_*.csv),
+#         documentation/wrangling_log.md, output/tables (model_*.csv, 07a, 08a, 10, 11, 12b),
 #         output/figures (PDF)
 # Writes: report/static/main.tex, report/static/sections/*.tex,
 #         report/static/tables/*.tex, report/static/references.bib,
@@ -119,9 +119,18 @@ if (any(used > nrow(figs))) stop("The draft refers to a figure number that has n
 # Table references: where Cole names a table, or gives results a table holds
 # ---------------------------------------------------------------------------
 tabs <- c(ZZTABKEYZZ = "tab:key-variables", ZZTABPOINTSZZ = "tab:points-model", ZZTABSCOREZZ = "tab:score-model",
-          ZZTABCLASSZZ = "tab:classification", ZZTABCASESZZ = "tab:cases")
+          ZZTABCLASSZZ = "tab:classification", ZZTABCASESZZ = "tab:cases",
+          ZZTABBANDZZ = "tab:bands", ZZTABSEASONZZ = "tab:seasons", ZZTABCHECKSZZ = "tab:checks")
 ref_text[names(tabs)] <- sprintf("Table~\\ref{%s}", tabs)
 draft <- replace_once(draft, "Table 1 lists", "ZZTABKEYZZ lists")
+# Sub-questions 7-12 name their tables in words ("The band table ..."); each phrase must be there the stated number of times
+replace_n <- function(lines, from, to, n) {
+  if (count_fixed(lines, from) != n) stop("Expected ", n, " of '", from, "' in the draft, found ", count_fixed(lines, from))
+  replace_fixed(lines, from, to)
+}
+draft <- replace_n(draft, "The band table", "ZZTABBANDZZ", 2)
+draft <- replace_n(draft, "The season table", "ZZTABSEASONZZ", 1)
+draft <- replace_n(draft, "The checks table", "ZZTABCHECKSZZ", 2)
 draft <- replace_once(draft, "0.0410 fewer points, holding the other predictors fixed.",
                       "0.0410 fewer points, holding the other predictors fixed (ZZTABPOINTSZZ).")
 draft <- replace_once(draft, "0.782 fewer percentage points in the probability of scoring, holding all other predictors fixed.",
@@ -142,7 +151,9 @@ notes_used <- setNames(rep(FALSE, length(notes)), names(notes))
 
 # Tables placed after a heading or after the paragraph that contains a phrase
 after_heading <- c("5.1 Points model" = "\\input{tables/points_model}", "5.2 Scoring model" = "\\input{tables/score_model}")
-after_paragraph <- c("ZZTABCLASSZZ" = "\\input{tables/classification}", "ZZTABCASESZZ" = "\\input{tables/cases}")
+after_paragraph <- c("ZZTABCLASSZZ" = "\\input{tables/classification}", "ZZTABCASESZZ" = "\\input{tables/cases}",
+                     "ZZTABBANDZZ" = "\\input{tables/bands}", "ZZTABSEASONZZ" = "\\input{tables/seasons}",
+                     "ZZTABCHECKSZZ" = "\\input{tables/checks}")
 hooks_used <- setNames(rep(FALSE, length(after_heading) + length(after_paragraph)), c(names(after_heading), names(after_paragraph)))
 
 # ---------------------------------------------------------------------------
@@ -164,7 +175,7 @@ convert_body <- function(lines) {
     if (grepl("^\\[FIGURE: ", l)) {
       k <- match(i, seq_along(lines)); f <- figs[figs$file == sub("^\\[FIGURE: output/figures/([^ ]+)\\.png.*$", "\\1", l), ]
       res <- c(res, "", r"(\begin{figure}[htbp])", r"(\centering)",
-               sprintf(r"(\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figures/%s.pdf})", f$file),
+               sprintf(r"(\includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]{figures/%s.pdf})", f$file),
                sprintf(r"(\caption{%s})", md_inline(f$title)), sprintf(r"(\label{%s})", f$label), r"(\end{figure})")
       i <- i + 1; next
     }
@@ -187,7 +198,8 @@ convert_body <- function(lines) {
     res <- c(res, "")
     for (a in names(notes)) if (grepl(a, text, fixed = TRUE)) { res <- c(res, paste("% NOTE FOR COLE:", notes[[a]])); notes_used[a] <<- TRUE }
     res <- c(res, md_inline(text))
-    for (a in names(after_paragraph)) if (grepl(a, text, fixed = TRUE)) { res <- c(res, "", after_paragraph[[a]]); hooks_used[a] <<- TRUE }
+    # a table goes after the first paragraph that names it
+    for (a in names(after_paragraph)) if (grepl(a, text, fixed = TRUE) && !hooks_used[a]) { res <- c(res, "", after_paragraph[[a]]); hooks_used[a] <<- TRUE }
     i <- j
   }
   res
@@ -289,6 +301,59 @@ write_tex("tables/cases.tex", float_table(
   "tab:cases", paste0("Predictions from both models for the three cases. ", if (length(sc_note) == 1) md_inline(paste0(sc_note, ".")) else ""),
   "L{5.2cm}L{3.2cm}L{3.2cm}L{3.2cm}", header_row(c("", sc$Case)), tex_rows(sc_rows)))
 
+# Tables for sub-questions 7-12, from the summary tables of scripts 07 and 08
+fmt_fixed <- function(x, d) sub("^-", "$-$", formatC(x + sign(x) * 1e-9, digits = d, format = "f"))   # halves round away from zero, as in the text
+grp <- c("Takeaway", "Turnover on downs", "Other")
+grp_head <- r"( & \multicolumn{3}{c}{Drives} & \multicolumn{3}{c}{Mean points per drive} & \multicolumn{3}{c}{Touchdown rate (\%)} \\)"
+pts <- read.csv("output/tables/07a_points_by_start_and_band.csv", check.names = FALSE, stringsAsFactors = FALSE)
+tds <- read.csv("output/tables/08a_touchdown_by_start_and_band.csv", check.names = FALSE, stringsAsFactors = FALSE)
+names(pts)[1:2] <- names(tds)[1:2] <- c("band", "group")
+bands <- unique(pts$band)
+cell <- function(d, b, g, col) d[d$band == b & d$group == g, col]
+if (!identical(pts[, c("band", "group", "Drives")], tds[, c("band", "group", "Drives")])) stop("07a and 08a do not hold the same drives")
+band_rows <- t(vapply(bands, function(b) c(
+  b,
+  vapply(grp, function(g) paste0(fmt_count(cell(pts, b, g, "Drives")), if (cell(pts, b, g, "Fewer than 30 drives") == "Yes") "*" else ""), ""),
+  vapply(grp, function(g) fmt_fixed(cell(pts, b, g, "Mean points"), 3), ""),
+  vapply(grp, function(g) fmt_fixed(cell(tds, b, g, "Touchdown rate (percent)"), 1), "")), character(10)))
+write_tex("tables/bands.tex", float_table(
+  "tab:bands", "Mean points per drive and touchdown rate by 10-yard band and start group (TA = takeaway, TOD = turnover on downs, O = Other). * Fewer than 30 drives.",
+  "lrrrrrrrrr", c(grp_head, r"(\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10})",
+                  r"(Yards to the end zone & TA & TOD & O & TA & TOD & O & TA & TOD & O \\)"),
+  tex_rows(band_rows), size = "\\footnotesize"))
+
+# Same-band gaps: one row per season, and one row per check (sub-questions 10-12)
+gap_head <- c(r"( & & \multicolumn{2}{c}{Points gap} & \multicolumn{2}{c}{Touchdown rate gap (pp)} \\)",
+              r"(\cmidrule(lr){3-4}\cmidrule(lr){5-6})")
+gap_row <- function(d, key, keyval) {
+  g <- function(outcome, vs) d[d[[key]] == keyval & d$Outcome == outcome & d$`Takeaway compared with` == vs, ]
+  p_tod <- g("Points the offense scored on the drive", "Turnover on downs")
+  c(fmt_count(p_tod$`Takeaway drives`),
+    fmt_fixed(p_tod$`Same-band gap`, 3), fmt_fixed(g("Points the offense scored on the drive", "Other")$`Same-band gap`, 3),
+    fmt_fixed(g("Drive ended in the offense's touchdown", "Turnover on downs")$`Same-band gap`, 2),
+    fmt_fixed(g("Drive ended in the offense's touchdown", "Other")$`Same-band gap`, 2))
+}
+ssn <- read.csv("output/tables/10_same_band_gap_by_season.csv", check.names = FALSE, stringsAsFactors = FALSE)
+season_rows <- t(vapply(unique(ssn$`NFL season`), function(s) c(s, gap_row(ssn, "NFL season", s)), character(6)))
+write_tex("tables/seasons.tex", float_table(
+  "tab:seasons", "Same-band gaps by season: takeaway drives minus turnover-on-downs (TOD) or Other drives in the same 10-yard band.",
+  "lrrrrr", c(gap_head, r"(Season & Takeaway drives & vs TOD & vs Other & vs TOD & vs Other \\)"),
+  tex_rows(season_rows), size = "\\footnotesize"))
+
+mk <- read.csv("output/tables/11_without_muffed_kicks.csv", check.names = FALSE, stringsAsFactors = FALSE)
+un <- read.csv("output/tables/12b_without_unusual_situations.csv", check.names = FALSE, stringsAsFactors = FALSE)
+if (!identical(gap_row(mk, "Takeaways included", "All takeaways"), gap_row(un, "Drives included", "All drives")))
+  stop("Tables 11 and 12b do not agree on the all-drives row")
+check_rows <- rbind(
+  c("All drives", gap_row(un, "Drives included", "All drives")),
+  c("Without muffed kicks (sub-question 11)", gap_row(mk, "Takeaways included", "Without muffed kicks")),
+  t(vapply(unique(un$`Drives included`)[-1], function(v)
+    c(paste0(md_inline(v), " (sub-question 12)"), gap_row(un, "Drives included", v)), character(6))))
+write_tex("tables/checks.tex", float_table(
+  "tab:checks", "Same-band gaps when muffed-kick takeaways or drives in unusual situations are left out (TOD = turnover on downs).",
+  "L{6.2cm}rrrrr", c(gap_head, r"(Drives included & Takeaway drives & vs TOD & vs Other & vs TOD & vs Other \\)"),
+  tex_rows(check_rows), size = "\\footnotesize"))
+
 # Appendix A: codebook (and the meanings of the start labels), Appendix B: wrangling log
 long_table <- function(label, caption, spec, header, rows, size = "\\scriptsize") {
   ncol <- length(strsplit(spec, "}", fixed = TRUE)[[1]]) - 0
@@ -332,7 +397,7 @@ for (s in setdiff(sec_name, "Title page")) {
     if (!appendix_started) { inputs <- c(inputs, r"(\appendix)"); appendix_started <- TRUE }
   } else if (s == "Executive summary") {
     file <- sprintf("%02d_executive_summary", k)
-    tex <- c(r"(\section*{Executive summary})", convert_body(body), "", r"(\clearpage)")
+    tex <- c(r"(\section*{Executive summary})", convert_body(body))
   } else {
     title <- sub("^[0-9]+\\. ", "", s)
     file <- sprintf("%02d_%s", k, slug(title))
@@ -384,6 +449,7 @@ labels <- c(figs$label, unname(tabs), "tab:codebook", "tab:start-labels", "tab:w
 search <- setNames(labels, labels)
 search[c("tab:codebook", "tab:start-labels", "tab:wrangling")] <- c("app:codebook", "app:codebook", "app:wrangling_log")
 captions <- c(figs$title, "Key variables", "Points model", "Scoring model", "Classification table", "Three cases",
+              "Points and touchdown rate by band", "Same-band gaps by season", "Same-band gaps under the checks",
               "Codebook", "Meanings of the start labels", "Wrangling log")
 cat("\nWhere each figure and table is referred to (numbers as LaTeX will give them):\n")
 fig_no <- 0; tab_no <- 0

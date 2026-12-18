@@ -7,42 +7,44 @@ Date: 2026-12-17. Read-only check: nothing in the report was changed.
 **How.** A scratch script (scratch/audit_numbers.R) pulled out every number and searched the allowed sources for it. Claude then checked each match by hand and corrected the ones that pointed to the wrong cell (scratch/audit_write.R). Numbers that are labels (sub-question and section numbers, band labels such as 1-10, the course number, the date) are listed as labels, not data.
 **Rounding.** Where the report rounds a source value, the 'How' column says so and gives the source value. Where a number is worked out from two or more cells (a difference, a sum, a ratio), the cell column shows the arithmetic.
 
-**Totals.** 1030 numbers found: 470 in the text and captions, 560 in the tables and appendices.
+**Totals.** 1060 numbers found: 318 in the text and captions, 742 in the tables and appendices.
 
 | How the number matches | Count |
 |---|---|
-| same value | 694 |
-| same value, rounded | 89 |
-| band label (same text) | 60 |
-| same text | 38 |
-| label | 29 |
-| source cell x 100 (the table shows percentage points), rounded | 24 |
-| same range | 18 |
-| rounded to 2 decimals | 13 |
+| same value | 744 |
+| same value, rounded | 95 |
+| same text | 37 |
+| label | 34 |
+| source cell x 100 (the table shows percentage points), rounded | 26 |
+| band label (same text) | 22 |
+| same range | 16 |
+| rounded to 2 decimals | 14 |
 | printed as <0.001 | 11 |
 | sum of cells | 9 |
+| difference of two cells | 5 |
 | rounded to 4 decimals | 5 |
 | same value, written as a word in the source | 5 |
 | NO SOURCE in the allowed files | 4 |
-| difference of two cells | 3 |
+| proportion x 100 (percent) | 3 |
 | reading of two cells | 3 |
 | same value without its sign (the sentence says 'fewer' or 'lower') | 3 |
 | conversion of one cell (100 minus 75) | 2 |
 | proportion x 100, rounded (0.0710 and 0.0791) | 2 |
 | range of the allowed values (0, 3, 6, 7, 8) | 2 |
+| ratio of two cells x 100 | 2 |
 | ratio of two cells x 100, rounded to 1 decimal | 2 |
-| rounded to 1 decimal | 2 |
 | rounded to 4 decimals; sign written as 'fewer' | 2 |
+| sum of three cells | 2 |
 | difference of two cells, rounded to 1 decimal | 1 |
 | difference of two cells, rounded to 2 decimals | 1 |
 | difference of two cells, rounded to 4 decimals | 1 |
-| proportion x 100 (percent) | 1 |
+| rounded to 1 decimal | 1 |
+| rounded to 3 decimals; sign written as 'fewer' | 1 |
 | rounded to 4 decimals; sign written as 'less' | 1 |
 | rounded to 4 decimals; sign written as 'smaller' | 1 |
 | rounded to 6 decimals | 1 |
 | same value, sign written as 'trailing' | 1 |
 | same value, sign written as 'underdog' | 1 |
-| sum of three cells | 1 |
 
 ## List 1: Numbers that do not match their source
 
@@ -85,18 +87,21 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 25 | 05a_start_position_by_start.csv | row Other [Median] 75 minus row Takeaway [Median] 50 | difference of two cells |
 | 75 | 05a_start_position_by_start.csv | row 3 (Other / Yards to the opponent's end zone at the start of the drive / No) [Median] | same value |
 
-> After comparing drives within the same 10-yard band, the gap between takeaway drives and Other drives falls to -0.10 points, and the remaining advantage over drives after a turnover on downs largely comes from the 4th quarter.
+> After comparing drives within the same 10-yard band, the gap between takeaway drives and Other drives falls to -0.10 points, and the remaining advantage over drives after a turnover on downs is larger in the 4th quarter (0.36 points) than in the rest of the game (0.05 points).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 10 | codebook.md | line 21 (`field_band`) [Label] | same text |
 | -0.10 | 09_overall_and_same_band_gap.csv | row Points / Other [Same-band gap] = -0.102 | rounded to 2 decimals |
 | 4 | 09_check_a_score_and_clock.csv | row label 'Fourth quarter' [Drives included] | same value, written as a word in the source |
+| 0.36 | 09_check_a_score_and_clock.csv | row Fourth quarter / Points / Turnover on downs [Same-band gap] = 0.364 | rounded to 2 decimals |
+| 0.05 | 09_check_a_score_and_clock.csv | row Rest of the game, with overtime / Points / Turnover on downs [Same-band gap] = 0.048 | rounded to 2 decimals |
 
-> Two linear models built on information known at the first snap explain only 7-8% of the variation from drive to drive.
+> Two linear models built on information known at the first snap capture how starting field position lowers expected points (0.041 fewer points for each extra yard), but explain only 7-8% of the variation from drive to drive.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
+| 0.041 | model_points_estimates.csv | row yards_to_end_zone [Estimate] = -0.0409829 | rounded to 3 decimals; sign written as 'fewer' |
 | 7 | model_points_fit.csv | row 'R-squared' [Value] | proportion x 100, rounded (0.0710 and 0.0791) |
 | 8 | model_score_fit.csv | row 'R-squared' [Value] | proportion x 100, rounded (0.0710 and 0.0791) |
 
@@ -175,6 +180,12 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 |---|---|---|---|
 | 228 | wrangling_log.md | line 9 (5) [What changed] | same value |
 | 939 | wrangling_log.md | line 11 (7) [What changed] | same value |
+
+> This did not change the row count; it placed the 82 muffed-kick drives in the takeaway group.
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 82 | codebook.md | start-label table: MUFFED_PUNT 79 + MUFFED_KICKOFF 2 + MUFFED_FG 1 = 82 | sum of three cells |
 
 > These cleaning decisions took the data from 247,284 plays to 28,403 drives.
 
@@ -412,61 +423,11 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 7: Within the same band, how do points per drive compare across the start groups?
 
-> The mean points per drive for takeaway (TA), turnover on downs (TOD) and Other (O) drives in each 10-yard band are: (1-10) TA 5.624, TOD 4.250, O 5.750; (11-20) TA 4.519, TOD 4.696, O 5.300; (21-30) TA 4.497, TOD 3.305, O 4.207; (31-40) TA 3.547, TOD 2.543, O 3.725; (41-50) TA 3.082, TOD 2.652, O 2.762; (51-60) TA 2.532, TOD 2.300, O 2.590; (61-70) TA 1.864, TOD 1.758, O 2.198; (71-80) TA 1.569, TOD 1.600, O 1.869; (81-90) TA 1.580, TOD 0.863, O 1.507; (91-99) TA 1.327, TOD 1.341, O 1.347 (2,922 TA, 1,426 TOD and 24,055 O drives; fewer than 30 drives in 1-10 for TOD (4) and O (16), and in 11-20 for TOD (23)).
+> Table gives the mean points per drive for takeaway (TA), turnover on downs (TOD) and Other (O) drives in each 10-yard band (2,922 TA, 1,426 TOD and 24,055 O drives; fewer than 30 drives in 1-10 for TOD (4) and O (16), and in 11-20 for TOD (23)).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 10 | codebook.md | `field_band` [Label] (10-yard band) | same text |
-| 1 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 10 | codebook.md | `field_band` [Label] (10-yard band) | same text |
-| 5.624 | 07a_points_by_start_and_band.csv | row 1 (1 to 10 / Takeaway / No) [Mean points] | same value |
-| 4.250 | 07a_points_by_start_and_band.csv | row 2 (1 to 10 / Turnover on downs / Yes) [Mean points] | same value |
-| 5.750 | 07a_points_by_start_and_band.csv | row 3 (1 to 10 / Other / Yes) [Mean points] | same value |
-| 11 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 20 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 4.519 | 07a_points_by_start_and_band.csv | row 4 (11 to 20 / Takeaway / No) [Mean points] | same value |
-| 4.696 | 07a_points_by_start_and_band.csv | row 5 (11 to 20 / Turnover on downs / Yes) [Mean points] | same value |
-| 5.300 | 07a_points_by_start_and_band.csv | row 6 (11 to 20 / Other / No) [Mean points] | same value |
-| 21 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 30 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 4.497 | 07a_points_by_start_and_band.csv | row 7 (21 to 30 / Takeaway / No) [Mean points] | same value |
-| 3.305 | 07a_points_by_start_and_band.csv | row 8 (21 to 30 / Turnover on downs / No) [Mean points] | same value |
-| 4.207 | 07a_points_by_start_and_band.csv | row 9 (21 to 30 / Other / No) [Mean points] | same value |
-| 31 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 40 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 3.547 | 07a_points_by_start_and_band.csv | row 10 (31 to 40 / Takeaway / No) [Mean points] | same value |
-| 2.543 | 07a_points_by_start_and_band.csv | row 11 (31 to 40 / Turnover on downs / No) [Mean points] | same value |
-| 3.725 | 07a_points_by_start_and_band.csv | row 12 (31 to 40 / Other / No) [Mean points] | same value |
-| 41 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 50 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 3.082 | 07a_points_by_start_and_band.csv | row 13 (41 to 50 / Takeaway / No) [Mean points] | same value |
-| 2.652 | 07a_points_by_start_and_band.csv | row 14 (41 to 50 / Turnover on downs / No) [Mean points] | same value |
-| 2.762 | 07a_points_by_start_and_band.csv | row 15 (41 to 50 / Other / No) [Mean points] | same value |
-| 51 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 60 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 2.532 | 07a_points_by_start_and_band.csv | row 16 (51 to 60 / Takeaway / No) [Mean points] | same value |
-| 2.300 | 07a_points_by_start_and_band.csv | row 17 (51 to 60 / Turnover on downs / No) [Mean points] | same value |
-| 2.590 | 07a_points_by_start_and_band.csv | row 18 (51 to 60 / Other / No) [Mean points] | same value |
-| 61 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 70 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 1.864 | 07a_points_by_start_and_band.csv | row 19 (61 to 70 / Takeaway / No) [Mean points] | same value |
-| 1.758 | 07a_points_by_start_and_band.csv | row 20 (61 to 70 / Turnover on downs / No) [Mean points] | same value |
-| 2.198 | 07a_points_by_start_and_band.csv | row 21 (61 to 70 / Other / No) [Mean points] | same value |
-| 71 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 80 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 1.569 | 07a_points_by_start_and_band.csv | row 22 (71 to 80 / Takeaway / No) [Mean points] | same value |
-| 1.600 | 07a_points_by_start_and_band.csv | row 23 (71 to 80 / Turnover on downs / No) [Mean points] | same value |
-| 1.869 | 07a_points_by_start_and_band.csv | row 24 (71 to 80 / Other / No) [Mean points] | same value |
-| 81 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 90 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 1.580 | 07a_points_by_start_and_band.csv | row 25 (81 to 90 / Takeaway / No) [Mean points] | same value |
-| 0.863 | 07a_points_by_start_and_band.csv | row 26 (81 to 90 / Turnover on downs / No) [Mean points] | same value |
-| 1.507 | 07a_points_by_start_and_band.csv | row 27 (81 to 90 / Other / No) [Mean points] | same value |
-| 91 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 99 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 1.327 | 07a_points_by_start_and_band.csv | row 28 (91 to 99 / Takeaway / No) [Mean points] | same value |
-| 1.341 | 07a_points_by_start_and_band.csv | row 29 (91 to 99 / Turnover on downs / No) [Mean points] | same value |
-| 1.347 | 07a_points_by_start_and_band.csv | row 30 (91 to 99 / Other / No) [Mean points] | same value |
 | 2,922 | 07c_points_bands_higher_lower.csv | row 1 (Turnover on downs) [Takeaway drives] | same value |
 | 1,426 | 07c_points_bands_higher_lower.csv | row 1 (Turnover on downs) [Comparison drives] | same value |
 | 24,055 | 07c_points_bands_higher_lower.csv | row 2 (Other) [Comparison drives] | same value |
@@ -502,72 +463,12 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 8: Within the same band, how do touchdown rates compare across the start groups?
 
-> Touchdown rates within each 10-yard band for drives starting after a takeaway (TA), a turnover on downs (TOD) or another way (O) are: (1-10) TA 71.6%, TOD 50%, O 75%; (11-20) TA 48.6%, TOD 43.5%, O 66.7%; (21-30) TA 48%, TOD 30.5%, O 43.1%; (31-40) TA 36.6%, TOD 21.4%, O 37.1%; (41-50) TA 32.4%, TOD 27.5%, O 29.7%; (51-60) TA 25.9%, TOD 25.5%, O 28.6%; (61-70) TA 18.3%, TOD 19.2%, O 24.6%; (71-80) TA 17.3%, TOD 17.4%, O 20.6%; (81-90) TA 18.5%, TOD 9.7%, O 17.1%; (91-99) TA 14.5%, TOD 14.5%, O 16% (2,922 TA, 1,426 TOD and 24,055 O drives; fewer than 30 drives in 1-10 for TOD (4) and O (16), and in 11-20 for TOD (23)).
+> Table also gives the touchdown rate for each start group in each 10-yard band (same drives as in sub-question 7).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
-| 10 | codebook.md | `field_band` [Label] (10-yard band) | same text |
-| 1 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 10 | codebook.md | `field_band` [Label] (10-yard band) | same text |
-| 71.6 | 08a_touchdown_by_start_and_band.csv | row 1 (1 to 10 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
-| 50 | 08a_touchdown_by_start_and_band.csv | row 2 (1 to 10 / Turnover on downs / Yes) [Touchdown rate (percent)] | same value |
-| 75 | 08a_touchdown_by_start_and_band.csv | row 3 (1 to 10 / Other / Yes) [Touchdown rate (percent)] | same value |
-| 11 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 20 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 48.6 | 08a_touchdown_by_start_and_band.csv | row 11 to 20 / Takeaway [Touchdown rate (percent)] = 48.56 | rounded to 1 decimal |
-| 43.5 | 08a_touchdown_by_start_and_band.csv | row 5 (11 to 20 / Turnover on downs / Yes) [Touchdown rate (percent)] | same value, rounded |
-| 66.7 | 08a_touchdown_by_start_and_band.csv | row 6 (11 to 20 / Other / No) [Touchdown rate (percent)] | same value, rounded |
-| 21 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 30 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 48 | 08a_touchdown_by_start_and_band.csv | row 7 (21 to 30 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
-| 30.5 | 08a_touchdown_by_start_and_band.csv | row 8 (21 to 30 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
-| 43.1 | 08a_touchdown_by_start_and_band.csv | row 9 (21 to 30 / Other / No) [Touchdown rate (percent)] | same value, rounded |
-| 31 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 40 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 36.6 | 08a_touchdown_by_start_and_band.csv | row 10 (31 to 40 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
-| 21.4 | 08a_touchdown_by_start_and_band.csv | row 11 (31 to 40 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
-| 37.1 | 08a_touchdown_by_start_and_band.csv | row 12 (31 to 40 / Other / No) [Touchdown rate (percent)] | same value, rounded |
-| 41 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 50 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 32.4 | 08a_touchdown_by_start_and_band.csv | row 13 (41 to 50 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
-| 27.5 | 08a_touchdown_by_start_and_band.csv | row 14 (41 to 50 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
-| 29.7 | 08a_touchdown_by_start_and_band.csv | row 15 (41 to 50 / Other / No) [Touchdown rate (percent)] | same value, rounded |
-| 51 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 60 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 25.9 | 08a_touchdown_by_start_and_band.csv | row 16 (51 to 60 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
-| 25.5 | 08a_touchdown_by_start_and_band.csv | row 17 (51 to 60 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
-| 28.6 | 08a_touchdown_by_start_and_band.csv | row 18 (51 to 60 / Other / No) [Touchdown rate (percent)] | same value, rounded |
-| 61 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 70 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 18.3 | 08a_touchdown_by_start_and_band.csv | row 19 (61 to 70 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
-| 19.2 | 08a_touchdown_by_start_and_band.csv | row 20 (61 to 70 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
-| 24.6 | 08a_touchdown_by_start_and_band.csv | row 21 (61 to 70 / Other / No) [Touchdown rate (percent)] | same value, rounded |
-| 71 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 80 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 17.3 | 08a_touchdown_by_start_and_band.csv | row 22 (71 to 80 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
-| 17.4 | 08a_touchdown_by_start_and_band.csv | row 23 (71 to 80 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
-| 20.6 | 08a_touchdown_by_start_and_band.csv | row 24 (71 to 80 / Other / No) [Touchdown rate (percent)] | same value, rounded |
-| 81 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 90 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 18.5 | 08a_touchdown_by_start_and_band.csv | row 25 (81 to 90 / Takeaway / No) [Touchdown rate (percent)] | same value |
-| 9.7 | 08a_touchdown_by_start_and_band.csv | row 26 (81 to 90 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
-| 17.1 | 08a_touchdown_by_start_and_band.csv | row 27 (81 to 90 / Other / No) [Touchdown rate (percent)] | same value, rounded |
-| 91 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 99 | codebook.md | line 21 (`field_band`) [Allowed values] | band label (same text) |
-| 14.5 | 08a_touchdown_by_start_and_band.csv | row 28 (91 to 99 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
-| 14.5 | 08a_touchdown_by_start_and_band.csv | row 28 (91 to 99 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
-| 16 | 08a_touchdown_by_start_and_band.csv | row 3 (1 to 10 / Other / Yes) [Drives] | same value |
-| 2,922 | 08c_touchdown_bands_higher_lower.csv | row 1 (Turnover on downs) [Takeaway drives] | same value |
-| 1,426 | 08c_touchdown_bands_higher_lower.csv | row 1 (Turnover on downs) [Comparison drives] | same value |
-| 24,055 | 08c_touchdown_bands_higher_lower.csv | row 2 (Other) [Comparison drives] | same value |
-| 30 | 07a_points_by_start_and_band.csv | header [Fewer than 30 drives] | same text |
-| 1 | 08a_touchdown_by_start_and_band.csv | row 1 (1 to 10 / Takeaway / No) [10-yard band of the starting position] | same value |
-| 10 | codebook.md | `field_band` [Label] (10-yard band) | same text |
-| 4 | 08a_touchdown_by_start_and_band.csv | row 2 (1 to 10 / Turnover on downs / Yes) [Drives] | same value |
-| 16 | 08a_touchdown_by_start_and_band.csv | row 3 (1 to 10 / Other / Yes) [Drives] | same value |
-| 11 | 08a_touchdown_by_start_and_band.csv | row 4 (11 to 20 / Takeaway / No) [10-yard band of the starting position] | same value |
-| 20 | 08a_touchdown_by_start_and_band.csv | row 4 (11 to 20 / Takeaway / No) [10-yard band of the starting position] | same value |
-| 23 | 08a_touchdown_by_start_and_band.csv | row 5 (11 to 20 / Turnover on downs / Yes) [Drives] | same value |
+| 10 | codebook.md | line 21 (`field_band`) [Label] | same text |
+| 7 | (label, not a data value) | sub-question number | label |
 
 > The takeaway touchdown rate is higher in 7 of 10 bands vs TOD, and in 3 of 10 vs Other.
 
@@ -642,43 +543,6 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 10: Is the same-band gap similar in every season?
 
-> Same-band gaps by season (touchdown rate gaps in percentage points): 2021: Points vs TOD gap is 0.073, points vs Other gap is 0.001, touchdown rate vs TOD is -0.43, touchdown rate vs Other is -2.48; 2022: points vs TOD gap is 0.740, points vs Other gap is -0.041, touchdown rate vs TOD is 9.06, touchdown rate vs Other is -0.68; 2023 (in the same order moving forward): 0.601, -0.616, 8.70, -9.13; 2024: 0.295, 0.101, 4.77, -0.19; 2025: 0.837, 0.008, 13.58, -0.30 (takeaway drives by season, 2021 to 2025: 598, 596, 620, 570, 538).
-
-| Number | Source file | Cell | How |
-|---|---|---|---|
-| 2021 | 10_same_band_gap_by_season.csv | [NFL season] = 2021 | same value |
-| 0.073 | 10_same_band_gap_by_season.csv | row 1 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
-| 0.001 | 10_same_band_gap_by_season.csv | row 6 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
-| -0.43 | 10_same_band_gap_by_season.csv | row 2021 / Touchdown / Turnover on downs [Same-band gap] = -0.433 | rounded to 2 decimals |
-| -2.48 | 10_same_band_gap_by_season.csv | row 16 (Drive ended in the offense's touchdown / Other / percentage points) [Same-band gap] | same value |
-| 2022 | 10_same_band_gap_by_season.csv | row 17 (Drive ended in the offense's touchdown / Other / percentage points) [NFL season] | same value |
-| 0.740 | 10_same_band_gap_by_season.csv | row 2 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
-| -0.041 | 10_same_band_gap_by_season.csv | row 7 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
-| 9.06 | 10_same_band_gap_by_season.csv | row 2022 / Touchdown / Turnover on downs [Same-band gap] = 9.064 | rounded to 2 decimals |
-| -0.68 | 10_same_band_gap_by_season.csv | row 17 (Drive ended in the offense's touchdown / Other / percentage points) [Same-band gap] | same value, rounded |
-| 2023 | 10_same_band_gap_by_season.csv | row 18 (Drive ended in the offense's touchdown / Other / percentage points) [NFL season] | same value |
-| 0.601 | 10_same_band_gap_by_season.csv | row 3 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
-| -0.616 | 10_same_band_gap_by_season.csv | row 8 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
-| 8.70 | 10_same_band_gap_by_season.csv | row 13 (Drive ended in the offense's touchdown / Turnover on downs / percentage points) [Same-band gap] | same value, rounded |
-| -9.13 | 10_same_band_gap_by_season.csv | row 18 (Drive ended in the offense's touchdown / Other / percentage points) [Same-band gap] | same value, rounded |
-| 2024 | 10_same_band_gap_by_season.csv | row 4 (Points the offense scored on the drive / Turnover on downs / points) [NFL season] | same value |
-| 0.295 | 10_same_band_gap_by_season.csv | row 4 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
-| 0.101 | 10_same_band_gap_by_season.csv | row 9 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
-| 4.77 | 10_same_band_gap_by_season.csv | row 14 (Drive ended in the offense's touchdown / Turnover on downs / percentage points) [Same-band gap] | same value, rounded |
-| -0.19 | 10_same_band_gap_by_season.csv | row 19 (Drive ended in the offense's touchdown / Other / percentage points) [Same-band gap] | same value, rounded |
-| 2025 | codebook.md | line 13 (`season`) [Allowed values] | same range |
-| 0.837 | 10_same_band_gap_by_season.csv | row 5 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
-| 0.008 | 10_same_band_gap_by_season.csv | row 10 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
-| 13.58 | 10_same_band_gap_by_season.csv | row 15 (Drive ended in the offense's touchdown / Turnover on downs / percentage points) [Same-band gap] | same value |
-| -0.30 | 10_same_band_gap_by_season.csv | row 2025 / Touchdown / Other [Same-band gap] = -0.304 | rounded to 2 decimals |
-| 2021 | 10_same_band_gap_by_season.csv | [NFL season] = 2021 | same value |
-| 2025 | codebook.md | line 13 (`season`) [Allowed values] | same range |
-| 598 | 10_same_band_gap_by_season.csv | row 1 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
-| 596 | 10_same_band_gap_by_season.csv | row 2 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
-| 620 | 10_same_band_gap_by_season.csv | row 3 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
-| 570 | 10_same_band_gap_by_season.csv | row 4 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
-| 538 | 10_same_band_gap_by_season.csv | row 5 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
-
 > The points gap ranges from 0.073 to 0.837 vs TOD, and from -0.616 to 0.101 vs Other.
 
 | Number | Source file | Cell | How |
@@ -690,24 +554,21 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 11: Does the answer change when special teams takeaways are left out?
 
-> Takeaway averages and same-band gaps (touchdown rate gaps in percentage points): including muffed-kick drives (2,922 takeaway drives): Mean points 2.948, Touchdown rate 31.72%, Points vs TOD 0.466, Points vs Other -0.102, touchdown rate vs TOD 6.74, touchdown rate vs Other -2.27; excluding muffed-kick drives (2,840 takeaway drives): Mean points 2.926, Touchdown rate 31.55%, Points vs TOD 0.480, Points vs Other -0.079, touchdown rate vs TOD 6.91, touchdown rate vs Other -1.85.
+> Table gives the takeaway averages and same-band gaps with and without the muffed-kick drives (2,922 and 2,840 takeaway drives).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 2,922 | 11_without_muffed_kicks.csv | row 1 (All takeaways / Points the offense scored on the drive / Turnover on downs) [Takeaway drives] | same value |
-| 2.948 | 11_without_muffed_kicks.csv | row 3 (All takeaways / Points the offense scored on the drive / Other) [Takeaway average] | same value |
-| 31.72 | 11_without_muffed_kicks.csv | row 7 (All takeaways / Drive ended in the offense's touchdown / Other) [Takeaway average] | same value, rounded |
-| 0.466 | 11_without_muffed_kicks.csv | row 1 (All takeaways / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
-| -0.102 | 11_without_muffed_kicks.csv | row 3 (All takeaways / Points the offense scored on the drive / Other) [Same-band gap] | same value |
-| 6.74 | 11_without_muffed_kicks.csv | row 5 (All takeaways / Drive ended in the offense's touchdown / Turnover on downs) [Same-band gap] | same value, rounded |
-| -2.27 | 11_without_muffed_kicks.csv | row 7 (All takeaways / Drive ended in the offense's touchdown / Other) [Same-band gap] | same value, rounded |
-| 2,840 | 11_without_muffed_kicks.csv | row 4 (Without muffed kicks / Points the offense scored on the drive / Other) [Takeaway drives] | same value |
-| 2.926 | 11_without_muffed_kicks.csv | row 4 (Without muffed kicks / Points the offense scored on the drive / Other) [Takeaway average] | same value |
-| 31.55 | 11_without_muffed_kicks.csv | row 8 (Without muffed kicks / Drive ended in the offense's touchdown / Other) [Takeaway average] | same value, rounded |
-| 0.480 | 11_without_muffed_kicks.csv | row 2 (Without muffed kicks / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
-| -0.079 | 11_without_muffed_kicks.csv | row 4 (Without muffed kicks / Points the offense scored on the drive / Other) [Same-band gap] | same value |
-| 6.91 | 11_without_muffed_kicks.csv | row 6 (Without muffed kicks / Drive ended in the offense's touchdown / Turnover on downs) [Same-band gap] | same value, rounded |
-| -1.85 | 11_without_muffed_kicks.csv | row 8 (Without muffed kicks / Drive ended in the offense's touchdown / Other) [Same-band gap] | same value, rounded |
+| 2,840 | 11_without_muffed_kicks.csv | row 2 (Without muffed kicks / Points the offense scored on the drive / Turnover on downs) [Takeaway drives] | same value |
+
+> Mean points per takeaway drive go from 2.948 to 2.926, and the touchdown rate from 31.72% to 31.55%.
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 2.948 | 11_without_muffed_kicks.csv | row 1 (All takeaways / Points the offense scored on the drive / Turnover on downs) [Takeaway average] | same value |
+| 2.926 | 11_without_muffed_kicks.csv | row 2 (Without muffed kicks / Points the offense scored on the drive / Turnover on downs) [Takeaway average] | same value |
+| 31.72 | 11_without_muffed_kicks.csv | row 5 (All takeaways / Drive ended in the offense's touchdown / Turnover on downs) [Takeaway average] | same value, rounded |
+| 31.55 | 11_without_muffed_kicks.csv | row 6 (Without muffed kicks / Drive ended in the offense's touchdown / Turnover on downs) [Takeaway average] | same value, rounded |
 
 > The points gap changed by only 0.014 vs TOD and 0.023 vs Other.
 
@@ -718,22 +579,13 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 12: Do drives with unusual starting situations change the answer?
 
-> Same-band gaps (touchdown rate gaps in percentage points): all drives, including score margins above 21 points and under 120 seconds left in the half or in overtime (2,922 takeaway drives): Points vs TOD 0.466, Points vs Other -0.102, touchdown rate vs TOD 6.74, touchdown rate vs Other -2.27; excluding unusual drives (2,450 takeaway drives): Points vs TOD 0.333, Points vs Other -0.131, touchdown rate vs TOD 4.18, touchdown rate vs Other -2.85.
+> Table also gives the same-band gaps without drives in unusual situations: score margins above 21 points, under 120 seconds left in the half or in overtime, or either one (2,450 takeaway drives remain when both are left out).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 21 | 12b_without_unusual_situations.csv | row 2 (Without: Margin above 21 points either way / Points the offense scored on the drive / Turnover on downs) [Drives included] | same value |
 | 120 | 12b_without_unusual_situations.csv | row 3 (Without: Under 120 seconds left in the half or overtime / Points the offense scored on the drive / Turnover on downs) [Drives included] | same value |
-| 2,922 | 12b_without_unusual_situations.csv | row 5 (All drives / Points the offense scored on the drive / Other) [Takeaway drives] | same value |
-| 0.466 | 12b_without_unusual_situations.csv | row 1 (All drives / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
-| -0.102 | 12b_without_unusual_situations.csv | row 5 (All drives / Points the offense scored on the drive / Other) [Same-band gap] | same value |
-| 6.74 | 12b_without_unusual_situations.csv | row 9 (All drives / Drive ended in the offense's touchdown / Turnover on downs) [Same-band gap] | same value, rounded |
-| -2.27 | 12b_without_unusual_situations.csv | row 13 (All drives / Drive ended in the offense's touchdown / Other) [Same-band gap] | same value, rounded |
-| 2,450 | 12b_without_unusual_situations.csv | row 8 (Without: Either one / Points the offense scored on the drive / Other) [Takeaway drives] | same value |
-| 0.333 | 12b_without_unusual_situations.csv | row 4 (Without: Either one / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
-| -0.131 | 12b_without_unusual_situations.csv | row 8 (Without: Either one / Points the offense scored on the drive / Other) [Same-band gap] | same value |
-| 4.18 | 12b_without_unusual_situations.csv | row 12 (Without: Either one / Drive ended in the offense's touchdown / Turnover on downs) [Same-band gap] | same value, rounded |
-| -2.85 | 12b_without_unusual_situations.csv | row 16 (Without: Either one / Drive ended in the offense's touchdown / Other) [Same-band gap] | same value, rounded |
+| 2,450 | 12b_without_unusual_situations.csv | row 4 (Without: Either one / Points the offense scored on the drive / Turnover on downs) [Takeaway drives] | same value |
 
 > The gap goes from 0.466 to 0.333 vs TOD, and from -0.102 to -0.131 vs Other.
 
@@ -933,19 +785,14 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 95 | model_points_estimates.csv | header [95% low] / [95% high] | same text |
 | 0 | model_score_estimates.csv | row home_offense [95% low] = -0.007658 and [95% high] = 0.01488: the range crosses 0 | reading of two cells |
 
-> The scoring model is right 4.2 percentage points more often than always guessing "no score" (Figure).
-
-| Number | Source file | Cell | How |
-|---|---|---|---|
-| 4.2 | model_score_fit.csv | row Classified correctly 65.36% minus row Correct by always guessing 61.21% = 4.15 | difference of two cells, rounded to 1 decimal |
-
-> The scoring model has an R-squared of 0.0791.
+> The scoring model has an R-squared of 0.0791 and is right 4.2 percentage points more often than always guessing "no score" (Figure).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 0.0791 | model_score_fit.csv | row 2 (R-squared / 0.0791) [Value] | same value |
+| 4.2 | model_score_fit.csv | row Classified correctly 65.36% minus row Correct by always guessing 61.21% = 4.15 | difference of two cells, rounded to 1 decimal |
 
-> With a cutoff of 0.5, it classified 18,565 of 28,403 drives correctly (65.36%), compared with 17,385 (61.21%) by always guessing "no score" (see the classification table, Table).
+> With a cutoff of 0.5, the scoring model classified 18,565 of 28,403 drives correctly (65.36%), compared with 17,385 (61.21%) by always guessing "no score" (see the classification table, Table).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -1037,17 +884,30 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Findings and recommendations
 
-> Compared with turnover-on-downs drives, there is still a small gap within the same bands, but this is mostly from the difference in the 4th quarter.
+> Compared with turnover-on-downs drives, there is still a small gap within the same bands (0.47 points), and it is larger in the 4th quarter than in the rest of the game.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
+| 0.47 | 09_overall_and_same_band_gap.csv | row Points / Turnover on downs [Same-band gap] = 0.466 | rounded to 2 decimals |
 | 4 | 09_check_a_score_and_clock.csv | row label 'Fourth quarter' [Drives included] | same value, written as a word in the source |
 
-> The models agree that starting field position is the dominant factor, and any takeaway effect is small (0.14 points) relative to the typical miss (2.76).
+> In the points model, takeaway drives score slightly more than Other drives (0.14 points), while in the same-band comparison they score slightly less (-0.10 points).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 0.14 | model_points_estimates.csv | row start_typetakeaway [Estimate] = 0.138777 | rounded to 2 decimals |
+| -0.10 | 09_overall_and_same_band_gap.csv | row Points / Other [Same-band gap] = -0.102 | rounded to 2 decimals |
+
+> The two differ in what they hold fixed: the models also hold the score margin, pregame spread and time left fixed, and use exact yards instead of 10-yard bands.
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 10 | codebook.md | line 21 (`field_band`) [Label] | same text |
+
+> Either way, the takeaway effect is small relative to the typical miss (2.76 points).
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
 | 2.76 | model_points_fit.csv | row 3 (Root mean squared error (points) / 2.761) [Value] | same value, rounded |
 
 > The play caller should call post-takeaway drives based on field position and game situation rather than an assumed boost in momentum, and could further inspect 4th-quarter drives after a turnover on downs.
@@ -1437,10 +1297,12 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 0.4578 | model_points_estimates.csv | row 10 (first_play_deep:after_takeaway / Deep first pass x started after a takeaway / ) [95% high] | same value |
 | 0.825 | model_points_estimates.csv | row 10 (first_play_deep:after_takeaway / Deep first pass x started after a takeaway / ) [p-value] | same value |
 
-> Fit. R-squared: 0.0710; Root mean squared error (points): 2.761; Drives used: 28,403; Drives left out for missing values: 0; Smallest prediction (points): -0.435; Largest prediction (points): 5.793; Mean actual points: 2.062; Standard deviation of actual points: 2.865
+> 7 L 15.6cm Fit. R-squared: 0.0710; Root mean squared error (points): 2.761; Drives used: 28,403; Drives left out for missing values: 0; Smallest prediction (points): -0.435; Largest prediction (points): 5.793; Mean actual points: 2.062; Standard deviation of actual points: 2.865
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
+| 7 | model_points_fit.csv | row 2 (R-squared / 0.0710) [Value] | proportion x 100 (percent) |
+| 15 | model_points_fit.csv | row 1 (Fitted equation / Predicted points = 4.5325 - 0.0410 x [Yards to the opponent's end zone at the start of the drive] + 0.0539 x [Pregame point spread from the offense's side] + 0.000409 x [Seconds left in the half at the start of the drive] - 0.0122 x [Offense's score minus defense's score at the start of the drive] + 0.1388 x [Started after a takeaway] - 0.2458 x [Started after a turnover on downs] + 0.0281 x [Offense is the home team] + 0.5514 x [First counted play was a pass thrown 20 or more air yards] - 0.0583 x [Deep first pass x started after a takeaway]) minus row 1 (Fitted equation / Predicted points = 4.5325 - 0.0410 x [Yards to the opponent's end zone at the start of the drive] + 0.0539 x [Pregame point spread from the offense's side] + 0.000409 x [Seconds left in the half at the start of the drive] - 0.0122 x [Offense's score minus defense's score at the start of the drive] + 0.1388 x [Started after a takeaway] - 0.2458 x [Started after a turnover on downs] + 0.0281 x [Offense is the home team] + 0.5514 x [First counted play was a pass thrown 20 or more air yards] - 0.0583 x [Deep first pass x started after a takeaway]) [Value] | difference of two cells |
 | 0.0710 | model_points_fit.csv | row 2 (R-squared / 0.0710) [Value] | same value |
 | 2.761 | model_points_fit.csv | row 3 (Root mean squared error (points) / 2.761) [Value] | same value |
 | 28,403 | model_points_estimates.csv | row 4 (half_seconds_left / Seconds left in the half at the start of the drive / ) [Drives] | same value |
@@ -1450,10 +1312,12 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 2.062 | model_points_fit.csv | row 8 (Mean actual points / 2.062) [Value] | same value |
 | 2.865 | model_points_fit.csv | row 9 (Standard deviation of actual points / 2.865) [Value] | same value |
 
-> Fitted equation. Predicted points = 4.5325 - 0.0410 x [Yards to the opponent's end zone at the start of the drive] + 0.0539 x [Pregame point spread from the offense's side] + 0.000409 x [Seconds left in the half at the start of the drive] - 0.0122 x [Offense's score minus defense's score at the start of the drive] + 0.1388 x [Started after a takeaway] - 0.2458 x [Started after a turnover on downs] + 0.0281 x [Offense is the home team] + 0.5514 x [First counted play was a pass thrown 20 or more air yards] - 0.0583 x [Deep first pass x started after a takeaway]
+> 7 L 15.6cm Fitted equation. Predicted points = 4.5325 - 0.0410 x [Yards to the opponent's end zone at the start of the drive] + 0.0539 x [Pregame point spread from the offense's side] + 0.000409 x [Seconds left in the half at the start of the drive] - 0.0122 x [Offense's score minus defense's score at the start of the drive] + 0.1388 x [Started after a takeaway] - 0.2458 x [Started after a turnover on downs] + 0.0281 x [Offense is the home team] + 0.5514 x [First counted play was a pass thrown 20 or more air yards] - 0.0583 x [Deep first pass x started after a takeaway]
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
+| 7 | model_points_fit.csv | row 2 (R-squared / 0.0710) [Value] | proportion x 100 (percent) |
+| 15 | model_points_fit.csv | row 1 (Fitted equation / Predicted points = 4.5325 - 0.0410 x [Yards to the opponent's end zone at the start of the drive] + 0.0539 x [Pregame point spread from the offense's side] + 0.000409 x [Seconds left in the half at the start of the drive] - 0.0122 x [Offense's score minus defense's score at the start of the drive] + 0.1388 x [Started after a takeaway] - 0.2458 x [Started after a turnover on downs] + 0.0281 x [Offense is the home team] + 0.5514 x [First counted play was a pass thrown 20 or more air yards] - 0.0583 x [Deep first pass x started after a takeaway]) minus row 1 (Fitted equation / Predicted points = 4.5325 - 0.0410 x [Yards to the opponent's end zone at the start of the drive] + 0.0539 x [Pregame point spread from the offense's side] + 0.000409 x [Seconds left in the half at the start of the drive] - 0.0122 x [Offense's score minus defense's score at the start of the drive] + 0.1388 x [Started after a takeaway] - 0.2458 x [Started after a turnover on downs] + 0.0281 x [Offense is the home team] + 0.5514 x [First counted play was a pass thrown 20 or more air yards] - 0.0583 x [Deep first pass x started after a takeaway]) [Value] | difference of two cells |
 | 4.5325 | model_points_fit.csv | row 1 (Fitted equation / Predicted points = 4.5325 - 0.0410 x [Yards to the opponent's end zone at the start of the drive] + 0.0539 x [Pregame point spread from the offense's side] + 0.000409 x [Seconds left in the half at the start of the drive] - 0.0122 x [Offense's score minus defense's score at the start of the drive] + 0.1388 x [Started after a takeaway] - 0.2458 x [Started after a turnover on downs] + 0.0281 x [Offense is the home team] + 0.5514 x [First counted play was a pass thrown 20 or more air yards] - 0.0583 x [Deep first pass x started after a takeaway]) [Value] | same value |
 | 0.0410 | model_points_fit.csv | row 1 (Fitted equation / Predicted points = 4.5325 - 0.0410 x [Yards to the opponent's end zone at the start of the drive] + 0.0539 x [Pregame point spread from the offense's side] + 0.000409 x [Seconds left in the half at the start of the drive] - 0.0122 x [Offense's score minus defense's score at the start of the drive] + 0.1388 x [Started after a takeaway] - 0.2458 x [Started after a turnover on downs] + 0.0281 x [Offense is the home team] + 0.5514 x [First counted play was a pass thrown 20 or more air yards] - 0.0583 x [Deep first pass x started after a takeaway]) [Value] | same value |
 | 0.0539 | model_points_fit.csv | row 1 (Fitted equation / Predicted points = 4.5325 - 0.0410 x [Yards to the opponent's end zone at the start of the drive] + 0.0539 x [Pregame point spread from the offense's side] + 0.000409 x [Seconds left in the half at the start of the drive] - 0.0122 x [Offense's score minus defense's score at the start of the drive] + 0.1388 x [Started after a takeaway] - 0.2458 x [Started after a turnover on downs] + 0.0281 x [Offense is the home team] + 0.5514 x [First counted play was a pass thrown 20 or more air yards] - 0.0583 x [Deep first pass x started after a takeaway]) [Value] | same value |
@@ -1555,10 +1419,12 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 1.488 | model_score_estimates.csv | row 8 (home_offense / Offense is the home team / Away offense) [95% high] | source cell x 100 (the table shows percentage points), rounded |
 | 0.530 | model_score_estimates.csv | row 8 (home_offense / Offense is the home team / Away offense) [p-value] | same value |
 
-> Fit. R-squared: 0.0791; Drives used: 28,403; Drives left out for missing values: 0; Smallest predicted probability: -0.0150; Largest predicted probability: 1.0854; Predictions below 0: 3 (0.01%); Predictions above 1: 17 (0.06%); Predictions below 0 or above 1: 20 (0.07%); Classified correctly (cutoff 0.5): 18565 of 28403 (65.36%); Correct by always guessing the more common category (no score): 17385 of 28403 (61.21%); Share of yes drives in the data: 0.387917; Average predicted probability: 0.387917
+> 7 L 15.6cm Fit. R-squared: 0.0791; Drives used: 28,403; Drives left out for missing values: 0; Smallest predicted probability: -0.0150; Largest predicted probability: 1.0854; Predictions below 0: 3 (0.01%); Predictions above 1: 17 (0.06%); Predictions below 0 or above 1: 20 (0.07%); Classified correctly (cutoff 0.5): 18565 of 28403 (65.36%); Correct by always guessing the more common category (no score): 17385 of 28403 (61.21%); Share of yes drives in the data: 0.387917; Average predicted probability: 0.387917
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
+| 7 | model_score_fit.csv | row 9 (Predictions below 0 or above 1 / 20 (0.07%)) [Value] | source cell x 100 (the table shows percentage points), rounded |
+| 15 | model_score_fit.csv | row 1 (Fitted equation / Predicted probability of a score = 0.88551 - 0.00782 x [Yards to the opponent's end zone at the start of the drive] + 0.00776 x [Pregame point spread from the offense's side] + 0.0000586 x [Seconds left in the half at the start of the drive] - 0.00059 x [Offense's score minus defense's score at the start of the drive] + 0.02403 x [Started after a takeaway] - 0.04588 x [Started after a turnover on downs] + 0.00361 x [Offense is the home team]) divided by row 1 (Fitted equation / Predicted probability of a score = 0.88551 - 0.00782 x [Yards to the opponent's end zone at the start of the drive] + 0.00776 x [Pregame point spread from the offense's side] + 0.0000586 x [Seconds left in the half at the start of the drive] - 0.00059 x [Offense's score minus defense's score at the start of the drive] + 0.02403 x [Started after a takeaway] - 0.04588 x [Started after a turnover on downs] + 0.00361 x [Offense is the home team]) [Value] | ratio of two cells x 100 |
 | 0.0791 | model_score_fit.csv | row 2 (R-squared / 0.0791) [Value] | same value |
 | 28,403 | model_score_estimates.csv | row 4 (half_seconds_left / Seconds left in the half at the start of the drive / ) [Drives] | same value |
 | 0 | model_score_fit.csv | row 4 (Drives left out for missing values / 0) [Value] | same value |
@@ -1584,10 +1450,12 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 0.387917 | model_score_fit.csv | row 12 (Share of yes drives in the data / 0.387917) [Value] | same value |
 | 0.387917 | model_score_fit.csv | row 12 (Share of yes drives in the data / 0.387917) [Value] | same value |
 
-> Fitted equation. Predicted probability of a score = 0.88551 - 0.00782 x [Yards to the opponent's end zone at the start of the drive] + 0.00776 x [Pregame point spread from the offense's side] + 0.0000586 x [Seconds left in the half at the start of the drive] - 0.00059 x [Offense's score minus defense's score at the start of the drive] + 0.02403 x [Started after a takeaway] - 0.04588 x [Started after a turnover on downs] + 0.00361 x [Offense is the home team]
+> 7 L 15.6cm Fitted equation. Predicted probability of a score = 0.88551 - 0.00782 x [Yards to the opponent's end zone at the start of the drive] + 0.00776 x [Pregame point spread from the offense's side] + 0.0000586 x [Seconds left in the half at the start of the drive] - 0.00059 x [Offense's score minus defense's score at the start of the drive] + 0.02403 x [Started after a takeaway] - 0.04588 x [Started after a turnover on downs] + 0.00361 x [Offense is the home team]
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
+| 7 | model_score_fit.csv | row 9 (Predictions below 0 or above 1 / 20 (0.07%)) [Value] | source cell x 100 (the table shows percentage points), rounded |
+| 15 | model_score_fit.csv | row 1 (Fitted equation / Predicted probability of a score = 0.88551 - 0.00782 x [Yards to the opponent's end zone at the start of the drive] + 0.00776 x [Pregame point spread from the offense's side] + 0.0000586 x [Seconds left in the half at the start of the drive] - 0.00059 x [Offense's score minus defense's score at the start of the drive] + 0.02403 x [Started after a takeaway] - 0.04588 x [Started after a turnover on downs] + 0.00361 x [Offense is the home team]) divided by row 1 (Fitted equation / Predicted probability of a score = 0.88551 - 0.00782 x [Yards to the opponent's end zone at the start of the drive] + 0.00776 x [Pregame point spread from the offense's side] + 0.0000586 x [Seconds left in the half at the start of the drive] - 0.00059 x [Offense's score minus defense's score at the start of the drive] + 0.02403 x [Started after a takeaway] - 0.04588 x [Started after a turnover on downs] + 0.00361 x [Offense is the home team]) [Value] | ratio of two cells x 100 |
 | 0.88551 | model_score_fit.csv | row 1 (Fitted equation / Predicted probability of a score = 0.88551 - 0.00782 x [Yards to the opponent's end zone at the start of the drive] + 0.00776 x [Pregame point spread from the offense's side] + 0.0000586 x [Seconds left in the half at the start of the drive] - 0.00059 x [Offense's score minus defense's score at the start of the drive] + 0.02403 x [Started after a takeaway] - 0.04588 x [Started after a turnover on downs] + 0.00361 x [Offense is the home team]) [Value] | same value |
 | 0.00782 | model_score_fit.csv | row 1 (Fitted equation / Predicted probability of a score = 0.88551 - 0.00782 x [Yards to the opponent's end zone at the start of the drive] + 0.00776 x [Pregame point spread from the offense's side] + 0.0000586 x [Seconds left in the half at the start of the drive] - 0.00059 x [Offense's score minus defense's score at the start of the drive] + 0.02403 x [Started after a takeaway] - 0.04588 x [Started after a turnover on downs] + 0.00361 x [Offense is the home team]) [Value] | same value |
 | 0.00776 | model_score_fit.csv | row 1 (Fitted equation / Predicted probability of a score = 0.88551 - 0.00782 x [Yards to the opponent's end zone at the start of the drive] + 0.00776 x [Pregame point spread from the offense's side] + 0.0000586 x [Seconds left in the half at the start of the drive] - 0.00059 x [Offense's score minus defense's score at the start of the drive] + 0.02403 x [Started after a takeaway] - 0.04588 x [Started after a turnover on downs] + 0.00361 x [Offense is the home team]) [Value] | same value |
@@ -1682,6 +1550,296 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 0.5258 | model_scenarios.csv | row 1 (1. Takeaway, standard call / Takeaway / No) [Predicted probability of a score] | same value |
 | 0.5258 | model_scenarios.csv | row 1 (1. Takeaway, standard call / Takeaway / No) [Predicted probability of a score] | same value |
 | 0.3063 | model_scenarios.csv | row 3 (3. Ordinary drive (after a kickoff) / Other / No) [Predicted probability of a score] | same value |
+
+### Table: bands
+
+> Mean points per drive and touchdown rate by 10-yard band and start group (TA = takeaway, TOD = turnover on downs, O = Other). * Fewer than 30 drives.
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 10 | codebook.md | line 21 (`field_band`) [Label] | same text |
+| 30 | 07a_points_by_start_and_band.csv | header [Fewer than 30 drives] | same value |
+
+> 1 to 10 | 141 | 4* | 16* | 5.624 | 4.250 | 5.750 | 71.6 | 50.0 | 75.0
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 1 | 07a_points_by_start_and_band.csv | row 1 (1 to 10 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 10 | 07a_points_by_start_and_band.csv | header [10-yard band of the starting position] | same value |
+| 141 | 07a_points_by_start_and_band.csv | row 1 (1 to 10 / Takeaway / No) [Drives] | same value |
+| 4 | 07a_points_by_start_and_band.csv | row 2 (1 to 10 / Turnover on downs / Yes) [Drives] | same value |
+| 16 | 07a_points_by_start_and_band.csv | row 3 (1 to 10 / Other / Yes) [Drives] | same value |
+| 5.624 | 07a_points_by_start_and_band.csv | row 1 (1 to 10 / Takeaway / No) [Mean points] | same value |
+| 4.250 | 07a_points_by_start_and_band.csv | row 2 (1 to 10 / Turnover on downs / Yes) [Mean points] | same value |
+| 5.750 | 07a_points_by_start_and_band.csv | row 3 (1 to 10 / Other / Yes) [Mean points] | same value |
+| 71.6 | 08a_touchdown_by_start_and_band.csv | row 1 (1 to 10 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
+| 50.0 | 07a_points_by_start_and_band.csv | row 13 (41 to 50 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 75.0 | 08a_touchdown_by_start_and_band.csv | row 3 (1 to 10 / Other / Yes) [Touchdown rate (percent)] | same value |
+
+> 11 to 20 | 243 | 23* | 30 | 4.519 | 4.696 | 5.300 | 48.6 | 43.5 | 66.7
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 11 | 07a_points_by_start_and_band.csv | row 4 (11 to 20 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 20 | 07a_points_by_start_and_band.csv | row 4 (11 to 20 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 243 | 07a_points_by_start_and_band.csv | row 4 (11 to 20 / Takeaway / No) [Drives] | same value |
+| 23 | 07a_points_by_start_and_band.csv | row 5 (11 to 20 / Turnover on downs / Yes) [Drives] | same value |
+| 30 | 07a_points_by_start_and_band.csv | header [Fewer than 30 drives] | same value |
+| 4.519 | 07a_points_by_start_and_band.csv | row 4 (11 to 20 / Takeaway / No) [Mean points] | same value |
+| 4.696 | 07a_points_by_start_and_band.csv | row 5 (11 to 20 / Turnover on downs / Yes) [Mean points] | same value |
+| 5.300 | 07a_points_by_start_and_band.csv | row 6 (11 to 20 / Other / No) [Mean points] | same value |
+| 48.6 | 08a_touchdown_by_start_and_band.csv | row 4 (11 to 20 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
+| 43.5 | 08a_touchdown_by_start_and_band.csv | row 5 (11 to 20 / Turnover on downs / Yes) [Touchdown rate (percent)] | same value, rounded |
+| 66.7 | 08a_touchdown_by_start_and_band.csv | row 6 (11 to 20 / Other / No) [Touchdown rate (percent)] | same value, rounded |
+
+> 21 to 30 | 354 | 59 | 58 | 4.497 | 3.305 | 4.207 | 48.0 | 30.5 | 43.1
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 21 | 07a_points_by_start_and_band.csv | row 7 (21 to 30 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 30 | 07a_points_by_start_and_band.csv | header [Fewer than 30 drives] | same value |
+| 354 | 07a_points_by_start_and_band.csv | row 7 (21 to 30 / Takeaway / No) [Drives] | same value |
+| 59 | 07a_points_by_start_and_band.csv | row 8 (21 to 30 / Turnover on downs / No) [Drives] | same value |
+| 58 | 07a_points_by_start_and_band.csv | row 9 (21 to 30 / Other / No) [Drives] | same value |
+| 4.497 | 07a_points_by_start_and_band.csv | row 7 (21 to 30 / Takeaway / No) [Mean points] | same value |
+| 3.305 | 07a_points_by_start_and_band.csv | row 8 (21 to 30 / Turnover on downs / No) [Mean points] | same value |
+| 4.207 | 07a_points_by_start_and_band.csv | row 9 (21 to 30 / Other / No) [Mean points] | same value |
+| 48.0 | 08a_touchdown_by_start_and_band.csv | row 7 (21 to 30 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
+| 30.5 | 08a_touchdown_by_start_and_band.csv | row 8 (21 to 30 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
+| 43.1 | 08a_touchdown_by_start_and_band.csv | row 9 (21 to 30 / Other / No) [Touchdown rate (percent)] | same value, rounded |
+
+> 31 to 40 | 391 | 140 | 167 | 3.547 | 2.543 | 3.725 | 36.6 | 21.4 | 37.1
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 31 | 07a_points_by_start_and_band.csv | row 10 (31 to 40 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 40 | 07a_points_by_start_and_band.csv | row 10 (31 to 40 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 391 | 07a_points_by_start_and_band.csv | row 10 (31 to 40 / Takeaway / No) [Drives] | same value |
+| 140 | 07a_points_by_start_and_band.csv | row 11 (31 to 40 / Turnover on downs / No) [Drives] | same value |
+| 167 | 07a_points_by_start_and_band.csv | row 12 (31 to 40 / Other / No) [Drives] | same value |
+| 3.547 | 07a_points_by_start_and_band.csv | row 10 (31 to 40 / Takeaway / No) [Mean points] | same value |
+| 2.543 | 07a_points_by_start_and_band.csv | row 11 (31 to 40 / Turnover on downs / No) [Mean points] | same value |
+| 3.725 | 07a_points_by_start_and_band.csv | row 12 (31 to 40 / Other / No) [Mean points] | same value |
+| 36.6 | 08a_touchdown_by_start_and_band.csv | row 10 (31 to 40 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
+| 21.4 | 08a_touchdown_by_start_and_band.csv | row 11 (31 to 40 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
+| 37.1 | 08a_touchdown_by_start_and_band.csv | row 12 (31 to 40 / Other / No) [Touchdown rate (percent)] | same value, rounded |
+
+> 41 to 50 | 352 | 178 | 585 | 3.082 | 2.652 | 2.762 | 32.4 | 27.5 | 29.7
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 41 | 07a_points_by_start_and_band.csv | row 13 (41 to 50 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 50 | 07a_points_by_start_and_band.csv | row 13 (41 to 50 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 352 | 07a_points_by_start_and_band.csv | row 13 (41 to 50 / Takeaway / No) [Drives] | same value |
+| 178 | 07a_points_by_start_and_band.csv | row 14 (41 to 50 / Turnover on downs / No) [Drives] | same value |
+| 585 | 07a_points_by_start_and_band.csv | row 15 (41 to 50 / Other / No) [Drives] | same value |
+| 3.082 | 07a_points_by_start_and_band.csv | row 13 (41 to 50 / Takeaway / No) [Mean points] | same value |
+| 2.652 | 07a_points_by_start_and_band.csv | row 14 (41 to 50 / Turnover on downs / No) [Mean points] | same value |
+| 2.762 | 07a_points_by_start_and_band.csv | row 15 (41 to 50 / Other / No) [Mean points] | same value |
+| 32.4 | 08a_touchdown_by_start_and_band.csv | row 13 (41 to 50 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
+| 27.5 | 08a_touchdown_by_start_and_band.csv | row 14 (41 to 50 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
+| 29.7 | 08a_touchdown_by_start_and_band.csv | row 15 (41 to 50 / Other / No) [Touchdown rate (percent)] | same value, rounded |
+
+> 51 to 60 | 355 | 263 | 1,572 | 2.532 | 2.300 | 2.590 | 25.9 | 25.5 | 28.6
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 51 | 07a_points_by_start_and_band.csv | row 16 (51 to 60 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 60 | 07a_points_by_start_and_band.csv | row 16 (51 to 60 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 355 | 07a_points_by_start_and_band.csv | row 16 (51 to 60 / Takeaway / No) [Drives] | same value |
+| 263 | 07a_points_by_start_and_band.csv | row 17 (51 to 60 / Turnover on downs / No) [Drives] | same value |
+| 1,572 | 07a_points_by_start_and_band.csv | row 18 (51 to 60 / Other / No) [Drives] | same value |
+| 2.532 | 07a_points_by_start_and_band.csv | row 16 (51 to 60 / Takeaway / No) [Mean points] | same value |
+| 2.300 | 07a_points_by_start_and_band.csv | row 17 (51 to 60 / Turnover on downs / No) [Mean points] | same value |
+| 2.590 | 07a_points_by_start_and_band.csv | row 18 (51 to 60 / Other / No) [Mean points] | same value |
+| 25.9 | 08a_touchdown_by_start_and_band.csv | row 16 (51 to 60 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
+| 25.5 | 08a_touchdown_by_start_and_band.csv | row 17 (51 to 60 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
+| 28.6 | 08a_touchdown_by_start_and_band.csv | row 18 (51 to 60 / Other / No) [Touchdown rate (percent)] | same value, rounded |
+
+> 61 to 70 | 317 | 260 | 5,721 | 1.864 | 1.758 | 2.198 | 18.3 | 19.2 | 24.6
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 61 | 07a_points_by_start_and_band.csv | row 19 (61 to 70 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 70 | 07a_points_by_start_and_band.csv | row 19 (61 to 70 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 317 | 07a_points_by_start_and_band.csv | row 19 (61 to 70 / Takeaway / No) [Drives] | same value |
+| 260 | 07a_points_by_start_and_band.csv | row 20 (61 to 70 / Turnover on downs / No) [Drives] | same value |
+| 5,721 | 07a_points_by_start_and_band.csv | row 21 (61 to 70 / Other / No) [Drives] | same value |
+| 1.864 | 07a_points_by_start_and_band.csv | row 19 (61 to 70 / Takeaway / No) [Mean points] | same value |
+| 1.758 | 07a_points_by_start_and_band.csv | row 20 (61 to 70 / Turnover on downs / No) [Mean points] | same value |
+| 2.198 | 07a_points_by_start_and_band.csv | row 21 (61 to 70 / Other / No) [Mean points] | same value |
+| 18.3 | 08a_touchdown_by_start_and_band.csv | row 19 (61 to 70 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
+| 19.2 | 08a_touchdown_by_start_and_band.csv | row 20 (61 to 70 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
+| 24.6 | 08a_touchdown_by_start_and_band.csv | row 21 (61 to 70 / Other / No) [Touchdown rate (percent)] | same value, rounded |
+
+> 71 to 80 | 404 | 155 | 10,992 | 1.569 | 1.600 | 1.869 | 17.3 | 17.4 | 20.6
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 71 | 07a_points_by_start_and_band.csv | row 22 (71 to 80 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 80 | 07a_points_by_start_and_band.csv | row 22 (71 to 80 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 404 | 07a_points_by_start_and_band.csv | row 22 (71 to 80 / Takeaway / No) [Drives] | same value |
+| 155 | 07a_points_by_start_and_band.csv | row 23 (71 to 80 / Turnover on downs / No) [Drives] | same value |
+| 10,992 | 07a_points_by_start_and_band.csv | row 24 (71 to 80 / Other / No) [Drives] | same value |
+| 1.569 | 07a_points_by_start_and_band.csv | row 22 (71 to 80 / Takeaway / No) [Mean points] | same value |
+| 1.600 | 07a_points_by_start_and_band.csv | row 23 (71 to 80 / Turnover on downs / No) [Mean points] | same value |
+| 1.869 | 07a_points_by_start_and_band.csv | row 24 (71 to 80 / Other / No) [Mean points] | same value |
+| 17.3 | 08a_touchdown_by_start_and_band.csv | row 22 (71 to 80 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
+| 17.4 | 08a_touchdown_by_start_and_band.csv | row 23 (71 to 80 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
+| 20.6 | 08a_touchdown_by_start_and_band.csv | row 24 (71 to 80 / Other / No) [Touchdown rate (percent)] | same value, rounded |
+
+> 81 to 90 | 200 | 124 | 3,440 | 1.580 | 0.863 | 1.507 | 18.5 | 9.7 | 17.1
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 81 | 07a_points_by_start_and_band.csv | row 25 (81 to 90 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 90 | 07a_points_by_start_and_band.csv | row 25 (81 to 90 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 200 | 07a_points_by_start_and_band.csv | row 25 (81 to 90 / Takeaway / No) [Drives] | same value |
+| 124 | 07a_points_by_start_and_band.csv | row 26 (81 to 90 / Turnover on downs / No) [Drives] | same value |
+| 3,440 | 07a_points_by_start_and_band.csv | row 27 (81 to 90 / Other / No) [Drives] | same value |
+| 1.580 | 07a_points_by_start_and_band.csv | row 25 (81 to 90 / Takeaway / No) [Mean points] | same value |
+| 0.863 | 07a_points_by_start_and_band.csv | row 26 (81 to 90 / Turnover on downs / No) [Mean points] | same value |
+| 1.507 | 07a_points_by_start_and_band.csv | row 27 (81 to 90 / Other / No) [Mean points] | same value |
+| 18.5 | 08a_touchdown_by_start_and_band.csv | row 25 (81 to 90 / Takeaway / No) [Touchdown rate (percent)] | same value |
+| 9.7 | 08a_touchdown_by_start_and_band.csv | row 26 (81 to 90 / Turnover on downs / No) [Touchdown rate (percent)] | same value, rounded |
+| 17.1 | 08a_touchdown_by_start_and_band.csv | row 27 (81 to 90 / Other / No) [Touchdown rate (percent)] | same value, rounded |
+
+> 91 to 99 | 165 | 220 | 1,474 | 1.327 | 1.341 | 1.347 | 14.5 | 14.5 | 16.0
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 91 | 07a_points_by_start_and_band.csv | row 28 (91 to 99 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 99 | 07a_points_by_start_and_band.csv | row 28 (91 to 99 / Takeaway / No) [10-yard band of the starting position] | same value |
+| 165 | 07a_points_by_start_and_band.csv | row 28 (91 to 99 / Takeaway / No) [Drives] | same value |
+| 220 | 07a_points_by_start_and_band.csv | row 29 (91 to 99 / Turnover on downs / No) [Drives] | same value |
+| 1,474 | 07a_points_by_start_and_band.csv | row 30 (91 to 99 / Other / No) [Drives] | same value |
+| 1.327 | 07a_points_by_start_and_band.csv | row 28 (91 to 99 / Takeaway / No) [Mean points] | same value |
+| 1.341 | 07a_points_by_start_and_band.csv | row 29 (91 to 99 / Turnover on downs / No) [Mean points] | same value |
+| 1.347 | 07a_points_by_start_and_band.csv | row 30 (91 to 99 / Other / No) [Mean points] | same value |
+| 14.5 | 08a_touchdown_by_start_and_band.csv | row 28 (91 to 99 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
+| 14.5 | 08a_touchdown_by_start_and_band.csv | row 28 (91 to 99 / Takeaway / No) [Touchdown rate (percent)] | same value, rounded |
+| 16.0 | 07a_points_by_start_and_band.csv | row 3 (1 to 10 / Other / Yes) [Drives] | same value |
+
+### Table: seasons
+
+> Same-band gaps by season: takeaway drives minus turnover-on-downs (TOD) or Other drives in the same 10-yard band.
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 10 | codebook.md | line 21 (`field_band`) [Label] | same text |
+
+> 2021 | 598 | 0.073 | 0.001 | -0.43 | -2.48
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 2021 | 10_same_band_gap_by_season.csv | row 1 (Points the offense scored on the drive / Turnover on downs / points) [NFL season] | same value |
+| 598 | 10_same_band_gap_by_season.csv | row 1 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
+| 0.073 | 10_same_band_gap_by_season.csv | row 1 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
+| 0.001 | 10_same_band_gap_by_season.csv | row 6 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
+| -0.43 | 10_same_band_gap_by_season.csv | row 11 (Drive ended in the offense's touchdown / Turnover on downs / percentage points) [Same-band gap] | same value, rounded |
+| -2.48 | 10_same_band_gap_by_season.csv | row 16 (Drive ended in the offense's touchdown / Other / percentage points) [Same-band gap] | same value |
+
+> 2022 | 596 | 0.740 | -0.041 | 9.06 | -0.68
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 2022 | 10_same_band_gap_by_season.csv | row 2 (Points the offense scored on the drive / Turnover on downs / points) [NFL season] | same value |
+| 596 | 10_same_band_gap_by_season.csv | row 2 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
+| 0.740 | 10_same_band_gap_by_season.csv | row 2 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
+| -0.041 | 10_same_band_gap_by_season.csv | row 7 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
+| 9.06 | 10_same_band_gap_by_season.csv | row 12 (Drive ended in the offense's touchdown / Turnover on downs / percentage points) [Same-band gap] | same value, rounded |
+| -0.68 | 10_same_band_gap_by_season.csv | row 17 (Drive ended in the offense's touchdown / Other / percentage points) [Same-band gap] | same value, rounded |
+
+> 2023 | 620 | 0.601 | -0.616 | 8.70 | -9.13
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 2023 | 10_same_band_gap_by_season.csv | row 3 (Points the offense scored on the drive / Turnover on downs / points) [NFL season] | same value |
+| 620 | 10_same_band_gap_by_season.csv | row 3 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
+| 0.601 | 10_same_band_gap_by_season.csv | row 3 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
+| -0.616 | 10_same_band_gap_by_season.csv | row 8 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
+| 8.70 | 10_same_band_gap_by_season.csv | row 13 (Drive ended in the offense's touchdown / Turnover on downs / percentage points) [Same-band gap] | same value, rounded |
+| -9.13 | 10_same_band_gap_by_season.csv | row 18 (Drive ended in the offense's touchdown / Other / percentage points) [Same-band gap] | same value, rounded |
+
+> 2024 | 570 | 0.295 | 0.101 | 4.77 | -0.19
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 2024 | 10_same_band_gap_by_season.csv | row 4 (Points the offense scored on the drive / Turnover on downs / points) [NFL season] | same value |
+| 570 | 10_same_band_gap_by_season.csv | row 4 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
+| 0.295 | 10_same_band_gap_by_season.csv | row 4 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
+| 0.101 | 10_same_band_gap_by_season.csv | row 9 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
+| 4.77 | 10_same_band_gap_by_season.csv | row 14 (Drive ended in the offense's touchdown / Turnover on downs / percentage points) [Same-band gap] | same value, rounded |
+| -0.19 | 10_same_band_gap_by_season.csv | row 19 (Drive ended in the offense's touchdown / Other / percentage points) [Same-band gap] | same value, rounded |
+
+> 2025 | 538 | 0.837 | 0.008 | 13.58 | -0.30
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 2025 | 10_same_band_gap_by_season.csv | row 5 (Points the offense scored on the drive / Turnover on downs / points) [NFL season] | same value |
+| 538 | 10_same_band_gap_by_season.csv | row 5 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
+| 0.837 | 10_same_band_gap_by_season.csv | row 5 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
+| 0.008 | 10_same_band_gap_by_season.csv | row 10 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
+| 13.58 | 10_same_band_gap_by_season.csv | row 15 (Drive ended in the offense's touchdown / Turnover on downs / percentage points) [Same-band gap] | same value |
+| -0.30 | 10_same_band_gap_by_season.csv | row 20 (Drive ended in the offense's touchdown / Other / percentage points) [Same-band gap] | same value, rounded |
+
+### Table: checks
+
+> All drives | 2,922 | 0.466 | -0.102 | 6.74 | -2.27
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 2,922 | 12b_without_unusual_situations.csv | row 1 (All drives / Points the offense scored on the drive / Turnover on downs) [Takeaway drives] | same value |
+| 0.466 | 12b_without_unusual_situations.csv | row 1 (All drives / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
+| -0.102 | 12b_without_unusual_situations.csv | row 5 (All drives / Points the offense scored on the drive / Other) [Same-band gap] | same value |
+| 6.74 | 12b_without_unusual_situations.csv | row 9 (All drives / Drive ended in the offense's touchdown / Turnover on downs) [Same-band gap] | same value, rounded |
+| -2.27 | 12b_without_unusual_situations.csv | row 13 (All drives / Drive ended in the offense's touchdown / Other) [Same-band gap] | same value, rounded |
+
+> Without muffed kicks (sub-question 11) | 2,840 | 0.480 | -0.079 | 6.91 | -1.85
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 11 | (label, not a data value) | sub-question number | label |
+| 2,840 | 11_without_muffed_kicks.csv | row 2 (Without muffed kicks / Points the offense scored on the drive / Turnover on downs) [Takeaway drives] | same value |
+| 0.480 | 11_without_muffed_kicks.csv | row 2 (Without muffed kicks / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
+| -0.079 | 11_without_muffed_kicks.csv | row 4 (Without muffed kicks / Points the offense scored on the drive / Other) [Same-band gap] | same value |
+| 6.91 | 11_without_muffed_kicks.csv | row 6 (Without muffed kicks / Drive ended in the offense's touchdown / Turnover on downs) [Same-band gap] | same value, rounded |
+| -1.85 | 11_without_muffed_kicks.csv | row 8 (Without muffed kicks / Drive ended in the offense's touchdown / Other) [Same-band gap] | same value, rounded |
+
+> Without: Margin above 21 points either way (sub-question 12) | 2,749 | 0.427 | -0.100 | 6.04 | -2.38
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 21 | 12b_without_unusual_situations.csv | row 2 (Without: Margin above 21 points either way / Points the offense scored on the drive / Turnover on downs) [Drives included] | same value |
+| 12 | (label, not a data value) | sub-question number | label |
+| 2,749 | 12b_without_unusual_situations.csv | row 2 (Without: Margin above 21 points either way / Points the offense scored on the drive / Turnover on downs) [Takeaway drives] | same value |
+| 0.427 | 12b_without_unusual_situations.csv | row 2 (Without: Margin above 21 points either way / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
+| -0.100 | 12b_without_unusual_situations.csv | row 6 (Without: Margin above 21 points either way / Points the offense scored on the drive / Other) [Same-band gap] | same value |
+| 6.04 | 12b_without_unusual_situations.csv | row 10 (Without: Margin above 21 points either way / Drive ended in the offense's touchdown / Turnover on downs) [Same-band gap] | same value, rounded |
+| -2.38 | 12b_without_unusual_situations.csv | row 14 (Without: Margin above 21 points either way / Drive ended in the offense's touchdown / Other) [Same-band gap] | same value, rounded |
+
+> Without: Under 120 seconds left in the half or overtime (sub-question 12) | 2,609 | 0.382 | -0.132 | 5.13 | -2.77
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 120 | 12b_without_unusual_situations.csv | row 3 (Without: Under 120 seconds left in the half or overtime / Points the offense scored on the drive / Turnover on downs) [Drives included] | same value |
+| 12 | (label, not a data value) | sub-question number | label |
+| 2,609 | 12b_without_unusual_situations.csv | row 3 (Without: Under 120 seconds left in the half or overtime / Points the offense scored on the drive / Turnover on downs) [Takeaway drives] | same value |
+| 0.382 | 12b_without_unusual_situations.csv | row 3 (Without: Under 120 seconds left in the half or overtime / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
+| -0.132 | 12b_without_unusual_situations.csv | row 7 (Without: Under 120 seconds left in the half or overtime / Points the offense scored on the drive / Other) [Same-band gap] | same value |
+| 5.13 | 12b_without_unusual_situations.csv | row 11 (Without: Under 120 seconds left in the half or overtime / Drive ended in the offense's touchdown / Turnover on downs) [Same-band gap] | same value, rounded |
+| -2.77 | 12b_without_unusual_situations.csv | row 15 (Without: Under 120 seconds left in the half or overtime / Drive ended in the offense's touchdown / Other) [Same-band gap] | same value, rounded |
+
+> Without: Either one (sub-question 12) | 2,450 | 0.333 | -0.131 | 4.18 | -2.85
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 12 | (label, not a data value) | sub-question number | label |
+| 2,450 | 12b_without_unusual_situations.csv | row 4 (Without: Either one / Points the offense scored on the drive / Turnover on downs) [Takeaway drives] | same value |
+| 0.333 | 12b_without_unusual_situations.csv | row 4 (Without: Either one / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
+| -0.131 | 12b_without_unusual_situations.csv | row 8 (Without: Either one / Points the offense scored on the drive / Other) [Same-band gap] | same value |
+| 4.18 | 12b_without_unusual_situations.csv | row 12 (Without: Either one / Drive ended in the offense's touchdown / Turnover on downs) [Same-band gap] | same value, rounded |
+| -2.85 | 12b_without_unusual_situations.csv | row 16 (Without: Either one / Drive ended in the offense's touchdown / Other) [Same-band gap] | same value, rounded |
 
 ### Appendix: codebook
 

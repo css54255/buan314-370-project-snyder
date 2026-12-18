@@ -8,7 +8,7 @@ Interactive report: [GitHub Pages address, to be added after Part 11]
 
 ## Executive summary
 
-An NFL play caller wants to know if drives after a takeaway produce more points because of factors beyond field position. Across 28,403 regular-season drives from 2021 to 2025, drives following a takeaway averaged 2.95 points scored per drive compared with 1.96 points per drive for Other drives. Drives following a takeaway started at a median of 50 yards from the end zone, which is 25 yards shorter than the 75-yard median for Other drives. As drives start farther from the end zone, scoring falls. After comparing drives within the same 10-yard band, the gap between takeaway drives and Other drives falls to -0.10 points, and the remaining advantage over drives after a turnover on downs largely comes from the 4th quarter. Two linear models built on information known at the first snap explain only 7-8% of the variation from drive to drive. I recommend that the play caller call post-takeaway drives in accordance with field position and game situation rather than taking more risks because of an assumed gain in momentum.
+An NFL play caller wants to know if drives after a takeaway produce more points because of factors beyond field position. Across 28,403 regular-season drives from 2021 to 2025, drives following a takeaway averaged 2.95 points scored per drive compared with 1.96 points per drive for Other drives. Drives following a takeaway started at a median of 50 yards from the end zone, which is 25 yards shorter than the 75-yard median for Other drives. As drives start farther from the end zone, scoring falls. After comparing drives within the same 10-yard band, the gap between takeaway drives and Other drives falls to -0.10 points, and the remaining advantage over drives after a turnover on downs is larger in the 4th quarter (0.36 points) than in the rest of the game (0.05 points). Two linear models built on information known at the first snap capture how starting field position lowers expected points (0.041 fewer points for each extra yard), but explain only 7-8% of the variation from drive to drive. I recommend that the play caller call post-takeaway drives in accordance with field position and game situation rather than taking more risks because of an assumed gain in momentum.
 
 ## 1. Business problem
 
@@ -32,7 +32,7 @@ The data are nflverse's public play-by-play files from the 2021 to 2025 NFL regu
 ## 3. Preparing the data
 
 
-Four decisions had the biggest impact on the data. Postseason data (11,351 plays) were removed because the questions are based on the regular season, and with higher stakes in the postseason, situational nuance is factored in more heavily with the season on the line. Drives in which the offense did not run a play, along with drives where the offense only knelt to run out the clock (228 and 939 drives, respectively), were removed because there was not an attempt to score on these drives. Takeaways included turnovers caused by special teams, because these takeaways give the offense the ball unexpectedly just as takeaways by the defense do. These cleaning decisions took the data from 247,284 plays to 28,403 drives. Every cleaning step, with the rows before and after it, is listed in Appendix B.
+Four decisions had the biggest impact on the data. Postseason data (11,351 plays) were removed because the questions are based on the regular season, and with higher stakes in the postseason, situational nuance is factored in more heavily with the season on the line. Drives in which the offense did not run a play, along with drives where the offense only knelt to run out the clock (228 and 939 drives, respectively), were removed because there was not an attempt to score on these drives. Takeaways included turnovers caused by special teams, because these takeaways give the offense the ball unexpectedly just as takeaways by the defense do. This did not change the row count; it placed the 82 muffed-kick drives in the takeaway group. These cleaning decisions took the data from 247,284 plays to 28,403 drives. Every cleaning step, with the rows before and after it, is listed in Appendix B.
 
 ## 4. Exploratory analysis
 
@@ -70,13 +70,13 @@ The mean points per drive for each starting band (in parentheses, yards to the o
 
 ### Sub-question 7: Within the same band, how do points per drive compare across the start groups?
 
-The mean points per drive for takeaway (TA), turnover on downs (TOD) and Other (O) drives in each 10-yard band are: (1-10) TA 5.624, TOD 4.250, O 5.750; (11-20) TA 4.519, TOD 4.696, O 5.300; (21-30) TA 4.497, TOD 3.305, O 4.207; (31-40) TA 3.547, TOD 2.543, O 3.725; (41-50) TA 3.082, TOD 2.652, O 2.762; (51-60) TA 2.532, TOD 2.300, O 2.590; (61-70) TA 1.864, TOD 1.758, O 2.198; (71-80) TA 1.569, TOD 1.600, O 1.869; (81-90) TA 1.580, TOD 0.863, O 1.507; (91-99) TA 1.327, TOD 1.341, O 1.347 (2,922 TA, 1,426 TOD and 24,055 O drives; fewer than 30 drives in 1-10 for TOD (4) and O (16), and in 11-20 for TOD (23)). Takeaway drives score more in 7 of the 10 bands vs TOD, and in only 3 of 10 vs Other (Figure 3).
+The band table gives the mean points per drive for takeaway (TA), turnover on downs (TOD) and Other (O) drives in each 10-yard band (2,922 TA, 1,426 TOD and 24,055 O drives; fewer than 30 drives in 1-10 for TOD (4) and O (16), and in 11-20 for TOD (23)). Takeaway drives score more in 7 of the 10 bands vs TOD, and in only 3 of 10 vs Other (Figure 3).
 
 [FIGURE: output/figures/fig07_points_by_band_and_start.png | Title: "Within the same 10-yard band, drives after a takeaway average more points in 7 of 10 bands compared with turnover on downs drives, but in only 3 of 10 compared with other drives"]
 
 ### Sub-question 8: Within the same band, how do touchdown rates compare across the start groups?
 
-Touchdown rates within each 10-yard band for drives starting after a takeaway (TA), a turnover on downs (TOD) or another way (O) are: (1-10) TA 71.6%, TOD 50%, O 75%; (11-20) TA 48.6%, TOD 43.5%, O 66.7%; (21-30) TA 48%, TOD 30.5%, O 43.1%; (31-40) TA 36.6%, TOD 21.4%, O 37.1%; (41-50) TA 32.4%, TOD 27.5%, O 29.7%; (51-60) TA 25.9%, TOD 25.5%, O 28.6%; (61-70) TA 18.3%, TOD 19.2%, O 24.6%; (71-80) TA 17.3%, TOD 17.4%, O 20.6%; (81-90) TA 18.5%, TOD 9.7%, O 17.1%; (91-99) TA 14.5%, TOD 14.5%, O 16% (2,922 TA, 1,426 TOD and 24,055 O drives; fewer than 30 drives in 1-10 for TOD (4) and O (16), and in 11-20 for TOD (23)). The takeaway touchdown rate is higher in 7 of 10 bands vs TOD, and in 3 of 10 vs Other.
+The band table also gives the touchdown rate for each start group in each 10-yard band (same drives as in sub-question 7). The takeaway touchdown rate is higher in 7 of 10 bands vs TOD, and in 3 of 10 vs Other.
 
 ### Sub-question 9: How much of the takeaway group's gap is left once drives are compared within the same band?
 
@@ -90,15 +90,15 @@ With the field position comparisons done, sub-questions 10 to 12 check whether t
 
 ### Sub-question 10: Is the same-band gap similar in every season?
 
-Same-band gaps by season (touchdown rate gaps in percentage points): 2021: Points vs TOD gap is 0.073, points vs Other gap is 0.001, touchdown rate vs TOD is -0.43, touchdown rate vs Other is -2.48; 2022: points vs TOD gap is 0.740, points vs Other gap is -0.041, touchdown rate vs TOD is 9.06, touchdown rate vs Other is -0.68; 2023 (in the same order moving forward): 0.601, -0.616, 8.70, -9.13; 2024: 0.295, 0.101, 4.77, -0.19; 2025: 0.837, 0.008, 13.58, -0.30 (takeaway drives by season, 2021 to 2025: 598, 596, 620, 570, 538). The points gap ranges from 0.073 to 0.837 vs TOD, and from -0.616 to 0.101 vs Other.
+The season table gives the same-band gaps for each season, with touchdown rate gaps in percentage points. The points gap ranges from 0.073 to 0.837 vs TOD, and from -0.616 to 0.101 vs Other.
 
 ### Sub-question 11: Does the answer change when special teams takeaways are left out?
 
-Takeaway averages and same-band gaps (touchdown rate gaps in percentage points): including muffed-kick drives (2,922 takeaway drives): Mean points 2.948, Touchdown rate 31.72%, Points vs TOD 0.466, Points vs Other -0.102, touchdown rate vs TOD 6.74, touchdown rate vs Other -2.27; excluding muffed-kick drives (2,840 takeaway drives): Mean points 2.926, Touchdown rate 31.55%, Points vs TOD 0.480, Points vs Other -0.079, touchdown rate vs TOD 6.91, touchdown rate vs Other -1.85. The points gap changed by only 0.014 vs TOD and 0.023 vs Other. Overall, these are similar, with the bigger difference showing when compared with Other drives.
+The checks table gives the takeaway averages and same-band gaps with and without the muffed-kick drives (2,922 and 2,840 takeaway drives). Mean points per takeaway drive go from 2.948 to 2.926, and the touchdown rate from 31.72% to 31.55%. The points gap changed by only 0.014 vs TOD and 0.023 vs Other. Overall, these are similar, with the bigger difference showing when compared with Other drives.
 
 ### Sub-question 12: Do drives with unusual starting situations change the answer?
 
-Same-band gaps (touchdown rate gaps in percentage points): all drives, including score margins above 21 points and under 120 seconds left in the half or in overtime (2,922 takeaway drives): Points vs TOD 0.466, Points vs Other -0.102, touchdown rate vs TOD 6.74, touchdown rate vs Other -2.27; excluding unusual drives (2,450 takeaway drives): Points vs TOD 0.333, Points vs Other -0.131, touchdown rate vs TOD 4.18, touchdown rate vs Other -2.85. The gap goes from 0.466 to 0.333 vs TOD, and from -0.102 to -0.131 vs Other.
+The checks table also gives the same-band gaps without drives in unusual situations: score margins above 21 points, under 120 seconds left in the half or in overtime, or either one (2,450 takeaway drives remain when both are left out). The gap goes from 0.466 to 0.333 vs TOD, and from -0.102 to -0.131 vs Other.
 
 ### Correlation matrix
 
@@ -148,9 +148,9 @@ Two linear regression models were fitted on all 28,403 drives. The points model 
 15. Drives after a takeaway are predicted to have a scoring probability 2.40 percentage points higher than Other drives, holding all other predictors fixed.
 16. Drives after a turnover on downs are predicted to have a scoring probability 4.59 percentage points lower than Other drives, holding all other predictors fixed.
 17. Drives for the home team are predicted to have a scoring probability 0.36 percentage points higher than drives for the away team, holding all other predictors fixed. The 95% range includes 0, so the direction is not settled.
-18. The scoring model is right 4.2 percentage points more often than always guessing "no score" (Figure 9). This was measured on the same drives used to fit the model, so it does not show how well it would predict new ones.
+18. The scoring model has an R^2 of 0.0791 and is right 4.2 percentage points more often than always guessing "no score" (Figure 9). This was measured on the same drives used to fit the model, so it does not show how well it would predict new ones.
 
-The scoring model has an R^2 of 0.0791. With a cutoff of 0.5, it classified 18,565 of 28,403 drives correctly (65.36%), compared with 17,385 (61.21%) by always guessing "no score" (see the classification table).
+With a cutoff of 0.5, the scoring model classified 18,565 of 28,403 drives correctly (65.36%), compared with 17,385 (61.21%) by always guessing "no score" (see the classification table).
 
 Of the 28,403 predicted probabilities, only 20 fell outside the range of 0 to 1 (0.07%), so this weakness of the linear probability model does not have much of a practical effect.
 
@@ -168,7 +168,7 @@ In the same game situation (an away team that was a 3-point underdog, trailing b
 
 ## 6. Findings and recommendations
 
-The raw advantage for takeaway drives of about one point per drive is mostly attributed to field position. Compared with Other drives from the same bands, the advantage disappears. Compared with turnover-on-downs drives, there is still a small gap within the same bands, but this is mostly from the difference in the 4th quarter. The models agree that starting field position is the dominant factor, and any takeaway effect is small (0.14 points) relative to the typical miss (2.76). The play caller should call post-takeaway drives based on field position and game situation rather than an assumed boost in momentum, and could further inspect 4th-quarter drives after a turnover on downs.
+The raw advantage for takeaway drives of about one point per drive is mostly attributed to field position. Compared with Other drives from the same bands, the advantage disappears. Compared with turnover-on-downs drives, there is still a small gap within the same bands (0.47 points), and it is larger in the 4th quarter than in the rest of the game. The models agree that starting field position is the dominant factor. In the points model, takeaway drives score slightly more than Other drives (0.14 points), while in the same-band comparison they score slightly less (-0.10 points). The two differ in what they hold fixed: the models also hold the score margin, pregame spread and time left fixed, and use exact yards instead of 10-yard bands. Either way, the takeaway effect is small relative to the typical miss (2.76 points). The play caller should call post-takeaway drives based on field position and game situation rather than an assumed boost in momentum, and could further inspect 4th-quarter drives after a turnover on downs.
 
 ## 7. Limitations
 

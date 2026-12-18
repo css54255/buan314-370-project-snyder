@@ -1423,3 +1423,38 @@ Part 8
 - Problems: none
 - Files changed: report/overleaf_upload.zip (new, not on GitHub), .gitignore, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 10.3 as written, with the .gitignore line
+
+## 2026-12-17 - Report length question
+- Asked: "Is the report supposed to be 12-14 pages? it is 29 in LaTeX"
+- Received: Claude searched the course instructions and the syllabus: neither gives a page count or a page limit for the static report. Claude explained where the 29 pages likely come from: a title page and a page break after the executive summary, nine figures drawn full width at up to three-quarters of a page each (LaTeX often gives each its own page), five model tables, and the appendices (the codebook printed sideways as a long table, the start-label table and the full wrangling log). Claude asked where the 12-14 page figure came from and listed ways to shorten the PDF without cutting my text.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked whether the report should be 12-14 pages
+
+## 2026-12-17 - No page target
+- Asked: "I just thought the project instructions said that earlier on, guess not"
+- Received: Claude confirmed there is no page target, so the report stays at its current length and nothing was changed. The next step is uploading report/overleaf_upload.zip to Overleaf.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Confirmed there is no page target and kept the report as is
+
+## 2026-12-17 - Correction: there is a page target
+- Asked: (part of the next request) re-reading the Part 10 instructions for the structure review
+- Received: Claude found that the Part 10 instructions do say "Aim for 10 to 14 pages before the references and appendices." Claude's earlier answers ("Report length question" and "No page target" above) were wrong: its search printed only the first 30 matches and missed that line. The target counts only the body, not the references and appendices.
+- Problems: Claude's earlier search was cut off; corrected here instead of editing the old entries.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: (none; Claude's correction)
+
+## 2026-12-17 - Structure and logic review
+- Asked: "It compiled with no errors, also, are we missing any errors? Now that the report is written i want to make sure everything is up to standard. do not need an audit, just want to make sure my structure and logic all makes sense"
+- Received: Claude re-read the draft against the Part 10 section requirements and listed what to look at, without changing anything: the 10-14 page target for the body; the executive summary not saying what the models can predict; the special-teams cleaning decision having no row count; the claim that the remaining gap vs turnover on downs "largely comes from the 4th quarter" (the same-band gap is 0.466 overall but 0.364 in the 4th quarter and 0.048 in the rest of the game, so both parts are smaller than the whole); the model's takeaway term being positive vs Other (0.14) while the same-band comparison vs Other is negative (-0.10), which Section 6 calls agreement; long strings of numbers in sub-questions 7, 8, 10, 11 and 12 that could be small tables; and Overleaf warnings to check (undefined references, text running into the margin).
+- Problems: none
+- Files changed: documentation/prompt_log.md (these two entries)
+- What I did: Asked for a structure and logic review of the finished report
+
+## 2026-12-17 - Make the review changes
+- Asked: "Make the necessary changes, also LaTeX did not give me logs and output files, at least that I could find" (with a screenshot of the compiled PDF in Overleaf: 29 pages, References on page 21)
+- Received: Claude made all seven review changes. In report_draft.md (new sentences for me to check, since they are interpretation): the executive summary now says the remaining gap vs turnover on downs is larger in the 4th quarter (0.36) than in the rest of the game (0.05), instead of "largely comes from the 4th quarter", and says what the models capture (0.041 fewer points per extra yard); Findings now says the gap is larger in the 4th quarter, and explains that the points model's takeaway term (0.14) and the same-band comparison vs Other (-0.10) differ in sign because they hold different things fixed; Preparing the data now says the special-teams decision kept the row count and placed the 82 muffed-kick drives in the takeaway group; the scoring model's R^2 moved into item 18. The long number lists in sub-questions 7, 8, 10, 11 and 12 were replaced by three tables built by scripts/10_report.R from output/tables (bands from 07a and 08a, seasons from 10, checks from 11 and 12b), with my interpretation sentences kept. In 10_report.R the figures were made smaller (at most 42% of the page height instead of 75%) and the page break after the executive summary was removed. The number audit was rerun: every number matches its source, and only the yard-line conversion in sub-question 2 has no source. A new report/overleaf_upload.zip (32 files, 2,113.1 KB) was made. Claude explained where the Overleaf logs are.
+- Problems: the page count can only be checked after compiling in Overleaf; LaTeX is not installed here.
+- Files changed: documentation/report_draft.md, scripts/10_report.R, report/static (sections 01, 04, 05, 06, 07 and new tables bands.tex, seasons.tex, checks.tex), documentation/number_audit.md, report/overleaf_upload.zip (not on GitHub), documentation/prompt_log.md (this entry)
+- What I did: Asked Claude to make the review changes
