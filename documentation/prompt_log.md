@@ -1507,3 +1507,10 @@ Part 8
 - Problems: References start on page 17, so the body is about 15-16 pages, a little over the course's 10-14 page aim.
 - Files changed: report/static_report.pdf (new), README.md, documentation/prompt_log.md (this entry)
 - What I did: Saved the Overleaf PDF in report/ and asked Claude to commit and push it
+
+## 2026-12-17 - Keep the report length
+- Asked: "Leave it as is"
+- Received: Claude left the static report as it is (body about 15-16 pages, a little over the 10-14 page aim). Part 10 is complete; the next part is Part 11, the interactive HTML report.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Decided to keep the report at its current length
