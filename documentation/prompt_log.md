@@ -1844,3 +1844,10 @@ Part 8
 - Problems: none known; LaTeX is not installed on this computer, so the new layout has to be checked once it is recompiled. The published PDF still has the old layout until then
 - Files changed: scripts/10_report.R, report/static/sections/11_appendix_codebook.tex, report/static/sections/12_appendix_wrangling_log.tex, report/overleaf_upload.zip (not on GitHub), documentation/prompt_log.md (this entry)
 - What I did: Asked for the table layouts to be fixed
+
+## 2026-12-18 - Check and publish the PDF with the fixed tables
+- Asked: "I saved the new PDF in the report folder"
+- Received: The new PDF (saved as overleaf_upload__5_.pdf) was checked against the last version: 25 pages, same words apart from where lines break, and pages 1 to 17 look identical. The 8 changed pages (Appendices A to C) were looked at as pictures: in Tables 9, 10 and 11 no text runs into the next column or past the table's edge. It was renamed report/static_report.pdf and copied to docs/static_report.pdf for the published site.
+- Problems: none
+- Files changed: report/static_report.pdf, docs/static_report.pdf, documentation/prompt_log.md (this entry)
+- What I did: Recompiled the report in Overleaf and saved the PDF
