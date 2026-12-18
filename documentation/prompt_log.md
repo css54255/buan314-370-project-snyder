@@ -1830,3 +1830,10 @@ Part 8
 - Problems: the recompiled PDF is not on this computer yet
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Uploaded the new zip to Overleaf as a new project
+
+## 2026-12-18 - Check and publish the recompiled PDF report
+- Asked: "I saved the new PDF in the report folder"
+- Received: The new PDF (saved as overleaf_upload__4_.pdf) was checked against the last version: 25 pages (24 before), all 9 figures and 11 tables, no "??" references, and the text differs only in the live address on the title page, wrangling steps 23 to 25 in Appendix B and the AI-use wording. The pages were also looked at as pictures: nothing is cut off. It was renamed report/static_report.pdf and copied to docs/static_report.pdf for the published site.
+- Problems: two small layout flaws, both also in the last version and not fixed: in Table 10 (start labels) "turnover_on_downs" touches the text of the next column; in Table 11 (wrangling log) the script names reach past the table's right edge, but stay on the page
+- Files changed: report/static_report.pdf, docs/static_report.pdf, documentation/prompt_log.md (this entry)
+- What I did: Recompiled the report in Overleaf and saved the PDF
