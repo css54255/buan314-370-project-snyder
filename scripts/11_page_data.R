@@ -11,8 +11,11 @@
 # Labels come from documentation/codebook.md; colors from scripts/07_figure_style.R.
 # No game, drive, team or player identifiers are written.
 #
-# Rounding: means and gaps 3 decimals, trend line and model predictions 3,
-# percents 2, correlations 4 (as in correlation_matrix.csv).
+# Rounding: means, gaps, the trend line and every number the page prints are kept
+# to 6 decimals, so the page rounds only once when it shows them (rounding twice
+# can move a value: 3.7246 stored as 3.725 would show as 3.73). Plotted-only
+# values: model predictions and display shifts 3 decimals, bar percents 2,
+# correlations 4 (as in correlation_matrix.csv).
 # Sampling: the two points-model figures use 5,000 of the 28,403 drives, drawn
 # once at random with seed 314. Both steps are in documentation/wrangling_log.md.
 #
@@ -92,7 +95,7 @@ t6c <- table_csv("06c_points_by_yard_line.csv"); t6b <- table_csv("06b_points_by
 t6b <- t6b[match(b6$band, t6b[[1]]), ]
 stopifnot(nrow(s6) == 99, s6$yards == t6c[[1]], s6$drives == t6c$Drives, same(s6$mean, t6c[["Mean points"]]),
           b6$drives == t6b$Drives, same(b6$mean, t6b[["Mean points"]]))
-s6$mean <- round(s6$mean, 3); s6$trend <- round(s6$trend, 3); b6$mean <- round(b6$mean, 3)
+s6$mean <- round(s6$mean, 6); s6$trend <- round(s6$trend, 6); b6$mean <- round(b6$mean, 6)
 fig06 <- list(yard_lines = s6[c("yards", "drives", "mean", "trend")], band_means = b6)
 note("Figure 6", "Mean points, 1 to 10 band", b6$mean[1], t6b[["Mean points"]][1], "06b_points_by_band.csv")
 
@@ -104,7 +107,7 @@ t9 <- t9[t9$Outcome == lab("points"), ]; t9 <- t9[match(g9$compared_with, t9[["T
 stopifnot(g9$takeaway_drives == t9[["Takeaway drives"]], g9$comparison_drives == t9[["Comparison drives"]],
           same(g9$overall_gap, t9[["Overall gap"]]), same(g9$same_band_gap, t9[["Same-band gap"]]))
 fig09 <- g9[c("compared_with", "takeaway_drives", "comparison_drives", "overall_gap", "same_band_gap")]
-fig09[4:5] <- round(fig09[4:5], 3)
+fig09[4:5] <- round(fig09[4:5], 6)
 note("Figure 9", "Same-band gap vs other", fig09$same_band_gap[2], t9[["Same-band gap"]][2], "09_overall_and_same_band_gap.csv")
 
 # ---- Figure 7: points by band and start group -------------------------------
@@ -127,7 +130,7 @@ gaps7 <- do.call(rbind, lapply(c("Turnover on downs", "Other"), function(g) {
 t7b <- table_csv("07b_points_gap_by_band.csv")
 stopifnot(nrow(gaps7) == 20, gaps7$compared_with == t7b[[1]], gaps7$band == t7b[[2]],
           gaps7$comparison_drives == t7b[["Comparison drives"]], same(gaps7$gap, t7b[["Gap (points)"]]))
-m7$mean <- round(m7$mean, 3); gaps7$gap <- round(gaps7$gap, 3)
+m7$mean <- round(m7$mean, 6); gaps7$gap <- round(gaps7$gap, 6)
 fig07 <- list(means = m7, gaps = gaps7)
 note("Figure 7", "Mean points, takeaway, 1 to 10 band", m7$mean[1], t7a[["Mean points"]][1], "07a_points_by_start_and_band.csv")
 
@@ -146,11 +149,11 @@ stopifnot(g9a$takeaway_drives == t9a[["Takeaway drives"]], g9a$comparison_drives
 # and the share of each group's drives that start in the fourth quarter
 q4_same <- same_band(drives[fourth & drives$field_band != "1 to 10", ], "turnover_on_downs")$same_band_gap
 fig09a <- list(parts = g9a[c("part", "takeaway_drives", "comparison_drives", "same_band_gap", "no_comparison")],
-               fourth_quarter_without_1_to_10 = round(q4_same, 3),
+               fourth_quarter_without_1_to_10 = round(q4_same, 6),
                percent_in_fourth_quarter = list(
-                 turnover_on_downs = round(100 * g9a$comparison_drives[2] / g9a$comparison_drives[1], 2),
-                 takeaway = round(100 * g9a$takeaway_drives[2] / g9a$takeaway_drives[1], 2)))
-fig09a$parts$same_band_gap <- round(fig09a$parts$same_band_gap, 3)
+                 turnover_on_downs = round(100 * g9a$comparison_drives[2] / g9a$comparison_drives[1], 6),
+                 takeaway = round(100 * g9a$takeaway_drives[2] / g9a$takeaway_drives[1], 6)))
+fig09a$parts$same_band_gap <- round(fig09a$parts$same_band_gap, 6)
 note("Figure 9a", "Same-band gap, fourth quarter", fig09a$parts$same_band_gap[2], t9a[["Same-band gap"]][2],
      "09_check_a_score_and_clock.csv")
 
@@ -198,8 +201,8 @@ set.seed(314)
 keep <- sort(sample.int(n, 5000))
 points_sample <- list(drives_shown = length(keep), drives_in_data = n,
                       predicted = round(predicted[keep], 3), actual = drives$points[keep], shift = round(shift[keep], 3),
-                      largest_prediction = round(max(predicted), 3), rmse = round(rmse, 3),
-                      mean_actual = round(mean(drives$points), 3))
+                      largest_prediction = round(max(predicted), 6), rmse = round(rmse, 6),
+                      mean_actual = round(mean(drives$points), 6))
 note("Points model", "Root mean squared error, all drives", points_sample$rmse,
      as.numeric(fit_p[["Root mean squared error (points)"]]), "model_points_fit.csv")
 
@@ -216,7 +219,7 @@ bars <- do.call(rbind, lapply(1:2, function(k) {
 tsc <- table_csv("model_score_classification.csv")
 said <- data.frame(panel = panels, drives = c(sum(yes), sum(!yes)),
                    predicted_yes = c(sum(p_hat >= 0.5 & yes), sum(p_hat >= 0.5 & !yes)))
-said$percent_predicted_yes <- round(100 * said$predicted_yes / said$drives, 2)
+said$percent_predicted_yes <- round(100 * said$predicted_yes / said$drives, 6)
 stopifnot(nrow(bars) == 92, sum(bars$drives) == n, said$drives == unlist(tsc[3, 2:3]),
           said$predicted_yes == unlist(tsc[1, 2:3]))
 score_bars <- list(cutoff = 0.5, bar_width = 0.025, panels = said, bars = bars)
@@ -243,9 +246,9 @@ stopifnot(nrow(ex_means) == 180, all7$drives == m7$drives, same(all7$mean, t7a[[
           nrow(ex_sum) == 12, ex_sum$takeaway_drives == t10[["Takeaway drives"]],
           ex_sum$comparison_drives == t10[["Comparison drives"]], ex_sum$bands_compared == t10[["Bands compared"]],
           same(ex_sum$same_band_gap, t10[["Same-band gap"]]))
-ex_means$mean <- round(ex_means$mean, 3)
+ex_means$mean <- round(ex_means$mean, 6)
 ex_sum[c("takeaway_mean", "comparison_mean", "overall_gap", "same_band_gap")] <-
-  round(ex_sum[c("takeaway_mean", "comparison_mean", "overall_gap", "same_band_gap")], 3)
+  round(ex_sum[c("takeaway_mean", "comparison_mean", "overall_gap", "same_band_gap")], 6)
 explorer <- list(seasons = seasons, compared_with = c("Turnover on downs", "Other"), means = ex_means, summary = ex_sum)
 r21 <- which(ex_sum$season == "2021" & ex_sum$compared_with == "Turnover on downs")
 note("Explorer", "Same-band gap, 2021 vs turnover on downs", ex_sum$same_band_gap[r21], t10[["Same-band gap"]][r21],
