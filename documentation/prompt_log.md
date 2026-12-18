@@ -1851,3 +1851,10 @@ Part 8
 - Problems: none
 - Files changed: report/static_report.pdf, docs/static_report.pdf, documentation/prompt_log.md (this entry)
 - What I did: Recompiled the report in Overleaf and saved the PDF
+
+## 2026-12-18 - Is GitHub finished? Links for testing
+- Asked: "2 things: do i need to do anything in github, or is that part good? also, please give me the link again to open the project and test the reports"
+- Received: Nothing to do on GitHub: everything is pushed, the repository is public, and the live page and PDF match the project's files. Claude gave the links to the interactive report, the PDF report and the repository.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the links to test both reports
