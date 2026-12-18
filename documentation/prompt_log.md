@@ -1759,3 +1759,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Turned on GitHub Pages and asked for the draft of Prompt 11.6
+
+## 2026-12-18 - Prompt 11.6: Test the published page
+- Asked: "Send as written" (Prompt 11.6: Context: My interactive report is published at https://css54255.github.io/buan314-370-project-snyder/. Ask: Fetch the published page and check that it is the same version as docs/index.html in my project, and that every link on it works. Constraints: Report only. Verify: List each link with working or broken beside it.)
+- Received: Report only; nothing in the page was changed. The published page is byte-for-byte the same as docs/index.html (230,003 bytes). All 34 links work, none broken: 11 web links to 7 addresses (the repository, the PDF report, codebook.md, prompt_log.md, wrangling_log.md, nflverse's play-by-play release, nflfastr.com), each answering with status 200; and 23 jump links to 21 places in the page, each clicked on the live page and landing on its section or figure. All 10 charts drew on the live page, with no errors and no requests other than the page itself.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Approved Prompt 11.6 as written
