@@ -1398,6 +1398,66 @@
     "title use all of them.",
     SOURCE
   ]);
+
+  // ---- Figure 9: scoring model, predicted probability (two panels of bars) -----
+  function drawFigure9(chart, W) {
+    var sm = DATA.score_model, narrow = W < NARROW;
+    var maxPct = Math.max.apply(null, sm.bars.map(function (b) { return b.percent; }));
+    var yTop = maxPct * 1.22;                          // the same room above the bars as the prototype
+    var ML = narrow ? 40 : 66, MR = 12;
+    var plotW = W - ML - MR, plotH = narrow ? 170 : 210, headH = 30, gap = 22;
+    var x = scale(-0.06, 1.16, ML, ML + plotW);
+    var T = narrow ? 24 : 0;                          // phones: axis title on its own line at the top
+    var H = T + sm.panels.length * (headH + plotH) + gap + 62;
+    var description = "Two bar charts of the scoring model's predicted probability of a touchdown or field goal. " +
+      sm.panels.map(function (p) {
+        return p.panel + " (" + comma(p.drives) + "): " + comma(p.predicted_yes) + " predicted yes (" + fixed(p.percent_predicted_yes, 1) + "%)";
+      }).join("; ") + ". The cutoff is " + sm.cutoff + ".";
+    var svg = newSvg(chart, W, H, description);
+
+    sm.panels.forEach(function (p, k) {
+      var top = T + k * (headH + plotH + gap);
+      var pTop = top + headH, y = scale(0, yTop, pTop + plotH, pTop);
+      label(svg, ML, top + 20, p.panel + " (" + comma(p.drives) + " drives)", { "font-size": narrow ? 15 : 17, "font-weight": 700 });
+      for (var t = 0; t <= yTop; t += 2.5) {
+        el("line", { x1: ML, x2: ML + plotW, y1: y(t), y2: y(t), stroke: INK.grid, "stroke-width": 1 }, svg);
+        label(svg, ML - 8, y(t), fixed(t, 1), { "font-size": 13, "text-anchor": "end", "dominant-baseline": "middle" });
+      }
+      // One bar for each 0.025 of probability, its height the percent of this panel's drives
+      var bw = (x(sm.bar_width) - x(0)) * 0.94;
+      sm.bars.forEach(function (b) {
+        if (b.panel !== p.panel || b.drives === 0) { return; }
+        var mid = (b.from + b.to) / 2;
+        el("rect", { x: x(mid) - bw / 2, y: y(b.percent), width: bw, height: y(0) - y(b.percent), fill: "#A8A8A8" }, svg);
+      });
+      // The 0.5 cutoff and how many drives are at or to the right of it
+      el("line", { x1: x(sm.cutoff), x2: x(sm.cutoff), y1: pTop - 6, y2: pTop + plotH, stroke: INK.text, "stroke-width": 2.2,
+        "stroke-dasharray": "7 6" }, svg);
+      [comma(p.predicted_yes) + " predicted yes", "(" + fixed(p.percent_predicted_yes, 1) + "%)"].forEach(function (line, j) {
+        label(svg, x(0.53), pTop + 12 + j * 19, line, { "font-size": narrow ? 14 : 15, "dominant-baseline": "middle", "class": "halo" });
+      });
+      if (k === sm.panels.length - 1) {
+        for (var v = 0; v <= 1.0001; v += 0.1) {
+          if (narrow && Math.round(v * 10) % 2 === 1) { continue; }   // every other label on phones
+          label(svg, x(v), pTop + plotH + 20, fixed(v, 1), { "font-size": 13, "text-anchor": "middle" });
+        }
+        label(svg, ML + plotW / 2, pTop + plotH + 46, "Predicted probability of a touchdown or field goal",
+          { "font-size": narrow ? 14 : 15, "text-anchor": "middle" });
+      }
+    });
+    if (narrow) {
+      label(svg, 0, 14, "Percent of the panel's drives", { "font-size": 14, "font-weight": 600 });
+    } else {
+      label(svg, 0, 0, "Percent of the panel's drives", { "font-size": 15, "text-anchor": "middle",
+        transform: "translate(16," + (headH + plotH + gap / 2) + ") rotate(-90)" });
+    }
+  }
+
+  mount("score_probability", drawFigure9, [
+    "Each bar covers " + DATA.score_model.bar_width + " of probability. The dashed line is the " + DATA.score_model.cutoff +
+    " cutoff: drives at or to the right of it are predicted to score.",
+    SOURCE
+  ]);
 })();
 </script>
 
