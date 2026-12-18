@@ -1815,3 +1815,4 @@ Part 8
 - Problems: none left; test 27 is fixed. R closed with code 255 after the four scripts that finished with that note (07, 08, 09, 11); each reached its last line, which is the known Windows problem run_all.R checks for
 - Files changed: scripts/03_clean_data.R, scripts/05_validate_data.R, README.md, documentation/prompt_log.md (this entry)
 - What I did: Approved both fixes and the full run
+- Added after the entry above: the README also said "ten" in the run steps, and its script table and folder list left out script 11 and output/page_data.json; all corrected

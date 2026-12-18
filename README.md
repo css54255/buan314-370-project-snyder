@@ -43,7 +43,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 2. Double-click `BUAN314_project_snyder.Rproj` to open the project in RStudio.
 3. In the RStudio console, install the packages once:
    `install.packages(c("ggplot2", "jsonlite", "digest", "colorspace", "farver", "scales", "ragg"), repos = "https://cloud.r-project.org")`
-4. In the console, run `source("run_all.R")`. It runs the ten numbered scripts in order, each in a new R session, and reports each one as it finishes.
+4. In the console, run `source("run_all.R")`. It runs the eleven numbered scripts in order, each in a new R session, and reports each one as it finishes.
 5. When it ends, it prints a summary of each script and the list of files it wrote. The tables are in `output/tables`, the figures in `output/figures` and the processed data in `data/processed/drives.csv`.
 
 **How these steps were tested:** on 2026-12-17 the author downloaded this repository from GitHub as a ZIP into a new folder outside the project, followed steps 2, 4 and 5 in RStudio on Windows 11 (step 3 was skipped because the same package versions were already installed), and compared the outputs with the originals: the processed data, all 44 tables, all 11 PNG figures, the codebook and the wrangling log were identical (58 of 58 files). The same test, run without RStudio and with the packages installed into an empty library, also matched every output, with the PDF figures differing only in their stored creation date; the only other differences were the provenance record and the audit, which reflect nflverse's update of the raw files on 2026-12-17 (see Data above). No classmate has followed these steps.
@@ -71,6 +71,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 | `output/tables` | Summary tables and model results (CSV) |
 | `output/figures` | Figures, as PNG and PDF |
 | `output/figure_colors.json` | The figure colors, for the interactive report |
+| `output/page_data.json` | The data the interactive report draws, also written inside `docs/index.html` |
 | `documentation` | Proposal, data provenance, audit, cleaning plan, codebook, wrangling log, exploration plan, interactive report plan, report draft, prompt log, postmortem |
 | `report` | The compiled static report (`static_report.pdf`, compiled in Overleaf) |
 | `report/static` | LaTeX source of the static report, written by `scripts/10_report.R` |
@@ -92,6 +93,7 @@ Run order is the number at the start of each name. `run_all.R` runs them all; ea
 | 8 | `08_figures.R` | Makes the six report figures and checks each figure's numbers against the tables from script 6 | `data/processed/drives.csv`, `documentation/codebook.md`, tables from script 6, `scripts/07_figure_style.R` | `fig05_...`, `fig06_...`, `fig07_...`, `fig09_...`, `fig09a_...`, `fig_correlation_heatmap` in `output/figures` (PNG and PDF) | ggplot2, ragg |
 | 9 | `09_models.R` | Plans and fits the two linear regressions (points, and the linear probability model for scoring) on all rows, checks predictions by hand, predicts three cases and computes turnover rates | `data/processed/drives.csv`, `documentation/codebook.md`, `output/tables/correlation_matrix.csv`, `scripts/07_figure_style.R` | 14 tables in `output/tables` (`model_...csv`); `fig_points_predicted_actual`, `fig_points_errors`, `fig_score_probability` in `output/figures` (PNG and PDF) | ggplot2, ragg |
 | 10 | `10_report.R` | Typesets the static report: turns the report draft into a LaTeX project for Overleaf, with the tables built from the output files and copies of the figures | `documentation/report_draft.md`, `documentation/codebook.md`, `documentation/wrangling_log.md`, `output/tables` (`model_...csv`), `output/figures` (PDF) | `report/static` (`main.tex`, `sections`, `tables`, `references.bib`, `figures`) | none |
+| 11 | `11_page_data.R` | Builds the data for the interactive report, checks them against the output tables, and writes them into the page; the rest of the page is not touched | `data/processed/drives.csv`, `documentation/codebook.md`, `output/tables`, `scripts/07_figure_style.R`, `docs/index.html` | `output/page_data.json`; the data block of `docs/index.html` | ggplot2, jsonlite |
 
 Random elements use a fixed seed (314), so every run gives the same numbers and figures.
 
