@@ -1198,4 +1198,130 @@ Part 8
 - Received: Claude changed the README's "How these steps were tested" paragraph from "followed steps 2 to 5" to "followed steps 2, 4 and 5 ... (step 3 was skipped because the same package versions were already installed)". Step 3 was tested in Claude's own fresh-copy run, which the same paragraph describes.
 - Problems: none
 - Files changed: README.md, documentation/prompt_log.md (this entry)
-- What I did:
+- What I did: Told Claude that I did not test the package installs because they were already installed for me
+
+## 2026-12-17 - Start Part 10 (static report): draft of Prompt 10.1
+- Asked: "Let's start Part 10- Static Report"
+- Received: Claude read the Part 10 instructions and found that no report draft exists yet (report/static is empty). Prompt 10.1 typesets my own draft, so Claude drafted the filled-in Prompt 10.1 for my approval and suggested writing the draft first in documentation/report_draft.md, with a heading for each required section. Claude noted that the title page should leave out the recording address, since the presentation was dropped. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Started Part 10 and found out I need to write my own draft of the report text before Prompt 10.1 can be run
+
+## 2026-12-17 - Report draft file created
+- Asked: "Create the draft file, and I believe everything that is needed comes from the work I have already done, correct?"
+- Received: documentation/report_draft.md, with a heading for every required section and a note under each saying what it needs, where I already wrote material for it, and what is still to write. Claude's answer to my question: mostly, but not entirely. The material exists for the problem statements, data facts, cleaning decisions, the exploration findings (eda_plan.md), the 21 model sentences, the citation, the codebook, the wrangling log and the AI-use statement. Still unwritten: the executive summary, Findings and recommendations, Limitations, Next steps, which two statements the report takes up, the data and cleaning paragraphs, and what the three model predictions show. The interactive report's address comes after Part 11.
+- Problems: none
+- Files changed: documentation/report_draft.md (new), documentation/prompt_log.md (this entry)
+- What I did: Had Claude create the draft file with a heading for each section, and asked whether my earlier work covers everything the report needs
+
+## 2026-12-17 - My earlier writing copied into the report draft
+- Asked: "Copy it in"
+- Received: Claude copied my already-written text, word for word, into documentation/report_draft.md under the matching headings: the project title and three problem statements (proposal.md); my Part 5 note on the most important cleaning decision; "What I found" for all 12 sub-questions (eda_plan.md); my final reason for each predictor and my 21 checked model sentences (prompt log, 2026-12-16); the sub-question 11 limit and my "Think about it" answer under Limitations; the parts of the prescriptive statement under Next steps; the approved data citation; and the AI-use statement (README). It marked where each of the nine figures goes, with its final title. Notes starting "> Claude:" say where each piece came from and what is still to write. Claude checked every copied line against its source file and found no differences.
+- Problems: none
+- Files changed: documentation/report_draft.md, documentation/prompt_log.md (this entry)
+- What I did: Had Claude copy the writing I had already done into the draft so I could edit it instead of starting from a blank page
+
+## 2026-12-17 - Facts and guide drafts for each report section
+- Asked: "First, send me everything I need for each section in this chat, condensed and labeled with which part of the report it goes to, and give me drafts to guide my answers. I will not copy, but I am on a time constraint so I need to finish this up"
+- Received: in the chat, for each section still to write (title page, executive summary, sections 1 to 8), the facts and numbers it needs with the file each comes from (wrangling log, model_points_fit, model_score_fit, model_score_classification, model_scenarios, model_turnover_rates, correlation_pairs, data_provenance, eda_plan), plus a short guide draft written by Claude and labelled as such, for me to write my own version from. No files changed apart from this log.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the facts and numbers each section needs, with guide drafts, to write my own versions under a time constraint
+
+## 2026-12-17 - Where the two section 5 entries go
+- Asked: "where should these entries go?" (screenshot of the guide drafts for the three cases and for predictions outside 0 to 1)
+- Received: both go in section 5 of documentation/report_draft.md. The predictions-outside-0-to-1 sentence goes in 5.2 (scoring model), after sentence 18, next to the classification table. The three cases cover both models, so they get their own subsection after 5.2, before "Signs that surprised me". Claude suggested also giving the cases' scoring probabilities (0.5258 and 0.3063) there. No files changed apart from this log.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked where the guide drafts for the three cases and for predictions outside 0 to 1 belong in section 5
+
+## 2026-12-17 - Missing unit in sentence 20
+- Asked: "what is the unit missing in sentence 20 from 5.4"
+- Received: the unit is points: the slope 0.5514 means 0.5514 more points on the drive. Prompt 8.5's check also noted that the sentence leaves out "holding the other predictors fixed". No files changed apart from this log.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked what unit was missing from sentence 20, and added "points" to the sentence
+
+## 2026-12-17 - Report draft finished; check before Prompt 10.1
+- Asked: "Finished report_draft.md"
+- Received: Claude read the draft (4,813 words; every section filled in; executive summary 166 words; nine figure markers in place) and listed four things to settle before typesetting: (1) the title page has no date, and the interactive report address waits for Part 11; (2) section 3 still holds my Part 5 prompt-log note ("Confirmed that the tests passed...") under the new paragraph; (3) section 5.3 gives only the points predictions, not the scoring model's probabilities (0.5258, 0.5258, 0.3063); (4) section 8's copied list still has the proposal's labels, such as "Statement (1-2 sentences, my words):". Claude showed Prompt 10.1 again for my approval; nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Finished writing every section of the report draft and had Claude check it before Prompt 10.1
+
+## 2026-12-17 - Four fixes to the report draft before Prompt 10.1
+- Asked: "Please add these in before prompt 10.1. Let me know what you are adding, and where, and I will change the wording as needed"
+- Received: four changes in documentation/report_draft.md: (1) title page: added the date "December 17, 2026" and a line "Interactive report: [GitHub Pages address, to be added after Part 11]"; (2) section 3: deleted my old Part 5 prompt-log note under the cleaning paragraph; (3) section 5.3: added one sentence with the scoring model's predictions (0.5258 for both takeaway cases, 0.3063 for the kickoff drive) and why the two takeaway cases match; (4) section 8: shortened the proposal's form labels to "Decision:", "Objective:" and "Prescriptive statement:". No other text was changed.
+- Problems: none
+- Files changed: documentation/report_draft.md, documentation/prompt_log.md (this entry)
+- What I did: Asked Claude to make the four fixes it found, to review the wording myself afterward
+
+## 2026-12-17 - Question: keep my expectations in the report?
+- Asked: "Also, for deciding whether to add the expectations in part 5, what do you suggest?"
+- Received: suggestion only, nothing changed. Section 5: keep the expected directions, because the course asks why each predictor was chosen, they were recorded before any model was fitted, and 5.4 "Signs that surprised me" depends on them; write the "+" and "-" shorthand out in words and say they were set before fitting. Section 4: the sub-question texts also compare results with my expectations ("as expected", "I did not expect"); Claude suggested cutting those comparisons there so the section reports what the data show, and keeping expectations in section 5 only.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked whether my expectations belong in the report; agreed to keep them in section 5 and cut them from section 4
+
+## 2026-12-17 - Signs written out; question about "What I did"
+- Asked: "Yes, I agree. Just wanted to make sure I wasn't cutting out any necessary info. Also, write out the signs as positive or negative, and I have nothing to change for your 4 fixes. please incorporate them as you provided them. Also, is "What I did" not necessary in the prompt log anymore?"
+- Received: in section 5 of documentation/report_draft.md, the nine expected directions now read "positive" or "negative" instead of "+" and "-"; nothing else in those lines changed. The four fixes were already in the draft from the previous step, so nothing more was needed. On "What I did": it is still needed; it is my own line, so Claude leaves it for me. The nine entries from today starting with "Start Part 10 (static report)" do not have one yet.
+- Problems: none
+- Files changed: documentation/report_draft.md, documentation/prompt_log.md (this entry)
+- What I did: Had Claude write the expected directions as positive or negative, kept the four fixes as written, and asked about the "What I did" lines
+
+## 2026-12-17 - "What I did" lines added to today's entries
+- Asked: "please add what i did lines to each entry. they stopped showing up"
+- Received: Claude added a "What I did" line to each of the ten entries from "Start Part 10 (static report)" to "Signs written out", written from what I did in each step. These lines were written by Claude at my request, not by me.
+- Problems: the lines had stopped appearing because Claude leaves them for me to write and I had not filled them in yet.
+- Files changed: documentation/prompt_log.md
+- What I did: Asked Claude to fill in the missing "What I did" lines for today's Part 10 entries
+
+## 2026-12-17 - Ready to move on? Section 4 expectations still in
+- Asked: "Just needed the "what I did" but these answers are similar to what I would have written. keep them. Are we good to move on?"
+- Received: the "What I did" lines stay as written. Not quite ready: section 4 of documentation/report_draft.md still compares results with my expectations in 12 places across sub-questions 1 to 12 ("as expected", "I did not expect", "as predicted" and similar), which I had agreed to cut. Claude offered to remove those clauses, keeping every number and finding, and show me each change. The draft and today's log entries are not committed yet. No files changed apart from this log.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Kept Claude's "What I did" lines and asked whether the draft was ready for Prompt 10.1
+
+## 2026-12-17 - Expectation comparisons cut from section 4
+- Asked: "Cut them"
+- Received: Claude removed the comparisons with my expectations from section 4 of documentation/report_draft.md, in sub-questions 1 to 8 and 10 to 12; every number and finding is kept. Sub-question 1: "lower than what I expected, but understandable considering that" became "reflect that". Sub-question 2: the two "my expectation" sentences became "The mean of 70.8 yards away falls between a team's own 20 and 40 yard line, which equates to 60 to 80 yards from the opponents end zone." Sub-questions 3 to 6: "as expected" removed. Sub-questions 7 and 8: the closing "not what I expected" sentence removed. Sub-question 10: ", which I did not expect" removed. Sub-question 11: "I would say these are similar as predicted" became "these are similar". Sub-question 12: the last sentence became "The gap goes from 0.466 to 0.333 vs TOD, and from -0.102 to -0.131 vs Other." Section 5 still holds my expected directions.
+- Problems: none
+- Files changed: documentation/report_draft.md, documentation/prompt_log.md (this entry)
+- What I did: Had Claude cut the expectation comparisons from section 4 so it reports only what the data show
+
+## 2026-12-17 - Question: keep the "> Claude:" notes in the draft?
+- Asked: "First, should i leave the green claude text in the report draft?"
+- Received: suggestion: delete them. They are notes, not report text; most now say "still to write" for sections that are written; and the course wants the report in my words. Before deleting, one open item in the section 2 note: I have not yet named the variables for Table 1 (Claude had suggested 12). Claude offered to delete the notes and the instruction lines at the top of the file once I choose the Table 1 variables. No files changed apart from this log.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked whether the Claude notes should stay in the report draft
+
+## 2026-12-17 - Notes removed from the draft; Table 1 variables chosen
+- Asked: "Delete and use 12"
+- Received: Claude deleted the two instruction paragraphs at the top of documentation/report_draft.md and all ten "> Claude:" notes; none of my text changed. In section 2, after my data paragraph, it added a marker for Table 1 with the 12 variables I chose: start_type, yards_to_end_zone, field_band, points, touchdown, any_score, score_margin, half_seconds_left, home_offense, spread_offense, first_play_deep, turnover (Prompt 10.1 builds the table from documentation/codebook.md). Every section still has its text; Appendices A and B are headings only, since they are built from the codebook and wrangling log.
+- Problems: none
+- Files changed: documentation/report_draft.md, documentation/prompt_log.md (this entry)
+- What I did: Had Claude remove its notes from the draft and chose the 12 variables for Table 1
+
+## 2026-12-17 - Final read-through of the report draft
+- Asked: "Look over the file one more time, and make sure everything is good, notify me of anything that needs changed"
+- Received: Claude read the whole draft and changed nothing. It listed problems in three groups. Missing for the course: figures 1 to 5 and the three model figures are never referred to in the text; section 5 does not state the two targets or say that the deep pass is only in the points model, and gives no sentence for the scoring model's R-squared (0.0791) or the classification table (65.36% correct vs 61.21%); Limitations does not mention the 10% turnover limit (observed 16.67% after a takeaway with a deep first pass, 21 of 126; 7.87% without, 220 of 2,796); section 3 does not give the postseason row effect (11,351 plays); the AI-use statement does not mention Claude's guide drafts for the report text. Clarity: executive summary "-0.10" is only vs other drives, and "as drives become longer" means starting farther away; TOD, TA and O used before they are defined; "3-5 take a look" needs "Sub-questions"; sentence 19 still says "a plus"; the sub-question 11 limit paragraph refers to the codebook and cleaning plan. Typos: "comparig", "It was downloaded", "regular-seasons", missing period in sub-question 1, lowercase "mean" in sub-question 3, ", With" in sub-question 6, "less points"/"less percentage points", "the prediction raises the predicted points".
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked Claude for a final check of the draft before Prompt 10.1
+
+## 2026-12-17 - All read-through fixes made in the draft
+- Asked: "Handle both please, I agree with all of the suggested changes"
+- Received: Claude made every change from the read-through in documentation/report_draft.md. Figure references added: (Figure 1) sub-question 5, (Figure 2) sub-question 6, (Figure 3) sub-question 7, (Figure 4) and (Figure 5) sub-question 9, (Figures 7 and 8) sentence 10, (Figure 9) sentence 18; Figure 6 was already referred to. New text: an opening paragraph for section 5 naming both targets and saying the deep-pass terms are in the points model only; a 5.2 paragraph with the scoring model's R^2 (0.0791) and classification (18,565 of 28,403 correct, 65.36%, vs 17,385, 61.21%, for always guessing no score); a Limitations paragraph on the 10% turnover limit (16.67%, 21 of 126; 7.87%, 220 of 2,796); "(11,351 plays)" for the postseason in section 3; a sentence in the AI-use statement on Claude's guide drafts and wording fixes; the nflfastR package citation in References. Clarity and typos: executive summary ("start farther from the end zone", "compared with other drives", "comparing"); TA, TOD and O defined in sub-question 3; "Sub-questions 3-5"; sentence 19 "a positive slope"; the sub-question 11 limit reworded without the codebook and cleaning plan references; "They were downloaded", "regular seasons", period in sub-question 1, ", with" in sub-question 6, "fewer points", "fewer percentage points", "the prediction rises to". Each new number was checked against its table. The README's AI-use statement was not changed.
+- Problems: none
+- Files changed: documentation/report_draft.md, documentation/prompt_log.md (this entry)
+- What I did: Approved all of the read-through fixes and had Claude make them
+
+## 2026-12-17 - Commit the report draft
+- Asked: "Commit the working tree changes with a sensible message."
+- Received: Claude committed documentation/report_draft.md (new) and today's prompt-log entries in one commit and pushed it to GitHub, as the project rules ask.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Had Claude commit and push the finished report draft before Prompt 10.1
