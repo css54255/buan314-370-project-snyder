@@ -1605,3 +1605,10 @@ Part 8
 - Problems: Checking every label against R found two rounding errors. (1) Other drives, 31 to 40 band, showed 3.73 instead of 3.72: the page data stored means to 3 decimals (3.725) and the page rounded again. scripts/11_page_data.R now keeps printed values to 6 decimals (wrangling log step 25). (2) Figure 2, 20 yards: the mean is exactly 4.625; the browser rounded it to 4.63, R to 4.62. The page now rounds exact halves the way R does. On phones the first version also had the "Takeaway" name running into the arrow, "Turnover on downs" over the axis numbers, and band labels running together; all fixed.
 - Files changed: docs/index.html, scripts/11_page_data.R, output/page_data.json, documentation/wrangling_log.md, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.3 for Figure 3 as written
+
+## 2026-12-17 - Draft of Prompt 11.3 (Figure 4)
+- Asked: "Draft Figure 4"
+- Received: Claude showed Prompt 11.3 filled in for Figure 4 (the overall gap and the same-band gap in mean points, takeaway compared with turnover on downs and with Other drives, drawn as arrows from the open dot to the filled dot; static as planned in interactive_plan.md) with its final title. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.3 for Figure 4
