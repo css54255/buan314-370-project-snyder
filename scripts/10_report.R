@@ -124,8 +124,8 @@ ref_text[names(tabs)] <- sprintf("Table~\\ref{%s}", tabs)
 draft <- replace_once(draft, "Table 1 lists", "ZZTABKEYZZ lists")
 draft <- replace_once(draft, "0.0410 fewer points, holding the other predictors fixed.",
                       "0.0410 fewer points, holding the other predictors fixed (ZZTABPOINTSZZ).")
-draft <- replace_once(draft, "0.782 fewer percentage points for the probability of scoring, holding all other predictors fixed.",
-                      "0.782 fewer percentage points for the probability of scoring, holding all other predictors fixed (ZZTABSCOREZZ).")
+draft <- replace_once(draft, "0.782 fewer percentage points in the probability of scoring, holding all other predictors fixed.",
+                      "0.782 fewer percentage points in the probability of scoring, holding all other predictors fixed (ZZTABSCOREZZ).")
 draft <- replace_once(draft, "(see the classification table)", "(see the classification table, ZZTABCLASSZZ)")
 draft <- replace_once(draft, "which is a difference of 1.16 points.", "which is a difference of 1.16 points (ZZTABCASESZZ).")
 

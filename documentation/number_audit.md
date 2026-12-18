@@ -7,7 +7,7 @@ Date: 2026-12-17. Read-only check: nothing in the report was changed.
 **How.** A scratch script (scratch/audit_numbers.R) pulled out every number and searched the allowed sources for it. Claude then checked each match by hand and corrected the ones that pointed to the wrong cell (scratch/audit_write.R). Numbers that are labels (sub-question and section numbers, band labels such as 1-10, the course number, the date) are listed as labels, not data.
 **Rounding.** Where the report rounds a source value, the 'How' column says so and gives the source value. Where a number is worked out from two or more cells (a difference, a sum, a ratio), the cell column shows the arithmetic.
 
-**Totals.** 1027 numbers found: 467 in the text and captions, 560 in the tables and appendices.
+**Totals.** 1030 numbers found: 470 in the text and captions, 560 in the tables and appendices.
 
 | How the number matches | Count |
 |---|---|
@@ -15,15 +15,15 @@ Date: 2026-12-17. Read-only check: nothing in the report was changed.
 | same value, rounded | 89 |
 | band label (same text) | 60 |
 | same text | 38 |
-| label | 25 |
+| label | 29 |
 | source cell x 100 (the table shows percentage points), rounded | 24 |
 | same range | 18 |
 | rounded to 2 decimals | 13 |
 | printed as <0.001 | 11 |
 | sum of cells | 9 |
-| NO SOURCE in the allowed files | 5 |
 | rounded to 4 decimals | 5 |
 | same value, written as a word in the source | 5 |
+| NO SOURCE in the allowed files | 4 |
 | difference of two cells | 3 |
 | reading of two cells | 3 |
 | same value without its sign (the sentence says 'fewer' or 'lower') | 3 |
@@ -52,15 +52,14 @@ None. Every number that has a source matches it, allowing for the rounding noted
 
 These numbers are not in any of the allowed sources. The 'Where it is' column says where each one does come from, if anywhere.
 
-**Decision (2026-12-17):** I reviewed these 5 numbers and kept them as written. They are not data values: one is a count of the decisions the paragraph lists, and four are a football conversion of yard lines to yards from the end zone.
+**Decision (2026-12-17):** I reviewed the numbers with no source and kept them as written. After the proofread (2026-12-17), '4 decisions' became 'Four decisions', so the 4 numbers left are a football conversion of yard lines to yards from the end zone, not data values.
 
 | Section | Sentence | Number | Where it is |
 |---|---|---|---|
-| Preparing the data | There were 4 decisions that had the biggest impact in shaping the data. | 4 | a count of the decisions this paragraph describes |
-| Exploratory analysis > Sub-question 2: Where do drives start? | The mean of 70.8 yards away falls between a team's own 20 and 40 yard line, which equates to 60 to 80 yards from the opponents end zone. | 20 | a football conversion (own 20 to 40 yard line = 60 to 80 yards from the end zone), not in a data file |
-| Exploratory analysis > Sub-question 2: Where do drives start? | The mean of 70.8 yards away falls between a team's own 20 and 40 yard line, which equates to 60 to 80 yards from the opponents end zone. | 40 | a football conversion (own 20 to 40 yard line = 60 to 80 yards from the end zone), not in a data file |
-| Exploratory analysis > Sub-question 2: Where do drives start? | The mean of 70.8 yards away falls between a team's own 20 and 40 yard line, which equates to 60 to 80 yards from the opponents end zone. | 60 | a football conversion (own 20 to 40 yard line = 60 to 80 yards from the end zone), not in a data file |
-| Exploratory analysis > Sub-question 2: Where do drives start? | The mean of 70.8 yards away falls between a team's own 20 and 40 yard line, which equates to 60 to 80 yards from the opponents end zone. | 80 | a football conversion (own 20 to 40 yard line = 60 to 80 yards from the end zone), not in a data file |
+| Exploratory analysis > Sub-question 2: Where do drives start? | The mean of 70.8 yards away falls between a team's own 20- and 40-yard lines, which is 60 to 80 yards from the opponent's end zone. | 20 | a football conversion (own 20 to 40 yard line = 60 to 80 yards from the end zone), not in a data file |
+| Exploratory analysis > Sub-question 2: Where do drives start? | The mean of 70.8 yards away falls between a team's own 20- and 40-yard lines, which is 60 to 80 yards from the opponent's end zone. | 40 | a football conversion (own 20 to 40 yard line = 60 to 80 yards from the end zone), not in a data file |
+| Exploratory analysis > Sub-question 2: Where do drives start? | The mean of 70.8 yards away falls between a team's own 20- and 40-yard lines, which is 60 to 80 yards from the opponent's end zone. | 60 | a football conversion (own 20 to 40 yard line = 60 to 80 yards from the end zone), not in a data file |
+| Exploratory analysis > Sub-question 2: Where do drives start? | The mean of 70.8 yards away falls between a team's own 20- and 40-yard lines, which is 60 to 80 yards from the opponent's end zone. | 80 | a football conversion (own 20 to 40 yard line = 60 to 80 yards from the end zone), not in a data file |
 
 ## Full list, sentence by sentence
 
@@ -68,7 +67,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Executive summary
 
-> Using data from 28,403 regular-season drives from 2021 to 2025, drives following a takeaway averaged 2.95 points scored per drive compared to 1.96 points per drive for other drives.
+> Across 28,403 regular-season drives from 2021 to 2025, drives following a takeaway averaged 2.95 points scored per drive compared with 1.96 points per drive for Other drives.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -78,7 +77,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 2.95 | 03a_points_by_start.csv | row Takeaway [Mean] = 2.948 | rounded to 2 decimals |
 | 1.96 | 03a_points_by_start.csv | row Other [Mean] = 1.958 | rounded to 2 decimals |
 
-> Drives following a takeaway started at a median of 50 yards from the end zone, which is 25 yards shorter than the 75 yard median for other drives.
+> Drives following a takeaway started at a median of 50 yards from the end zone, which is 25 yards shorter than the 75-yard median for Other drives.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -86,7 +85,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 25 | 05a_start_position_by_start.csv | row Other [Median] 75 minus row Takeaway [Median] 50 | difference of two cells |
 | 75 | 05a_start_position_by_start.csv | row 3 (Other / Yards to the opponent's end zone at the start of the drive / No) [Median] | same value |
 
-> After comparing drives within the same 10-yard band, the advantage that takeaway drives had falls to -0.10 points compared with other drives, and the remaining advantage over drives after a turnover-on-downs largely comes from the 4th quarter.
+> After comparing drives within the same 10-yard band, the gap between takeaway drives and Other drives falls to -0.10 points, and the remaining advantage over drives after a turnover on downs largely comes from the 4th quarter.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -94,7 +93,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | -0.10 | 09_overall_and_same_band_gap.csv | row Points / Other [Same-band gap] = -0.102 | rounded to 2 decimals |
 | 4 | 09_check_a_score_and_clock.csv | row label 'Fourth quarter' [Drives included] | same value, written as a word in the source |
 
-> Two linear models built on information known at the first snap explain only 7-8% of the variation from drive-to-drive.
+> Two linear models built on information known at the first snap explain only 7-8% of the variation from drive to drive.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -109,7 +108,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 |---|---|---|---|
 | 8 | (label, not a data value) | section number | label |
 
-> An NFL play caller, whether it be the head coach or offensive coordinator, needs to know how many points per drive as well as the touchdown rate for drives that start after a takeaway, turnover on downs, or any other way, compared over the 2021-2025 regular seasons for drives within the same 10-yard band of starting field position.
+> An NFL play caller, whether it be the head coach or offensive coordinator, needs to know the points per drive and the touchdown rate for drives that start after a takeaway, turnover on downs, or any other way, compared over the 2021-2025 regular seasons for drives within the same 10-yard band of starting field position.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -117,7 +116,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 2025 | codebook.md | line 13 (`season`) [Allowed values] | same range |
 | 10 | codebook.md | line 21 (`field_band`) [Label] | same text |
 
-> At the first snap of the drive, the NFL play caller wants to predict the points his offense will score on a drive (0-8) and whether it results in a score (touchdown or field goal) using drives from the 2021-2025 NFL regular seasons based on how the drive started, his offense's starting field position, the score margin, how much time is left in the half, whether his team is at home or away, and the pregame point spread so he can determine how aggressively he should call plays after the team's defense or special teams produces a takeaway.
+> At the first snap of the drive, the NFL play caller wants to predict the points his offense will score on a drive (0-8) and whether it results in a score (touchdown or field goal) using drives from the 2021-2025 NFL regular seasons based on how the drive started, his offense's starting field position, the score margin, how much time is left in the half, whether his team is at home or away, and the pregame point spread, so he can determine how aggressively he should call plays after the team's defense or special teams produces a takeaway.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -156,7 +155,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 |---|---|---|---|
 | 247,284 | data_provenance.md | line 39 (**All five data files**) [This run] | same value |
 
-> After data cleaning, rows became one offensive drive, which came out to 28,403 drives from the regular seasons.
+> After cleaning, each row is one offensive drive, for a total of 28,403 regular-season drives.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -164,19 +163,13 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Preparing the data
 
-> There were 4 decisions that had the biggest impact in shaping the data.
-
-| Number | Source file | Cell | How |
-|---|---|---|---|
-| 4 |  | a count of the decisions this paragraph describes | NO SOURCE in the allowed files |
-
 > Postseason data (11,351 plays) were removed because the questions are based on the regular season, and with higher stakes in the postseason, situational nuance is factored in more heavily with the season on the line.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 11,351 | wrangling_log.md | line 6 (2) [What changed] | same value |
 
-> Drives in which the offense did not run a play, along with drives where the offense only knelt to run out the clock (228 and 939 drives, respectively) were removed because there was not an attempt to score on these drives.
+> Drives in which the offense did not run a play, along with drives where the offense only knelt to run out the clock (228 and 939 drives, respectively), were removed because there was not an attempt to score on these drives.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -266,7 +259,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 1: How many points do drives produce?
 
-> The mean points per drive is 2.062, with a median of 0 and standard deviation of 2.865 (28,403 drives).
+> The mean is 2.062 points per drive, with a median of 0 and a standard deviation of 2.865 (28,403 drives).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -275,7 +268,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 2.865 | 01b_points_summary.csv | row 1 (Points the offense scored on the drive) [Standard deviation] | same value |
 | 28,403 | 01b_points_summary.csv | row 1 (Points the offense scored on the drive) [Drives] | same value |
 
-> These statistics reflect that the largest amount of drives end in 0 points scored.
+> These statistics reflect that the largest number of drives end with 0 points.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -283,7 +276,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 2: Where do drives start?
 
-> Mean for start of drive field position is 70.8 yards (from the opponents endzone), median is 75 yards (28,403 drives).
+> The mean starting field position is 70.8 yards from the opponent's end zone, and the median is 75 yards (28,403 drives).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -291,7 +284,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 75 | 02a_start_position_summary.csv | row 1 (Yards to the opponent's end zone at the start of the drive) [Median] | same value |
 | 28,403 | 02a_start_position_summary.csv | row 1 (Yards to the opponent's end zone at the start of the drive) [Drives] | same value |
 
-> The mean of 70.8 yards away falls between a team's own 20 and 40 yard line, which equates to 60 to 80 yards from the opponents end zone.
+> The mean of 70.8 yards away falls between a team's own 20- and 40-yard lines, which is 60 to 80 yards from the opponent's end zone.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -301,9 +294,16 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 60 |  | a football conversion (own 20 to 40 yard line = 60 to 80 yards from the end zone), not in a data file | NO SOURCE in the allowed files |
 | 80 |  | a football conversion (own 20 to 40 yard line = 60 to 80 yards from the end zone), not in a data file | NO SOURCE in the allowed files |
 
+> Sub-questions 1 and 2 set the baseline for the project.
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 1 | (label, not a data value) | sub-question number | label |
+| 2 | (label, not a data value) | sub-question number | label |
+
 ### Exploratory analysis > Sub-question 3: How many points per drive does each start group produce?
 
-> Mean points scored on post-takeaway (TA) drives are 2.948, while drives starting from turnover on downs (TOD) and other ways (O) are 2.006 and 1.958, respectively (2,922 takeaway, 1,426 turnover on downs and 24,055 other drives).
+> Mean points scored on post-takeaway (TA) drives are 2.948, while drives after a turnover on downs (TOD) and Other drives (O) average 2.006 and 1.958, respectively (2,922 takeaway, 1,426 turnover on downs and 24,055 Other drives).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -316,7 +316,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 4: What share of each start group's drives end in a touchdown?
 
-> Touchdown rate for drives starting after a takeaway is 31.72%, 20.83% for drives after turnover on downs, and 21.78% for other (2,922 takeaway, 1,426 turnover on downs and 24,055 other drives).
+> The touchdown rate is 31.72% for drives after a takeaway, 20.83% for drives after a turnover on downs, and 21.78% for Other drives (2,922 takeaway, 1,426 turnover on downs and 24,055 Other drives).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -329,7 +329,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 5: How different is starting field position between the start groups?
 
-> Mean yards to end zone after a takeaway is 50.6 yards, 63.2 for turnover on downs, 73.7 for other; the medians are 50, 62 and 75 yards, respectively (2,922 takeaway, 1,426 turnover on downs and 24,055 other drives).
+> The mean distance to the end zone is 50.6 yards after a takeaway, 63.2 after a turnover on downs and 73.7 for Other drives; the medians are 50, 62 and 75 yards, respectively (2,922 takeaway, 1,426 turnover on downs and 24,055 Other drives).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -362,7 +362,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 6: How do points change with yards to the end zone?
 
-> For each starting band, the mean points scored for each band (in parentheses, based on yards to opponent's end zone) are as follows: (1-10) 5.602 points, (11-20) 4.611 points, (21-30) 4.312 points, (31-40) 3.388 points, (41-50) 2.846 points, (51-60) 2.546 points, (61-70) 2.163 points, (71-80) 1.854 points, (81-90) 1.490 points, (91-99) 1.344 points, with a correlation coefficient of -0.223 (28,403 drives).
+> The mean points per drive for each starting band (in parentheses, yards to the opponent's end zone) are: (1-10) 5.602 points, (11-20) 4.611 points, (21-30) 4.312 points, (31-40) 3.388 points, (41-50) 2.846 points, (51-60) 2.546 points, (61-70) 2.163 points, (71-80) 1.854 points, (81-90) 1.490 points, (91-99) 1.344 points, with a correlation coefficient of -0.223 (28,403 drives).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -412,7 +412,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 7: Within the same band, how do points per drive compare across the start groups?
 
-> For each of drives starting after Takeaway (TA), Turnover on downs (TOD), and Other (O) the mean points per drive for the following 10 yard bands: (1-10) TA 5.624, TOD 4.250, O 5.750; (11-20) TA 4.519, TOD 4.696, O 5.300; (21-30) TA 4.497, TOD 3.305, O 4.207; (31-40) TA 3.547, TOD 2.543, O 3.725; (41-50) TA 3.082, TOD 2.652, O 2.762; (51-60) TA 2.532, TOD 2.300, O 2.590; (61-70) TA 1.864, TOD 1.758, O 2.198; (71-80) TA 1.569, TOD 1.600, O 1.869; (81-90) TA 1.580, TOD 0.863, O 1.507; (91-99) TA 1.327, TOD 1.341, O 1.347 (2,922 TA, 1,426 TOD and 24,055 O drives; fewer than 30 drives in 1-10 for TOD (4) and O (16), and in 11-20 for TOD (23)).
+> The mean points per drive for takeaway (TA), turnover on downs (TOD) and Other (O) drives in each 10-yard band are: (1-10) TA 5.624, TOD 4.250, O 5.750; (11-20) TA 4.519, TOD 4.696, O 5.300; (21-30) TA 4.497, TOD 3.305, O 4.207; (31-40) TA 3.547, TOD 2.543, O 3.725; (41-50) TA 3.082, TOD 2.652, O 2.762; (51-60) TA 2.532, TOD 2.300, O 2.590; (61-70) TA 1.864, TOD 1.758, O 2.198; (71-80) TA 1.569, TOD 1.600, O 1.869; (81-90) TA 1.580, TOD 0.863, O 1.507; (91-99) TA 1.327, TOD 1.341, O 1.347 (2,922 TA, 1,426 TOD and 24,055 O drives; fewer than 30 drives in 1-10 for TOD (4) and O (16), and in 11-20 for TOD (23)).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -479,11 +479,11 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 20 | 07a_points_by_start_and_band.csv | row 4 (11 to 20 / Takeaway / No) [10-yard band of the starting position] | same value |
 | 23 | 07a_points_by_start_and_band.csv | row 5 (11 to 20 / Turnover on downs / Yes) [Drives] | same value |
 
-> Scoring is higher for 7 of the 10 bands vs TOD, and only 3 of 10 vs Other (Figure).
+> Takeaway drives score more in 7 of the 10 bands vs TOD, and in only 3 of 10 vs Other (Figure).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
-| 7 | 07c_points_bands_higher_lower.csv | row 1 (Turnover on downs) [Bands where takeaway is higher] | same value |
+| 7 | 07c_points_bands_higher_lower.csv | row 2 (Other) [Bands where takeaway is lower] | same value |
 | 10 | 07c_points_bands_higher_lower.csv | row Turnover on downs: higher 7 + lower 3 + equal 0 + no comparison 0 = 10 bands | sum of cells |
 | 3 | 07c_points_bands_higher_lower.csv | row Other [Bands where takeaway is higher] = 3 | same value |
 | 10 | 07c_points_bands_higher_lower.csv | row Turnover on downs: higher 7 + lower 3 + equal 0 + no comparison 0 = 10 bands | sum of cells |
@@ -502,7 +502,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 8: Within the same band, how do touchdown rates compare across the start groups?
 
-> Touchdown rates within each 10 yard band for drives starting after a Takeaway (TA), Turnover on Downs (TOD), Other (O) are as follows: (1-10) TA 71.6%, TOD 50%, O 75%; (11-20) TA 48.6%, TOD 43.5%, O 66.7%; (21-30) TA 48%, TOD 30.5%, O 43.1%; (31-40) TA 36.6%, TOD 21.4%, O 37.1%; (41-50) TA 32.4%, TOD 27.5%, O 29.7%; (51-60) TA 25.9%, TOD 25.5%, O 28.6%; (61-70) TA 18.3%, TOD 19.2%, O 24.6%; (71-80) TA 17.3%, TOD 17.4%, O 20.6%; (81-90) TA 18.5%, TOD 9.7%, O 17.1%; (91-99) TA 14.5%, TOD 14.5%, O 16% (2,922 TA, 1,426 TOD and 24,055 O drives; fewer than 30 drives in 1-10 for TOD (4) and O (16), and in 11-20 for TOD (23)).
+> Touchdown rates within each 10-yard band for drives starting after a takeaway (TA), a turnover on downs (TOD) or another way (O) are: (1-10) TA 71.6%, TOD 50%, O 75%; (11-20) TA 48.6%, TOD 43.5%, O 66.7%; (21-30) TA 48%, TOD 30.5%, O 43.1%; (31-40) TA 36.6%, TOD 21.4%, O 37.1%; (41-50) TA 32.4%, TOD 27.5%, O 29.7%; (51-60) TA 25.9%, TOD 25.5%, O 28.6%; (61-70) TA 18.3%, TOD 19.2%, O 24.6%; (71-80) TA 17.3%, TOD 17.4%, O 20.6%; (81-90) TA 18.5%, TOD 9.7%, O 17.1%; (91-99) TA 14.5%, TOD 14.5%, O 16% (2,922 TA, 1,426 TOD and 24,055 O drives; fewer than 30 drives in 1-10 for TOD (4) and O (16), and in 11-20 for TOD (23)).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -569,7 +569,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 20 | 08a_touchdown_by_start_and_band.csv | row 4 (11 to 20 / Takeaway / No) [10-yard band of the starting position] | same value |
 | 23 | 08a_touchdown_by_start_and_band.csv | row 5 (11 to 20 / Turnover on downs / Yes) [Drives] | same value |
 
-> Takeaway is higher in 7 out of 10 bands vs TOD, and 3 of 10 vs other.
+> The takeaway touchdown rate is higher in 7 of 10 bands vs TOD, and in 3 of 10 vs Other.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -580,7 +580,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 9: How much of the takeaway group's gap is left once drives are compared within the same band?
 
-> The gap between points scored on Drives after a takeaway compared with drives after a turnover on downs or other, and for touchdown rate: Overall gap TA vs TOD goes from 0.942 to 0.466 for points, 10.9 percentage points to 6.74 percentage points; TA vs O goes from 0.990 to -0.102 for points, 9.95 percentage points to -2.27 percentage points for touchdown rate (2,922 TA, 1,426 TOD and 24,055 O drives).
+> From the overall gap to the same-band gap, TA vs TOD goes from 0.942 to 0.466 points, and from 10.9 to 6.74 percentage points in touchdown rate; TA vs O goes from 0.990 to -0.102 points, and from 9.95 to -2.27 percentage points (2,922 TA, 1,426 TOD and 24,055 O drives).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -596,7 +596,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 1,426 | 09_overall_and_same_band_gap.csv | row 3 (Drive ended in the offense's touchdown / Turnover on downs / percentage points) [Comparison drives] | same value |
 | 24,055 | 09_overall_and_same_band_gap.csv | row 4 (Drive ended in the offense's touchdown / Other / percentage points) [Comparison drives] | same value |
 
-> I interpreted that once drives are placed within their respective 10 yard starting bands, takeaway drives averaged more points compared within the same band to TOD drives, but slightly fewer than Other drives in 7 of the 10 bands.
+> My reading is that within the same 10-yard band, takeaway drives averaged more points than TOD drives, but slightly fewer than Other drives in 7 of the 10 bands.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -611,6 +611,13 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 0.364 | 09_check_a_score_and_clock.csv | row 5 (Fourth quarter / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
 | 4 | 09_check_a_score_and_clock.csv | row label 'Fourth quarter' [Drives included] | same value, written as a word in the source |
 | 0.048 | 09_check_a_score_and_clock.csv | row 6 (Rest of the game, with overtime / Points the offense scored on the drive / Turnover on downs) [Same-band gap] | same value |
+
+> With the field position comparisons done, sub-questions 10 to 12 check whether the gaps between start groups hold up.
+
+| Number | Source file | Cell | How |
+|---|---|---|---|
+| 10 | (label, not a data value) | sub-question number | label |
+| 12 | (label, not a data value) | sub-question number | label |
 
 ### Exploratory analysis > Sub-question 9: How much of the takeaway group's gap is left once drives are compared within the same band? > figure caption
 
@@ -635,7 +642,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 10: Is the same-band gap similar in every season?
 
-> Same-band gaps, with touchdown rate gaps in percentage points: 2021: Points vs TOD gap is 0.073, points vs Other gap is 0.001, Touchdown rate vs TOD is -0.43, Touchdown rate vs other is -2.48; 2022 Points vs TOD gap is 0.740, points vs other gap is -0.041, TD rate vs TOD is 9.06, TD rate vs other is -0.68; 2023 (in the same order moving forward): 0.601, -0.616, 8.70, -9.13; 2024: 0.295, 0.101, 4.77, -0.19; 2025: 0.837, 0.008, 13.58, -0.30 (takeaway drives by season, 2021 to 2025: 598, 596, 620, 570, 538).
+> Same-band gaps by season (touchdown rate gaps in percentage points): 2021: Points vs TOD gap is 0.073, points vs Other gap is 0.001, touchdown rate vs TOD is -0.43, touchdown rate vs Other is -2.48; 2022: points vs TOD gap is 0.740, points vs Other gap is -0.041, touchdown rate vs TOD is 9.06, touchdown rate vs Other is -0.68; 2023 (in the same order moving forward): 0.601, -0.616, 8.70, -9.13; 2024: 0.295, 0.101, 4.77, -0.19; 2025: 0.837, 0.008, 13.58, -0.30 (takeaway drives by season, 2021 to 2025: 598, 596, 620, 570, 538).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -649,7 +656,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | -0.041 | 10_same_band_gap_by_season.csv | row 7 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
 | 9.06 | 10_same_band_gap_by_season.csv | row 2022 / Touchdown / Turnover on downs [Same-band gap] = 9.064 | rounded to 2 decimals |
 | -0.68 | 10_same_band_gap_by_season.csv | row 17 (Drive ended in the offense's touchdown / Other / percentage points) [Same-band gap] | same value, rounded |
-| 2023 | 10_same_band_gap_by_season.csv | row 8 (Points the offense scored on the drive / Other / points) [NFL season] | same value |
+| 2023 | 10_same_band_gap_by_season.csv | row 18 (Drive ended in the offense's touchdown / Other / percentage points) [NFL season] | same value |
 | 0.601 | 10_same_band_gap_by_season.csv | row 3 (Points the offense scored on the drive / Turnover on downs / points) [Same-band gap] | same value |
 | -0.616 | 10_same_band_gap_by_season.csv | row 8 (Points the offense scored on the drive / Other / points) [Same-band gap] | same value |
 | 8.70 | 10_same_band_gap_by_season.csv | row 13 (Drive ended in the offense's touchdown / Turnover on downs / percentage points) [Same-band gap] | same value, rounded |
@@ -672,7 +679,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 570 | 10_same_band_gap_by_season.csv | row 4 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
 | 538 | 10_same_band_gap_by_season.csv | row 5 (Points the offense scored on the drive / Turnover on downs / points) [Takeaway drives] | same value |
 
-> The gap changes from 0.073 to 0.837 vs TOD, and -0.616 to 0.101 vs Other.
+> The points gap ranges from 0.073 to 0.837 vs TOD, and from -0.616 to 0.101 vs Other.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -683,7 +690,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 11: Does the answer change when special teams takeaways are left out?
 
-> Including muffed-kick drives (2,922 takeaway drives): Mean points 2.948, Touchdown rate 31.72%, Points vs TOD 0.466, Points vs Other -0.102, TD rate vs TOD 6.74, TD rate vs other -2.27; Excluding muffed-kick drives (2,840 takeaway drives): Mean points 2.926, TD rate 31.55%, Points vs TOD 0.480, Points vs Other -0.079, TD rate vs TOD 6.91, TD rate vs Other -1.85.
+> Takeaway averages and same-band gaps (touchdown rate gaps in percentage points): including muffed-kick drives (2,922 takeaway drives): Mean points 2.948, Touchdown rate 31.72%, Points vs TOD 0.466, Points vs Other -0.102, touchdown rate vs TOD 6.74, touchdown rate vs Other -2.27; excluding muffed-kick drives (2,840 takeaway drives): Mean points 2.926, Touchdown rate 31.55%, Points vs TOD 0.480, Points vs Other -0.079, touchdown rate vs TOD 6.91, touchdown rate vs Other -1.85.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -702,7 +709,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 6.91 | 11_without_muffed_kicks.csv | row 6 (Without muffed kicks / Drive ended in the offense's touchdown / Turnover on downs) [Same-band gap] | same value, rounded |
 | -1.85 | 11_without_muffed_kicks.csv | row 8 (Without muffed kicks / Drive ended in the offense's touchdown / Other) [Same-band gap] | same value, rounded |
 
-> The difference was only 0.014 vs TOD, and 0.023 vs Other.
+> The points gap changed by only 0.014 vs TOD and 0.023 vs Other.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -711,7 +718,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Exploratory analysis > Sub-question 12: Do drives with unusual starting situations change the answer?
 
-> All drives, including score margins above 21 points and under 120 seconds left in the half/overtime (2,922 takeaway drives): Points vs TOD 0.466, Points vs Other -0.102, TD rate vs TOD 6.74, TD rate vs other -2.27; Excluding unusual drives (2,450 takeaway drives): Points vs TOD 0.333, Points vs other -0.131, TD rate vs TOD 4.18, TD rate vs other -2.85.
+> Same-band gaps (touchdown rate gaps in percentage points): all drives, including score margins above 21 points and under 120 seconds left in the half or in overtime (2,922 takeaway drives): Points vs TOD 0.466, Points vs Other -0.102, touchdown rate vs TOD 6.74, touchdown rate vs Other -2.27; excluding unusual drives (2,450 takeaway drives): Points vs TOD 0.333, Points vs Other -0.131, touchdown rate vs TOD 4.18, touchdown rate vs Other -2.85.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -800,13 +807,13 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 |---|---|---|---|
 | 0.0122 | model_points_estimates.csv | row score_margin [Estimate] = -0.0122357 | rounded to 4 decimals; sign written as 'fewer' |
 
-> Among drives without a deep first pass, drives after a takeaway are predicted to score 0.1388 more points than Other drives, holding all other predictors fixed.
+> Among drives without a first-play deep pass, drives after a takeaway are predicted to score 0.1388 more points than Other drives, holding all other predictors fixed.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 0.1388 | model_points_estimates.csv | row start_typetakeaway [Estimate] = 0.138777 | rounded to 4 decimals |
 
-> Drives after a turnover on downs are predicted to score 0.2458 points less than Other drives, holding all other predictors fixed.
+> Drives after a turnover on downs are predicted to score 0.2458 fewer points than Other drives, holding all other predictors fixed.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -825,13 +832,13 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 95 | model_points_estimates.csv | header [95% low] / [95% high] | same text |
 | 0 | model_points_estimates.csv | row home_offense [95% low] = -0.03845 and [95% high] is above 0 | reading of two cells |
 
-> Among drives that did not start after a takeaway, drives with a first play deep pass are predicted to score 0.5514 more points than drives without a first play deep pass, holding all other predictors fixed.
+> Among drives that did not start after a takeaway, drives with a first-play deep pass are predicted to score 0.5514 more points than drives without a first-play deep pass, holding all other predictors fixed.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 0.5514 | model_points_estimates.csv | row first_play_deep [Estimate] = 0.551439 | rounded to 4 decimals |
 
-> The predicted gap between drives with and without a first play deep pass is 0.0583 points smaller after a takeaway (0.4931) than on drives that did not start after a takeaway (0.5514), holding all other predictors fixed.
+> The predicted gap between drives with and without a first-play deep pass is 0.0583 points smaller after a takeaway (0.4931) than on drives that did not start after a takeaway (0.5514), holding all other predictors fixed.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -846,7 +853,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 95 | model_points_estimates.csv | header [95% low] / [95% high] | same text |
 | 0 | model_points_estimates.csv | row first_play_deep:after_takeaway [95% low] = -0.5744 and [95% high] = 0.4578: the range crosses 0 | reading of two cells |
 
-> With a 0.071 R-squared and 2.76 points typical error, the model accounts for 7.1% of the variation in points between drives, leaving most of the variance unexplained.
+> With an R-squared of 0.071 and a typical error of 2.76 points, the model accounts for 7.1% of the variation in points between drives, leaving most of the variation unexplained.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -877,7 +884,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Predictive models > Scoring model (linear probability model)
 
-> Each extra yard to the end zone goes with 0.782 fewer percentage points for the probability of scoring, holding all other predictors fixed (Table).
+> Each extra yard to the end zone goes with 0.782 fewer percentage points in the probability of scoring, holding all other predictors fixed (Table).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -913,7 +920,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 |---|---|---|---|
 | 4.59 | model_score_estimates.csv | row 7 (start_typeturnover_on_downs / Started after a turnover on downs / Other starts) [Estimate (percentage points)] | same value without its sign (the sentence says 'fewer' or 'lower') |
 
-> Home teams are predicted to have a scoring probability 0.36 percentage points higher than the away team, holding all other predictors fixed.
+> Drives for the home team are predicted to have a scoring probability 0.36 percentage points higher than drives for the away team, holding all other predictors fixed.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -949,7 +956,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 17,385 | model_score_fit.csv | row 11 (Correct by always guessing the more common category (no score) / 17385 of 28403 (61.21%)) [Value] | same value |
 | 61.21 | model_score_fit.csv | row 11 (Correct by always guessing the more common category (no score) / 17385 of 28403 (61.21%)) [Value] | same value |
 
-> Of the 28,403 predicted probabilities, only 20 fell outside the 0 to 1 (0.07%), so this weakness of the linear probability model does not have much of a practical effect.
+> Of the 28,403 predicted probabilities, only 20 fell outside the range of 0 to 1 (0.07%), so this weakness of the linear probability model does not have much of a practical effect.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -970,7 +977,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Predictive models > Predictions for three cases
 
-> In the same game situation (an away team that was a 3-point underdog, trailing by 4 with 480 seconds left in the half), a drive after a takeaway that starts at midfield is predicted to score 2.71 points, compared to 1.54 points predicted for a drive starting at the offense's own 25, which is a difference of 1.16 points (Table).
+> In the same game situation (an away team that was a 3-point underdog, trailing by 4 with 480 seconds left in the half), a drive after a takeaway that starts at midfield is predicted to score 2.71 points, compared with 1.54 points predicted for a drive starting at the offense's own 25, which is a difference of 1.16 points (Table).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -988,7 +995,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 |---|---|---|---|
 | 0.14 | model_points_estimates.csv | row start_typetakeaway [Estimate] = 0.138777 | rounded to 2 decimals |
 
-> After adding a first play deep-pass, the prediction rises to 3.20 points, but with only 126 takeaway drives to pull from, the estimate is uncertain.
+> With a first-play deep pass, the prediction rises to 3.20 points, but with only 126 takeaway drives to pull from, the estimate is uncertain.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -1005,7 +1012,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Predictive models > Signs that surprised me
 
-> Based on simple averages, these drives score slightly more than other drives (2.01 vs 1.96 points), while also typically starting closer at 62 yards from the end zone compared to 75.
+> Based on simple averages, these drives score slightly more than Other drives (2.01 vs 1.96 points), while also typically starting closer at 62 yards from the end zone compared with 75.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -1014,7 +1021,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 62 | 05a_start_position_by_start.csv | row 2 (Turnover on downs / Yards to the opponent's end zone at the start of the drive / No) [Median] | same value |
 | 75 | 05a_start_position_by_start.csv | row Other [Median] = 75 | same value |
 
-> First-play deep pass: I expected that this would be negative because of the harder difficulty of completing a deep pass, but the slope was positive (0.5514 points).
+> First-play deep pass: I expected that this would be negative because deep passes are harder to complete, but the slope was positive (0.5514 points).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -1030,20 +1037,20 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Findings and recommendations
 
-> Compared to turnover-on-downs drives, there is still a small gap within the same bands, but this is mostly from the difference in the 4th quarter.
+> Compared with turnover-on-downs drives, there is still a small gap within the same bands, but this is mostly from the difference in the 4th quarter.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 4 | 09_check_a_score_and_clock.csv | row label 'Fourth quarter' [Drives included] | same value, written as a word in the source |
 
-> The models stand to agree that starting field position is the dominant factor, and any takeaway effect is small (0.14 points) relative to the typical miss (2.76).
+> The models agree that starting field position is the dominant factor, and any takeaway effect is small (0.14 points) relative to the typical miss (2.76).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
 | 0.14 | model_points_estimates.csv | row start_typetakeaway [Estimate] = 0.138777 | rounded to 2 decimals |
 | 2.76 | model_points_fit.csv | row 3 (Root mean squared error (points) / 2.761) [Value] | same value, rounded |
 
-> The play caller should be calling post-takeaway drives based on field position and game situation rather than an assumed boost in momentum, and could further inspect 4th quarter drives after a turnover on downs.
+> The play caller should call post-takeaway drives based on field position and game situation rather than an assumed boost in momentum, and could further inspect 4th-quarter drives after a turnover on downs.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -1051,7 +1058,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Limitations
 
-> Multiple bands close to the end zone hold less than 30 drives in some groups.
+> Multiple bands close to the end zone hold fewer than 30 drives in some groups.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -1080,7 +1087,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 |---|---|---|---|
 | 11 | (label, not a data value) | sub-question number | label |
 
-> Only part of the special teams takeaways can be identified: muffed punts, kickoffs and field goals (82 drives).
+> Only part of the special-teams takeaways can be identified: muffed punts, kickoffs and field goals (82 drives).
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -1094,7 +1101,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 
 ### Next steps
 
-> In BUAN 381 these models could also be tested on drives that they were not fitted to by fitting on 2021-2024 and predicting 2025 with a comparison against simple baselines.
+> In BUAN 381, these models could be tested on drives they were not fitted to: fit them on 2021-2024, predict 2025, and compare them with simple baselines.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|
@@ -1103,7 +1110,7 @@ Each sentence is followed by its numbers. 'Same value' means the report shows th
 | 2024 | (label, not a data value) | a proposed way to test the models in BUAN 381, not a result | label |
 | 2025 | (label, not a data value) | a proposed way to test the models in BUAN 381, not a result | label |
 
-> The prescriptive question (how often to throw a deep pass on the first play after a takeaway, to maximize expected points while keeping turnover risk under 10%) would need a model of turnover risk, data on called deep passes rather than strictly thrown deep passes, to include sacks and pass-rush pressures, and plays assigned by chance in practice or simulation.
+> The prescriptive question (how often to throw a deep pass on the first play after a takeaway, to maximize expected points while keeping turnover risk under 10%) would need a model of turnover risk; data on called deep passes rather than only thrown ones, so that sacks and pass-rush pressures are included; and plays assigned by chance in practice or simulation.
 
 | Number | Source file | Cell | How |
 |---|---|---|---|

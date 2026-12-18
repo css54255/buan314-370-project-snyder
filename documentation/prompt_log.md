@@ -1374,3 +1374,31 @@ Part 8
 - Problems: none
 - Files changed: documentation/number_audit.md, documentation/prompt_log.md (this entry)
 - What I did: Decided to keep the 5 numbers as written
+
+## 2026-12-17 - Grammar check question
+- Asked: "Before prompt 10.3, was the report checked for grammar, sentence completion, etc?"
+- Received: Claude explained that the draft had one read-through before Prompt 10.1 (typos, clarity, missing units and labels fixed with my approval), but no full line-by-line proofread of grammar and complete sentences, and the typeset LaTeX was not proofread on its own. Claude listed a few wording issues it noticed during the number audit and offered a full proofread that lists problems without changing anything.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked whether the report had been checked for grammar
+
+## 2026-12-17 - Is there a later proofreading step?
+- Asked: "will there be one, or does this need to be taken care of now?"
+- Received: Claude checked the course instructions. No numbered prompt in Parts 10-13 is a proofread. Part 10's "Who writes what" note gives the assistant the job of proofreading by listing problems for me to fix, so it belongs to Part 10. Prompt 11.2 copies my static report wording into the web page, so errors left now would carry into Part 11. Claude recommended doing it now, before Prompt 10.3.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked whether proofreading comes later or now
+
+## 2026-12-17 - Proofread the report draft
+- Asked: "Run the proofread"
+- Received: Claude read documentation/report_draft.md line by line and saved a list of 71 problems in documentation/proofread_list.md: 66 in single sentences (grammar, incomplete sentences, subject-verb agreement, missing apostrophes and hyphens, unclear wording) and 5 consistency issues across the report (capitalization of group names, "TD" not defined, hyphens, contractions, "compared to/with"). Each item has the sentence, the problem and a suggested fix. Two are marked as slightly changing how a claim reads (items 5 and 38). Nothing in the report was changed.
+- Problems: none
+- Files changed: documentation/proofread_list.md (new), documentation/prompt_log.md (this entry)
+- What I did: Asked Claude to proofread the report
+
+## 2026-12-17 - Apply the proofread fixes
+- Asked: "Make all 71 fixes"
+- Received: Claude applied the proofread fixes to documentation/report_draft.md (76 text replacements by a scratch script that stops if any old text is not found exactly once, plus 4 capitalizations of "Other"). Item 66 (the prescriptive statement repeated in Section 8) offered no single fix, so it was left as is. Claude rebuilt the LaTeX with scripts/10_report.R (one text anchor in the script updated to the new wording; all build checks passed) and reran the number audit: every data value is unchanged. List 1 is still empty; List 2 now has 4 numbers (the yard-line conversion), because "4 decisions" became "Four decisions".
+- Problems: none
+- Files changed: documentation/report_draft.md, documentation/proofread_list.md (new), documentation/number_audit.md, scripts/10_report.R, report/static/sections/01-09 (rebuilt), documentation/prompt_log.md (this entry)
+- What I did: Approved all 71 proofread fixes
