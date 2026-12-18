@@ -1823,3 +1823,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked before recompiling
+
+## 2026-12-18 - New Overleaf project made; check requested
+- Asked: "I created the new project on Overleaf, check that everything is good now please"
+- Received: The new PDF could not be checked yet: report/static_report.pdf is still the one from 2026-12-17 (its title page has the old placeholder), and no PDF saved today was found in the usual folders. Claude gave the steps to download it from Overleaf into report/.
+- Problems: the recompiled PDF is not on this computer yet
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Uploaded the new zip to Overleaf as a new project
