@@ -1787,3 +1787,10 @@ Part 8
 - Problems: none found in these checks; the phone test is mine to do
 - Files changed: docs/static_report.pdf (new), docs/index.html, README.md, documentation/prompt_log.md (this entry)
 - What I did: Approved the PDF link fix
+
+## 2026-12-18 - The PDF opens on my phone
+- Asked: "Yes, it opens"
+- Received: Claude recorded that the phone problem is solved and listed the updates still waiting: live address in the README and on the PDF's title page, wrangling steps 23 to 25 in Appendix B, and the AI-use wording.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Tested the new PDF link on my phone; it opens
