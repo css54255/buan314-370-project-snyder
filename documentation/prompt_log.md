@@ -1865,3 +1865,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked while testing the PDF report
+
+## 2026-12-18 - Keep the appendix headings; what is next
+- Asked: "No its all good. whats next"
+- Received: The appendix headings stay as they are. Claude read the course instructions for what is left and described the next part, the postmortem (Part 13).
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Kept the appendix headings as they are
