@@ -1780,3 +1780,10 @@ Part 8
 - Problems: The PDF link still does not work on a phone
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Reported the message shown on my phone
+
+## 2026-12-18 - Fix the PDF link for phones
+- Asked: "Fix the PDF link"
+- Received: Claude put a copy of the PDF in docs/ and pointed the page's 4 PDF links and the README's link to https://css54255.github.io/buan314-370-project-snyder/static_report.pdf, so GitHub's file viewer is no longer used. Checked after publishing: the live page is identical to docs/index.html, and the new address sends the PDF itself (type application/pdf, 2,558,217 bytes, identical to report/static_report.pdf). Not yet tested on a real phone. The copy in docs/ must be replaced whenever the report is recompiled.
+- Problems: none found in these checks; the phone test is mine to do
+- Files changed: docs/static_report.pdf (new), docs/index.html, README.md, documentation/prompt_log.md (this entry)
+- What I did: Approved the PDF link fix
