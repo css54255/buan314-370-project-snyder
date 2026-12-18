@@ -1619,3 +1619,10 @@ Part 8
 - Problems: On phones the first version wrapped "Comparison group averages more" into the first row's name; the rows now move down to make room.
 - Files changed: docs/index.html, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.3 for Figure 4 as written
+
+## 2026-12-17 - Draft of Prompt 11.3 (Figure 5)
+- Asked: "Draft Figure 5"
+- Received: Claude showed Prompt 11.3 filled in for Figure 5 (the same-band gap in mean points, takeaway minus turnover on downs, for the fourth quarter, the rest of the game and the whole game, drawn as lines from the line of no difference to a dot; static as planned in interactive_plan.md) with its final title. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.3 for Figure 5
