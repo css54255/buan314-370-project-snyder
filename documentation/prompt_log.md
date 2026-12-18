@@ -1682,3 +1682,10 @@ Part 8
 - Problems: none
 - Files changed: docs/index.html, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.3 for Figure 8 as written
+
+## 2026-12-17 - Draft of Prompt 11.3 (Figure 9)
+- Asked: "Draft Figure 9"
+- Received: Claude showed Prompt 11.3 filled in for Figure 9 (scoring model, two panels of bars showing the percent of each panel's drives in each 0.025-wide band of predicted probability, for drives that scored and drives that did not, with the dashed 0.5 cutoff and the number and percent predicted yes; all 28,403 drives; static as planned in interactive_plan.md) with its final title. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.3 for Figure 9
