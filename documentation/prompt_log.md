@@ -1816,3 +1816,10 @@ Part 8
 - Files changed: scripts/03_clean_data.R, scripts/05_validate_data.R, README.md, documentation/prompt_log.md (this entry)
 - What I did: Approved both fixes and the full run
 - Added after the entry above: the README also said "ten" in the run steps, and its script table and folder list left out script 11 and output/page_data.json; all corrected
+
+## 2026-12-18 - Does recompiling the existing Overleaf project work?
+- Asked: "does clicking recompile on the project that already exists fix it?"
+- Received: Not by itself: the existing project still holds the old files. Either upload the new zip as a new project, or replace the 3 files that changed since the last PDF (main.tex, sections/12_appendix_wrangling_log.tex, sections/13_appendix_ai_use_statement.tex) and then recompile.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked before recompiling
