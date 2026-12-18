@@ -1549,3 +1549,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked whether the suggested cuts would remove anything graded
+
+## 2026-12-17 - Approve the six page cuts
+- Asked: "Agree with all six"
+- Received: Claude added the six cuts to Prompt 11.2 as a "where I mark it" list under Constraints and showed the updated prompt for approval. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Approved all six suggested cuts for the web page
