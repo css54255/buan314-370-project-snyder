@@ -16,7 +16,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 
 | Item | Link |
 |---|---|
-| Static report (PDF) | To be added |
+| Static report (PDF) | [report/static_report.pdf](report/static_report.pdf) |
 | Interactive report | To be added |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) (not written yet) |
 
@@ -72,7 +72,8 @@ BUAN 314 course project, University of San Diego, Fall 2026
 | `output/figures` | Figures, as PNG and PDF |
 | `output/figure_colors.json` | The figure colors, for the interactive report |
 | `documentation` | Proposal, data provenance, audit, cleaning plan, codebook, wrangling log, exploration plan, interactive report plan, report draft, prompt log, postmortem |
-| `report/static` | LaTeX source and the compiled PDF of the static report |
+| `report` | The compiled static report (`static_report.pdf`, compiled in Overleaf) |
+| `report/static` | LaTeX source of the static report, written by `scripts/10_report.R` |
 | `docs` | Interactive report (`index.html`) |
 
 ## Script table

@@ -1493,3 +1493,17 @@ Part 8
 - Problems: none
 - Files changed: documentation/report_draft.md, report/static/sections/06_predictive_models.tex, report/overleaf_upload.zip (not on GitHub), documentation/prompt_log.md (this entry)
 - What I did: Approved the lead-in sentence as written
+
+## 2026-12-17 - Commit the compiled PDF
+- Asked: "PDF is in the report folder, commit and push it"
+- Received: Claude found no PDF in report/ (only overleaf_upload.zip and the static folder) and no PDF saved today in Downloads or elsewhere in the user folder, so nothing was committed. Claude asked where the file was saved.
+- Problems: the PDF was not found
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked Claude to commit and push the PDF
+
+## 2026-12-17 - Commit the compiled PDF (second try)
+- Asked: "It's in the report folder now, commit and push it"
+- Received: Claude checked the PDF before committing: 24 pages, it includes the latest change (the predictors lead-in sentence), there are no "??" broken references, and References start on page 17. Claude renamed it from overleaf_upload__2_.pdf to report/static_report.pdf, linked it from the README's Deliverables table, corrected the README folder table (the PDF is in report/, the LaTeX source in report/static), and committed and pushed it.
+- Problems: References start on page 17, so the body is about 15-16 pages, a little over the course's 10-14 page aim.
+- Files changed: report/static_report.pdf (new), README.md, documentation/prompt_log.md (this entry)
+- What I did: Saved the Overleaf PDF in report/ and asked Claude to commit and push it
