@@ -59,8 +59,11 @@ strip_source <- function(s) {
 }
 codebook$rule <- vapply(codebook$allowed, strip_source, "")
 
-# Wrangling log: one row per step
+# Wrangling log: one row per step. Only the cleaning steps (script 03) are tested here;
+# later steps prepare data for the interactive report and do not change drives.csv.
 wl <- table_rows("documentation/wrangling_log.md", "^\\| [0-9]+ \\|")
+wl <- wl[vapply(wl, function(r) any(grepl("scripts/03_clean_data.R", r, fixed = TRUE)), TRUE)]
+if (!length(wl)) stop("No cleaning steps found in documentation/wrangling_log.md")
 wlog <- data.frame(step = as.integer(vapply(wl, `[`, "", 1)), changed = vapply(wl, `[`, "", 2),
                    before = to_num(vapply(wl, `[`, "", 4)),
                    after = to_num(sub(" .*", "", vapply(wl, `[`, "", 5))),

@@ -337,7 +337,12 @@ log_path <- "documentation/wrangling_log.md"
 old <- readLines(log_path, warn = FALSE)
 old <- old[!grepl(script_name, old, fixed = TRUE)]
 while (length(old) && old[length(old)] == "") old <- old[-length(old)]
-writeLines(c(old, unlist(log_rows)), log_path)
+# Keep the steps in order: steps from later scripts stay below the cleaning steps
+new <- c(old, unlist(log_rows))
+is_step <- grepl("^\\| [0-9]+ \\|", new)
+steps <- new[is_step]
+steps <- steps[order(as.integer(sub("^\\| ([0-9]+) .*", "\\1", steps)))]
+writeLines(c(new[!is_step], steps), log_path)
 
 cat("\nROW ACCOUNTING\n")
 cat(sprintf("  %9s  plays in the five raw files\n", num(sum(file_rows))))

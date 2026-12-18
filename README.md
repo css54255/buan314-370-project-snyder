@@ -65,7 +65,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 | `renv.lock` | The R and package versions used, for reinstalling them with renv |
 | `record_versions.R` | Writes `renv.lock` and `documentation/software_versions.txt`; run only when package versions change |
 | `compare_publisher_update.R` | Compares the raw files used here with a newer release from nflverse (counts and column names only); not part of the run, because it needs both versions |
-| `scripts` | The ten numbered R scripts |
+| `scripts` | The eleven numbered R scripts |
 | `data/raw` | Files as downloaded; created by `01_download_data.R`, not on GitHub |
 | `data/processed` | `drives.csv`, the analysis-ready data: one row per drive |
 | `output/tables` | Summary tables and model results (CSV) |

@@ -1808,3 +1808,10 @@ Part 8
 - Problems: Since step 25 was added on 2026-12-17 (commit ad2d9ce), data test 27 (row accounting in the wrangling log) fails, so run_all.R would stop at script 05. The test reads the page-data steps (5,000 drives after step 24, 28,403 before step 25) as if they were cleaning steps. The other 28 tests pass; the data and results are not affected. Also, rerunning script 03 would move steps 23 to 25 above step 1. The end-of-day check on 2026-12-17 missed this: it did not rerun the tests.
 - Files changed: documentation/wrangling_log.md, report/static/sections/12_appendix_wrangling_log.tex, report/overleaf_upload.zip (not on GitHub), documentation/prompt_log.md (this entry)
 - What I did: Chose the report's figure numbers
+
+## 2026-12-18 - Fix data test 27 and the log order, and rerun everything
+- Asked: "Fix both and run it"
+- Received: Script 05: the wrangling log checks now read only the cleaning steps (those of scripts/03_clean_data.R), which is what test 27 is meant to check. Script 03: the log is written in step order, so later steps stay below the cleaning steps. Then run_all.R ran in full: all 11 scripts finished in 3.3 minutes, 29 of 29 tests passed, and the log kept steps 1 to 25 in order. drives.csv, every table, the PNG figures, the LaTeX text and the page came out unchanged; the figure PDFs differed only in their stored creation date, so the committed ones were kept. The raw files are unchanged. README: "ten numbered R scripts" corrected to eleven.
+- Problems: none left; test 27 is fixed. R closed with code 255 after the four scripts that finished with that note (07, 08, 09, 11); each reached its last line, which is the known Windows problem run_all.R checks for
+- Files changed: scripts/03_clean_data.R, scripts/05_validate_data.R, README.md, documentation/prompt_log.md (this entry)
+- What I did: Approved both fixes and the full run
