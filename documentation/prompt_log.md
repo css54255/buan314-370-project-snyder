@@ -1752,3 +1752,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Decided to turn on GitHub Pages myself
+
+## 2026-12-18 - Page published; draft of Prompt 11.6 (test the published page)
+- Asked: "Page is live, draft 11.6"
+- Received: Claude confirmed that https://css54255.github.io/buan314-370-project-snyder/ opens and showed Prompt 11.6 with that address filled in. The link test has not been run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Turned on GitHub Pages and asked for the draft of Prompt 11.6
