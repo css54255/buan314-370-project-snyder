@@ -1745,3 +1745,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked whether the LaTeX report was out of date
+
+## 2026-12-18 - Is the page audited and ready to publish?
+- Asked: "Ok, so page was audited right? I will do the github stuff now if that is the case"
+- Received: Yes: the Prompt 11.5 audit passed all five checks and docs/index.html has not changed since. Claude gave the GitHub Pages steps (main branch, /docs folder). The AI-use statement wording is still open and can be changed after publishing.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Decided to turn on GitHub Pages myself
