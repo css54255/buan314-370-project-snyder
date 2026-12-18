@@ -1542,3 +1542,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked where the page text should be shortened
+
+## 2026-12-17 - Do the cuts affect the PDF?
+- Asked: "is this going to cut out anything i need on the pdf and graded report?"
+- Received: Claude said no: the cuts apply only to the web page (docs/index.html); the PDF, report/static and report_draft.md are not touched, and the PDF keeps its appendices and 8 tables. Claude checked the rubric row for the interactive report (10%): it asks for one offline HTML file at a public address, the report's visualizations rebuilt with at least three interactive, an explorer, numbers and colors consistent with the static report, and data written in by a script. It does not ask for the appendices, the tables or the full text. The AI-use statement stays on the page, as the course requires for both reports.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked whether the suggested cuts would remove anything graded
