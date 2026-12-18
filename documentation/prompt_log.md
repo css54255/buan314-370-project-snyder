@@ -1563,3 +1563,10 @@ Part 8
 - Problems: The first version of the table of contents numbered References and the AI-use statement 9 and 10, and the explorer and correlation matrix 1 and 2; Claude changed it to use the same numbers as the section headings.
 - Files changed: docs/index.html, scripts/11_page_data.R, run_all.R, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.2 as written
+
+## 2026-12-17 - Draft of Prompt 11.3 (Figure 1)
+- Asked: "Draft 11.3"
+- Received: Claude showed Prompt 11.3 filled in for Figure 1 (box plots of starting position by start group; static, as planned in interactive_plan.md) with its final title, and noted that Prompt 11.3 is repeated once for each of the 9 figures. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.3
