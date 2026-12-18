@@ -1577,3 +1577,10 @@ Part 8
 - Problems: The first version wrapped the axis title onto two lines when it fit on one (Claude now measures text width in the page's font), and the phone-layout labels ran over the grid lines (they now have a thin white outline). The browser preview could not show the local PNG inside the page, so the side-by-side was made as a scratch file (scratch/compare_figure1.html, not on GitHub).
 - Files changed: docs/index.html, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.3 for Figure 1 as written
+
+## 2026-12-17 - Draft of Prompt 11.3 (Figure 2)
+- Asked: "Draft Figure 2"
+- Received: Claude showed Prompt 11.3 filled in for Figure 2 (mean points for each starting yard line, with the smoothed line and the two band averages; interactive as planned in interactive_plan.md: hover, tap or tab to a dot to see its yard line, mean points and number of drives) with its final title. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.3 for Figure 2
