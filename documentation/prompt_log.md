@@ -1872,3 +1872,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Kept the appendix headings as they are
+
+## 2026-12-18 - Start Part 13 (postmortem)
+- Asked: "Lets do part 13"
+- Received: Claude read Part 13 in the course instructions and showed the filled-in Prompt 13.1 (tally the evidence) for approval. It has not been run yet.
+- Problems: the instructions list "preparing the presentation" as the fifteenth task, but the presentation was dropped from the assignment; the draft prompt keeps the row and says so
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: 
