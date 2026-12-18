@@ -1731,3 +1731,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.5 as written
+
+## 2026-12-17 - End of day: check the logs, commit and push
+- Asked: "Context: I am finishing for today. Ask: List every file created or changed since the last commit. Check that the wrangling log, codebook and prompt log reflect today's work and fix any gaps. Then commit and push. Constraints: Show me the commit message before you commit. It must say what changed and why, in a sentence a classmate would understand. Verify: Tell me the date and message of the latest commit on GitHub, and three bullet points on where to pick up next time."
+- Received: No files were uncommitted: everything from today was already committed and pushed (last commit f10d6ab, the Prompt 11.5 audit). Files not tracked by Git, as intended: scratch/ (check scripts and test copies), data/raw/, report/overleaf_upload.zip and RStudio's own files. Wrangling log: today's data steps 23 to 25 (page data export and its rounding) are there; no gaps. Codebook: no variable in data/processed was created, renamed or recoded today, so no change was needed; the page data summaries are described in wrangling log steps 23 to 25 and in scripts/11_page_data.R. Prompt log: 104 entries today, from the Prompt 9.1 draft to the Prompt 11.5 audit; no gaps. Claude showed the commit message for approval before committing.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the end-of-day check; approved the commit message ("Commit and push")
