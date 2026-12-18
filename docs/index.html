@@ -948,6 +948,115 @@
       SOURCE
     ]);
   })();
+
+  // ---- Figure 4: overall gap and same-band gap (arrows, static) ---------------
+  function signed(v, d) { return fixed(v, d).replace("-", "\u2212"); }
+  function drawFigure4(chart, W) {
+    var rows = DATA.fig09, narrow = W < NARROW;
+    var axisLabel = "Gap in mean " + DATA.labels.points.charAt(0).toLowerCase() + DATA.labels.points.slice(1);
+    var rowTitle = "Takeaway compared with";
+    var ML = narrow ? 8 : 200, MR = narrow ? 14 : 40;
+    var x = scale(-0.5, 1.0, ML, W - MR);
+    var gridTop = narrow ? 76 : 30;
+    // The two direction labels, wrapped to the room on each side of the line of
+    // no difference; on phones the rows move down to make room for them
+    var dirFont = narrow ? 13 : 15, a0 = narrow ? 5 : 8, a1 = narrow ? 22 : 40;
+    var dirs = [[-1, "Comparison group averages more"], [1, "Takeaway averages more"]].map(function (d) {
+      var to = x(0) + d[0] * a1;
+      var room = d[0] < 0 ? to - 8 - 2 : W - MR - (to + 8);
+      return { side: d[0], to: to, lines: wrapText(d[1], dirFont, room) };
+    });
+    var dirLines = Math.max(dirs[0].lines.length, dirs[1].lines.length);
+    var dirY = narrow ? 104 + (dirLines - 1) * (dirFont + 3) / 2 : 92;
+    var firstRow = narrow ? dirY + (dirLines - 1) * (dirFont + 3) / 2 + 90 : 210, rowH = narrow ? 120 : 150;
+    var plotBottom = firstRow + rowH * (rows.length - 1) + (narrow ? 40 : 60);
+    var axisTitle = wrapText(axisLabel, 15, W - ML - MR);
+    var H = plotBottom + 46 + axisTitle.length * 19;
+    var description = "Gap in mean points per drive, takeaway minus each comparison group. " +
+      rows.map(function (r) {
+        return r.compared_with + " (" + comma(r.comparison_drives) + " drives): " + signed(r.overall_gap, 2) +
+          " over all drives, " + signed(r.same_band_gap, 2) + " within the same 10-yard band";
+      }).join("; ") + ".";
+    var svg = newSvg(chart, W, H, description);
+
+    // Vertical grid lines, tick labels and the line of no difference
+    for (var v = -0.5; v <= 1.0001; v += 0.25) {
+      el("line", { x1: x(v), x2: x(v), y1: gridTop, y2: plotBottom, stroke: INK.grid, "stroke-width": 1 }, svg);
+      label(svg, x(v), plotBottom + 22, signed(v, 2), { "font-size": narrow ? 12 : 13, "text-anchor": "middle" });
+    }
+    el("line", { x1: x(0), x2: x(0), y1: gridTop + 14, y2: plotBottom, stroke: INK.text, "stroke-width": 2 }, svg);
+    label(svg, x(0), gridTop + 2, "No difference", { "font-size": 15, "font-weight": 700, "text-anchor": "middle", "class": "halo" });
+    axisTitle.forEach(function (line, j) {
+      label(svg, (ML + W - MR) / 2, plotBottom + 46 + j * 19, line, { "font-size": 15, "text-anchor": "middle" });
+    });
+
+    // Which side means what: short arrows away from the line of no difference
+    dirs.forEach(function (d) {
+      var side = d.side, from = x(0) + side * a0, to = d.to;
+      el("line", { x1: from, x2: to - side * 7, y1: dirY, y2: dirY, stroke: INK.muted, "stroke-width": 1.8 }, svg);
+      el("path", { d: "M" + to + "," + dirY + " l" + (-side * 9) + ",-5 l0,10 z", fill: INK.muted }, svg);
+      var y0 = dirY - (d.lines.length - 1) * (dirFont + 3) / 2;
+      d.lines.forEach(function (line, j) {
+        label(svg, to + side * 8, y0 + j * (dirFont + 3), line, { "font-size": dirFont, "dominant-baseline": "middle",
+          "text-anchor": side < 0 ? "end" : "start", "class": "halo" });
+      });
+    });
+
+    // Title of the rows: turned on wide screens, a line at the top on phones
+    if (narrow) {
+      label(svg, ML, 16, rowTitle, { "font-size": 14, "font-weight": 600 });
+      // On phones the dots are named in a small key instead of under each dot
+      var kx = ML, ky = 38;
+      el("circle", { cx: kx + 6, cy: ky, r: 5.5, fill: "#FFFFFF", stroke: INK.text, "stroke-width": 2 }, svg);
+      label(svg, kx + 17, ky, "All drives", { "font-size": 13, "dominant-baseline": "middle" });
+      kx += 17 + textWidth("All drives", 13) + 18;
+      el("circle", { cx: kx + 6, cy: ky, r: 6.5, fill: INK.text }, svg);
+      label(svg, kx + 17, ky, "Same 10-yard band", { "font-size": 13, "dominant-baseline": "middle" });
+    } else {
+      label(svg, 0, 0, rowTitle, { "font-size": 15, "text-anchor": "middle",
+        transform: "translate(18," + ((firstRow + plotBottom) / 2 - 20) + ") rotate(-90)" });
+    }
+
+    rows.forEach(function (r, i) {
+      var cy = firstRow + i * rowH, color = groupColor(r.compared_with);
+      var xa = x(r.overall_gap), xb = x(r.same_band_gap);
+
+      // Group name and number of drives, which also serve as the legend
+      if (narrow) {
+        label(svg, ML, cy - 50, r.compared_with + " (" + comma(r.comparison_drives) + " drives)",
+          { "font-size": 14, "font-weight": 600, "class": "halo" });
+      } else {
+        var name = wrapText(r.compared_with, 15, ML - 70).concat(["(" + comma(r.comparison_drives) + " drives)"]);
+        var ny = cy - (name.length - 1) * 19 / 2;
+        name.forEach(function (line, j) {
+          label(svg, ML - 28, ny + j * 19, line, { "font-size": 15, "text-anchor": "end", "dominant-baseline": "middle" });
+        });
+      }
+
+      // Arrow from the overall gap (open dot) to the same-band gap (filled dot)
+      var dir = xb < xa ? -1 : 1, rB = narrow ? 8 : 11, head = narrow ? 11 : 16;
+      el("line", { x1: xa, x2: xb - dir * (rB + head - 2), y1: cy, y2: cy, stroke: color, "stroke-width": narrow ? 3.5 : 4.5 }, svg);
+      el("path", { d: "M" + (xb - dir * rB) + "," + cy + " l" + (-dir * head) + "," + (-head * 0.6) + " l0," + (head * 1.2) + " z", fill: color }, svg);
+      el("circle", { cx: xa, cy: cy, r: rB - 1.5, fill: "#FFFFFF", stroke: color, "stroke-width": 3 }, svg);
+      el("circle", { cx: xb, cy: cy, r: rB, fill: color }, svg);
+
+      // The two gaps above the dots; on wide screens their names below
+      var valFont = narrow ? 15 : 17;
+      label(svg, xa, cy - rB - 10, signed(r.overall_gap, 2), { "font-size": valFont, "text-anchor": "middle", "class": "halo" });
+      label(svg, xb, cy - rB - 10, signed(r.same_band_gap, 2), { "font-size": valFont, "text-anchor": "middle", "class": "halo" });
+      if (!narrow) {
+        label(svg, xa, cy + rB + 24, "All drives", { "font-size": 15, "text-anchor": "middle", "class": "halo" });
+        label(svg, xb, cy + rB + 24, "Same 10-yard band", { "font-size": 15, "text-anchor": "middle", "class": "halo" });
+      }
+    });
+  }
+
+  mount("fig09", drawFigure4, [
+    "Open dots compare all drives. Filled dots compare drives that started in the same 10-yard band: the gap inside " +
+    "each band, averaged so that bands with more takeaway drives count more. Takeaway drives: " +
+    comma(DATA.fig09[0].takeaway_drives) + ".",
+    SOURCE
+  ]);
 })();
 </script>
 
