@@ -1402,3 +1402,24 @@ Part 8
 - Problems: none
 - Files changed: documentation/report_draft.md, documentation/proofread_list.md (new), documentation/number_audit.md, scripts/10_report.R, report/static/sections/01-09 (rebuilt), documentation/prompt_log.md (this entry)
 - What I did: Approved all 71 proofread fixes
+
+## 2026-12-17 - Draft of Prompt 10.3
+- Asked: "Draft Prompt 10.3"
+- Received: Claude showed the filled-in Prompt 10.3 (zip the LaTeX project for Overleaf) for my approval, with three additions to the course wording marked: the exact folders to include, leaving out the empty .gitkeep file, and saving the zip as report/overleaf_upload.zip outside report/static. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked Claude to draft Prompt 10.3
+
+## 2026-12-17 - Should the Overleaf zip go on GitHub?
+- Asked: "What are the implications of not putting the zip on github"
+- Received: Claude checked the course instructions: the zip is only the upload route into Overleaf (Route A, Part 10). The checklist asks for the LaTeX source and the compiled PDF in the repository, not the zip, and says the repository must hold the latest version of the source. Leaving the zip off GitHub has no grading cost, and the zip can be rebuilt from report/static at any time. The only side effects: it shows up as an untracked file in git status unless it is added to .gitignore, and a committed copy would go stale after each change. Claude recommended leaving it off GitHub.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked what leaving the zip off GitHub would mean
+
+## 2026-12-17 - Prompt 10.3: Package the report for Overleaf
+- Asked: "Send as written" (Prompt 10.3: Context: The LaTeX project in report/static is ready to compile in Overleaf. It contains main.tex, references.bib, and the folders sections/ (13 files), tables/ (5 files) and figures/ (9 PDFs). Ask: Create a zip file of report/static containing only what Overleaf needs to compile: the LaTeX files, the bibliography, and the figures the report uses. Save it as report/overleaf_upload.zip, outside report/static. Constraints: The main file sits at the top level of the zip. Leave out data, scripts, any compiled PDF and any leftover files from a previous compile. Also leave out the empty .gitkeep file, and keep the folder structure (sections/, tables/, figures/) so the paths in main.tex still work. Verify: List the contents of the zip and its size, and tell me where you saved it. Plus: add the zip to .gitignore.)
+- Received: Claude saved report/overleaf_upload.zip (2,111.4 KB, 29 files): main.tex and references.bib at the top level, 13 files in sections/, 5 in tables/ and 9 figure PDFs in figures/. All paths use forward slashes so Overleaf reads the folders correctly. Claude checked that every file main.tex and the sections load is in the zip, and that nothing else is (no .gitkeep, data, scripts, PDF report or compile leftovers). The zip was added to .gitignore, so it stays off GitHub.
+- Problems: none
+- Files changed: report/overleaf_upload.zip (new, not on GitHub), .gitignore, documentation/prompt_log.md (this entry)
+- What I did: Approved Prompt 10.3 as written, with the .gitignore line

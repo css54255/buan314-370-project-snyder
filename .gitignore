@@ -39,3 +39,6 @@ desktop.ini
 
 # Files over 50 MB: Git cannot ignore by size.
 # Check sizes before each commit and list any large file here.
+
+# Overleaf upload zip: a packed copy of report/static, rebuilt when needed (Prompt 10.3)
+/report/overleaf_upload.zip
