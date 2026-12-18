@@ -1879,3 +1879,10 @@ Part 8
 - Problems: the instructions list "preparing the presentation" as the fifteenth task, but the presentation was dropped from the assignment; the draft prompt keeps the row and says so
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: 
+
+## 2026-12-18 - Email: a GitHub Pages rebuild failed
+- Asked: (screenshot of a GitHub email: "pages build and deployment: Some jobs were not successful"; build failed in 42 seconds, deploy skipped)
+- Received: GitHub's builder could not connect to github.com to fetch the files (three connection errors), so the failure was on GitHub's side, not in the project. It was the rebuild for commit 4be8b2b, which changed only the prompt log. The live page and PDF still match the project's files.
+- Problems: one failed rebuild; no effect on the live site
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Sent the email to ask about it
