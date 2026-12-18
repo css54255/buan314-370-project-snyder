@@ -1346,3 +1346,31 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Had Claude commit and push the LaTeX project built in Prompt 10.1
+
+## 2026-12-17 - Draft of Prompt 10.2
+- Asked: "Draft Prompt 10.2"
+- Received: Claude showed the filled-in Prompt 10.2 (audit every number) for my approval, with two additions to the course wording marked: the codebook and the data provenance record as allowed sources, and the figure captions and table notes counted as report text. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked Claude to draft Prompt 10.2
+
+## 2026-12-17 - Prompt 10.2: Audit every number in the report
+- Asked: "Send as written" (Prompt 10.2: Context: The report text is in report/static (main.tex, sections/ and tables/), including the figure captions and table notes. Every number in it should come from a file in output/tables or from the wrangling log, or from documentation/codebook.md or documentation/data_provenance.md. Ask: Find every number in the report text. For each, give the sentence, the number, and the file and cell it comes from. Constraints: Change nothing. Allow for rounding, and say where you did. Verify: End with two lists: numbers that do not match their source, and numbers with no source.)
+- Received: Claude found 1,027 numbers in the report (467 in the text and captions, 560 in the tables and appendices) and traced each to a file and cell, checking the automatic matches by hand. List 1 (numbers that do not match their source) is empty. List 2 (numbers with no source) has 12 numbers: the 10% turnover limit (5 times, from proposal.md), "4 decisions" (a count), "own 20 and 40 yard line = 60 to 80 yards" (a football conversion), "73" return fumbles (cleaning_plan.md) and "29" tests (README and script 05). The full audit is in documentation/number_audit.md. Nothing in the report was changed.
+- Problems: none in the report. The automatic matcher picked the wrong cell for some numbers that happen to share a value (for example 7 of 10 bands), so Claude corrected those by hand. The scripts that did the audit are in scratch/, which is not on GitHub.
+- Files changed: documentation/number_audit.md (new), documentation/prompt_log.md (this entry)
+- What I did: Approved Prompt 10.2 as written
+
+## 2026-12-17 - Allow more sources in the number audit
+- Asked: "Allow those sources"
+- Received: Claude added documentation/proposal.md, documentation/cleaning_plan.md and README.md as allowed sources and reran the audit. The 10% turnover limit (5 times) now traces to proposal.md lines 22 and 24, the 73 return fumbles to cleaning_plan.md step 9, and the 29 tests to README.md line 88. List 1 is still empty. List 2 now has 5 numbers: "4 decisions" (a count of the paragraph's own list) and "own 20 and 40 yard line = 60 to 80 yards" in sub-question 2 (a football conversion). Nothing in the report was changed.
+- Problems: these 5 numbers have no file source, so List 2 is not yet empty.
+- Files changed: documentation/number_audit.md, documentation/prompt_log.md (this entry)
+- What I did: Approved proposal.md, cleaning_plan.md and README.md as sources for the audit
+
+## 2026-12-17 - Keep the 5 unsourced numbers
+- Asked: "Keep them"
+- Received: Claude left the 5 numbers in List 2 unchanged in the report and added a dated note under List 2 in documentation/number_audit.md saying I reviewed and kept them, since they are a count (4 decisions) and a football conversion (own 20 and 40 yard line = 60 to 80 yards), not data values. Then committed and pushed Prompt 10.2.
+- Problems: none
+- Files changed: documentation/number_audit.md, documentation/prompt_log.md (this entry)
+- What I did: Decided to keep the 5 numbers as written
