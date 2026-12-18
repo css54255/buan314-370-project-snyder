@@ -1633,3 +1633,10 @@ Part 8
 - Problems: On phones the first version ran the row names across the line of no difference and the dotted line through the whole-game name; the names now start right of the line and the dotted line sits above them.
 - Files changed: docs/index.html, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.3 for Figure 5 as written
+
+## 2026-12-17 - Draft of Prompt 11.3 (Figure 6)
+- Asked: "Draft Figure 6"
+- Received: Claude showed Prompt 11.3 filled in for Figure 6 (correlation heat map of 15 variables in three sections, lower triangle, each cell colored and labeled with its correlation, the correlations with points outlined; static as planned in interactive_plan.md) with its final title. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.3 for Figure 6
