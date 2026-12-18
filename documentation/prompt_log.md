@@ -1458,3 +1458,38 @@ Part 8
 - Problems: the page count can only be checked after compiling in Overleaf; LaTeX is not installed here.
 - Files changed: documentation/report_draft.md, scripts/10_report.R, report/static (sections 01, 04, 05, 06, 07 and new tables bands.tex, seasons.tex, checks.tex), documentation/number_audit.md, report/overleaf_upload.zip (not on GitHub), documentation/prompt_log.md (this entry)
 - What I did: Asked Claude to make the review changes
+
+## 2026-12-17 - List 1 and re-uploading
+- Asked: "list 1 is supposed to be empty right? and do i need to reupload to latex?"
+- Received: Claude confirmed List 1 (numbers that do not match their source) should be empty, and it is. Yes, the new zip has to be uploaded to Overleaf, because the copy there is the old version; then download the compiled PDF into report/.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked about List 1 and re-uploading
+
+## 2026-12-17 - Deleting the old Overleaf project
+- Asked: "how do i delete this one?"
+- Received: Claude gave the steps to move the old Overleaf project to the trash from the project dashboard, and to delete it for good from Trashed projects if wanted. Claude suggested uploading the new zip first.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked how to delete the old Overleaf project
+
+## 2026-12-17 - Does the predictors list make sense?
+- Asked: "do you think this part makes sense?" (with a screenshot of Section 5, "Predictors and why I chose them")
+- Received: Claude said the reasoning holds up and the expected signs follow from it, and listed what could confuse a reader: it is not stated that "positive"/"negative" are the signs I expected (not results); "higher point spread" reads the opposite way to betting lines, where favorites have negative spreads (in this data positive means the offense was favored, per the codebook); the score-margin reason only gives the direction indirectly; "executed" should be "completed", and differing quarterback ability is not a reason for a negative sign; "(vs. other)" should be "(vs. Other)". The list breaking across pages is normal. Nothing was changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked whether the predictors section makes sense
+
+## 2026-12-17 - Is it clear what "positive" and "negative" mean?
+- Asked: "I meant, is it clear why I wrote negative and positive?"
+- Received: Claude said no: nothing in the section says the words are the expected signs of each slope, written before the models were fitted, so a reader could take them as results or as good/bad. Claude suggested a lead-in sentence (or a renamed heading) and pointed out that Section 5.4 depends on the reader knowing these were expectations.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked whether "positive" and "negative" are clear
+
+## 2026-12-17 - Add the lead-in to the predictors list
+- Asked: "Add it as written"
+- Received: Claude added the lead-in sentence under "Predictors and why I chose them" in report_draft.md ("Each predictor is known at the first snap of the drive. For each one, I give the sign I expected its slope to have before fitting the models: positive means more points (or a higher chance of scoring) as the predictor increases, negative means fewer."), rebuilt the LaTeX, reran the number audit (unchanged: List 1 empty) and made a new report/overleaf_upload.zip (32 files, 2,113.2 KB).
+- Problems: none
+- Files changed: documentation/report_draft.md, report/static/sections/06_predictive_models.tex, report/overleaf_upload.zip (not on GitHub), documentation/prompt_log.md (this entry)
+- What I did: Approved the lead-in sentence as written

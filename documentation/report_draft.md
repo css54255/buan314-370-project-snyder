@@ -112,6 +112,8 @@ Two linear regression models were fitted on all 28,403 drives. The points model 
 
 ### Predictors and why I chose them
 
+Each predictor is known at the first snap of the drive. For each one, I give the sign I expected its slope to have before fitting the models: positive means more points (or a higher chance of scoring) as the predictor increases, negative means fewer.
+
 - Yards to the end zone: negative, because the farther a drive starts from the end zone, the more distance the offense must cover to reach scoring position
 - Pregame spread: positive, because better teams with a higher point spread usually have more talent, which would give a better chance for scoring points
 - Seconds left in the half: positive, because if there are more seconds left in the half, the teams have more time to make decisions and are less rushed, which leads to better drives
