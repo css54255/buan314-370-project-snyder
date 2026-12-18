@@ -1801,3 +1801,10 @@ Part 8
 - Problems: none; the PDF in report/ and docs/ is still the old one until I recompile in Overleaf
 - Files changed: README.md, docs/index.html, documentation/report_draft.md, scripts/10_report.R, report/static/main.tex, report/static/sections/12_appendix_wrangling_log.tex, report/static/sections/13_appendix_ai_use_statement.tex, report/overleaf_upload.zip (not on GitHub), documentation/prompt_log.md (this entry)
 - What I did: Approved all four updates
+
+## 2026-12-18 - Use the report's figure numbers in the wrangling log
+- Asked: "I think that it should probably go with the figure number in the report to make sure there is not confusion for the reader, right? or will this mess stuff up"
+- Received: Steps 23 and 24 of the wrangling log now use the report's figure numbers (Figures 1 to 9); step 25 already did. Appendix B and report/overleaf_upload.zip were rebuilt (32 files, identical to report/static apart from .gitkeep). The change itself breaks nothing, but checking it turned up an older problem, below. Proposed fix, tried only on a scratch copy of script 05 (29 of 29 tests pass) and not made yet: test 27 counts only the cleaning script's steps, and script 03 keeps the log in step order.
+- Problems: Since step 25 was added on 2026-12-17 (commit ad2d9ce), data test 27 (row accounting in the wrangling log) fails, so run_all.R would stop at script 05. The test reads the page-data steps (5,000 drives after step 24, 28,403 before step 25) as if they were cleaning steps. The other 28 tests pass; the data and results are not affected. Also, rerunning script 03 would move steps 23 to 25 above step 1. The end-of-day check on 2026-12-17 missed this: it did not rerun the tests.
+- Files changed: documentation/wrangling_log.md, report/static/sections/12_appendix_wrangling_log.tex, report/overleaf_upload.zip (not on GitHub), documentation/prompt_log.md (this entry)
+- What I did: Chose the report's figure numbers
