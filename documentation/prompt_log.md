@@ -1696,3 +1696,10 @@ Part 8
 - Problems: On phones the first version's vertical axis title ran into the tick numbers; it now sits on its own line at the top.
 - Files changed: docs/index.html, documentation/prompt_log.md (this entry)
 - What I did: Approved Prompt 11.3 for Figure 9 as written
+
+## 2026-12-17 - Draft of Prompt 11.4 (explorer)
+- Asked: "Draft 11.4"
+- Received: Claude showed Prompt 11.4 filled in from the explorer section of interactive_plan.md (decision-maker an NFL playcaller; controls: season, starting at All seasons, and comparison group, starting at Turnover on downs; one chart of mean points by 10-yard band for takeaway and the chosen group on a fixed vertical axis; a summary of the same-band gap beside the all-seasons gap with the drive counts and number of bands). The explorer's title is still Cole's to write. Nothing was run.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked for the draft of Prompt 11.4
