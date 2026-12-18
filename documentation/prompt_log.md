@@ -1837,3 +1837,10 @@ Part 8
 - Problems: two small layout flaws, both also in the last version and not fixed: in Table 10 (start labels) "turnover_on_downs" touches the text of the next column; in Table 11 (wrangling log) the script names reach past the table's right edge, but stay on the page
 - Files changed: report/static_report.pdf, docs/static_report.pdf, documentation/prompt_log.md (this entry)
 - What I did: Recompiled the report in Overleaf and saved the PDF
+
+## 2026-12-18 - Fix the appendix table layouts
+- Asked: "Fix the tables"
+- Received: Column widths changed in scripts/10_report.R for Table 9 (codebook), Table 10 (start labels) and Table 11 (wrangling log), sized from the text as it appears in the compiled PDF. Table 9 was added because measuring showed two of its labels also ran into the next column. The LaTeX was rebuilt: only the three lines that set the widths changed, no wording or numbers. All three tables are narrower than the space between the margins. New zip: report/overleaf_upload.zip, 32 files, identical to report/static apart from .gitkeep.
+- Problems: none known; LaTeX is not installed on this computer, so the new layout has to be checked once it is recompiled. The published PDF still has the old layout until then
+- Files changed: scripts/10_report.R, report/static/sections/11_appendix_codebook.tex, report/static/sections/12_appendix_wrangling_log.tex, report/overleaf_upload.zip (not on GitHub), documentation/prompt_log.md (this entry)
+- What I did: Asked for the table layouts to be fixed

@@ -367,14 +367,14 @@ meanings <- md_table(cb_lines[cut_at:length(cb_lines)])
 meanings_title <- md_inline(sub("^## ", "", cb_lines[cut_at]))
 codebook_tex <- c(r"(\begin{landscape})",
   long_table("tab:codebook", "Codebook: one row per variable in the processed data",
-             "L{2.2cm}L{2.6cm}L{1.4cm}L{1.4cm}L{3.0cm}L{0.9cm}L{2.0cm}L{2.6cm}L{4.8cm}",
+             "L{2.15cm}L{2.3cm}L{1.25cm}L{1.2cm}L{4.15cm}L{1.0cm}L{2.05cm}L{3.05cm}L{3.75cm}",
              header_row(colnames(cb)), tex_rows(cb_cells)),
   r"(\end{landscape})", "",
-  long_table("tab:start-labels", meanings_title, "L{3.4cm}R{1.2cm}L{2.6cm}L{8.2cm}",
+  long_table("tab:start-labels", meanings_title, "L{4.4cm}R{1.0cm}L{3.0cm}L{7.2cm}",
              header_row(colnames(meanings)), tex_rows(apply(meanings, c(1, 2), md_inline)), size = "\\footnotesize"))
 wl <- md_table(readLines("documentation/wrangling_log.md", encoding = "UTF-8", warn = FALSE))
 wrangling_tex <- long_table("tab:wrangling", "Wrangling log: every step that changed rows or columns",
-                            "L{0.7cm}L{4.6cm}L{4.0cm}L{1.6cm}L{1.6cm}L{2.7cm}",
+                            "L{0.7cm}L{4.6cm}L{3.6cm}L{1.3cm}L{1.4cm}L{3.6cm}",
                             header_row(colnames(wl)), tex_rows(apply(wl, c(1, 2), md_inline)), size = "\\footnotesize")
 
 # ---------------------------------------------------------------------------
