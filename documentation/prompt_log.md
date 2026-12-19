@@ -1921,3 +1921,10 @@ Part 8
 - Problems: the table problems from the second check are still there.
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: 
+
+## 2026-12-19 - Was the two-panel question an objection?
+- Asked: "i dont think i objected did i? thought i just asked about it and it was for testing purposes"
+- Received: Claude agreed. The 2026-12-16 entry records a question ("Was this just for testing purposes? ..."), and the one-panel chart was only in the trial. "Objection" was Claude's word, so "I didn't have any objections" in the postmortem can stay. Claude noted that documentation/postmortem_evidence.md counts the same message as a correction and as an error I caught, which was also Claude's judgment. No other file was changed.
+- Problems: Claude called my question an objection in its three checks of the postmortem.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: 
