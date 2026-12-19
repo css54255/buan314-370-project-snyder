@@ -1914,3 +1914,10 @@ Part 8
 - Problems: Claude missed the extra cells in its first check (Prompt 13.2).
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: 
+
+## 2026-12-18 - Third check of the postmortem
+- Asked: "Edits done, check it again please"
+- Received: two edits are in the saved file, both in the answers: "it kept doing this" was removed from answer 3, and the later prompt in answer 4 is now marked as drafted by Claude and approved by me. Both match the log. The task table is unchanged: three rows still have five cells instead of four, and there is no presentation row. Claude asked whether the table edits were saved. Nothing in documentation/postmortem.md was changed.
+- Problems: the table problems from the second check are still there.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: 
