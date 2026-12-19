@@ -1956,3 +1956,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (my eight lines and this entry)
 - What I did: Filled in the last eight "What I did" lines (this line was written by Claude)
+
+## 2026-12-19 - GitHub's viewer does not show the PDF on my computer either
+- Asked: (a screenshot of report/static_report.pdf opened in the repository on GitHub, showing "Unable to render code block")
+- Received: this is GitHub's file viewer, the same message as on my phone on 2026-12-18. The PDF is fine: the live copy, the copy on GitHub and the two copies on my computer are identical (2,561,510 bytes, 25 pages). The README's Deliverables link and the page's 4 PDF links all go to the live copy, not to GitHub's viewer. Claude offered to add a direct link in the README's folder table for anyone who opens the report folder. Nothing else was changed.
+- Problems: a reader who opens the PDF from the report folder on GitHub may see this message
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Opened the PDF from the report folder on GitHub and sent Claude a screenshot (this line was written by Claude)
