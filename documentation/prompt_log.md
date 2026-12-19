@@ -1928,3 +1928,10 @@ Part 8
 - Problems: Claude called my question an objection in its three checks of the postmortem.
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: 
+
+## 2026-12-19 - When was version control?
+- Asked: "wasnt version control way later?"
+- Received: the GitHub setup was early (Part 3, 2026-12-08, lines 130-186 of this log), but Git and GitHub work continued through the project, up to the failed page rebuild on 2026-12-18 (lines 1883-1888). The lines the postmortem cites (1020-1025, 2026-12-17) are Prompt 9.1, the master script and README, which is the replication package. Claude gave the line choices; nothing in documentation/postmortem.md was changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: 
