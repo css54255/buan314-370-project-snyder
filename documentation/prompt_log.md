@@ -1907,3 +1907,10 @@ Part 8
 - Problems: the table has no row for the dropped presentation and no task rated "left more to be desired"; the instructions ask for one or an explanation.
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: 
+
+## 2026-12-18 - Second check of the postmortem
+- Asked: "I updated postmortem.md, please check it again"
+- Received: the only change is in answer 2, which now explains why no task is rated "left more to be desired"; that meets the course's "or you explain why not". Claude also found that three table rows (version control, replication package, static report) have five cells instead of four, so GitHub will not show their last cell. It listed the places where the table still differs from the log. Nothing in documentation/postmortem.md was changed.
+- Problems: Claude missed the extra cells in its first check (Prompt 13.2).
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: 
