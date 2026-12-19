@@ -1970,3 +1970,10 @@ Part 8
 - Problems: GitHub's viewer still may not show the PDF; the direct link and the download button avoid it
 - Files changed: README.md, documentation/prompt_log.md (this entry)
 - What I did: Told Claude the PDF could not be opened from the report folder (this line was written by Claude)
+
+## 2026-12-19 - Last check before submitting
+- Asked: "do one last check that everything is ready to submit"
+- Received: Claude checked the project against the course's submission checklist and changed nothing but this log. GitHub matches my computer; the repository ZIP downloads without errors; every README link works; the live page and PDF are identical to the project's files. 29 of 29 data tests pass. The number audit was rerun with the same result (List 1 empty, 4 yard-line numbers without a source, which I kept). All three problem statements are in the README and both reports; nothing is marked UNVERIFIED or UNDOCUMENTED; no raw data is on GitHub; the postmortem has all 15 tasks. The full run of all 11 scripts was not repeated; it last passed on 2026-12-18.
+- Problems: none that block submitting. Known: GitHub's viewer may not show the PDF (the direct link works), no classmate tested the README, the report body is about 15-16 pages against the 10-14 page aim, and the presentation items on the checklist do not apply because the presentation was dropped.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked Claude for a last check before submitting (this line was written by Claude)
