@@ -1984,3 +1984,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked how to confirm the repository is public (this line was written by Claude)
+
+## 2026-12-19 - Where the Deliverables table is
+- Asked: "not seeing deliverables" (with a screenshot of the top of the repository page, showing the "Public" label)
+- Received: the table is in the README, which GitHub shows below the list of files, so it needs scrolling down (or the "Readme" link under About). Nothing was changed.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Looked at the repository page and asked where the deliverables are (this line was written by Claude)
