@@ -1899,53 +1899,60 @@ Part 8
 - Received: Claude pointed to the PDF link that did not open on my phone (2026-12-18), after its Prompt 11.6 test had listed the link as working, and named the other five from documentation/postmortem_evidence.md. Facts from the log only; no postmortem text was drafted.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: 
+- What I did: Asked Claude to point me to a place where I caught a mistake in the assignment, read and confirmed.
 
 ## 2026-12-18 - Prompt 13.2: Test my assessment against the record
 - Asked: Prompt 13.2 from the course instructions, pasted as written ("Context: My postmortem is in documentation/postmortem.md. The evidence table is in documentation/postmortem_evidence.md. Ask: For each rating in my task table, list the log entries that support it and any that point the other way. Then list every claim in my six answers that has nothing in the record behind it. Constraints: List only. Do not rewrite my text, and do not argue for a better rating of your own work. Do not edit the file. Verify: Quote each log entry you cite, with its date.")
 - Received: in the chat, for each of the 14 ratings, log entries for and against, quoted with dates; then the claims in the six answers with nothing in the record behind them, and the ones the record supports only in part. Every quotation was checked word for word against the log. Nothing in documentation/postmortem.md was changed.
 - Problems: the table has no row for the dropped presentation and no task rated "left more to be desired"; the instructions ask for one or an explanation.
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: 
+- What I did: Asked Claude to test my assessment against the record, got suggestions for revision.
 
 ## 2026-12-18 - Second check of the postmortem
 - Asked: "I updated postmortem.md, please check it again"
 - Received: the only change is in answer 2, which now explains why no task is rated "left more to be desired"; that meets the course's "or you explain why not". Claude also found that three table rows (version control, replication package, static report) have five cells instead of four, so GitHub will not show their last cell. It listed the places where the table still differs from the log. Nothing in documentation/postmortem.md was changed.
 - Problems: Claude missed the extra cells in its first check (Prompt 13.2).
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: 
+- What I did: Asked Claude to do another check, got more suggestions.
 
 ## 2026-12-18 - Third check of the postmortem
 - Asked: "Edits done, check it again please"
 - Received: two edits are in the saved file, both in the answers: "it kept doing this" was removed from answer 3, and the later prompt in answer 4 is now marked as drafted by Claude and approved by me. Both match the log. The task table is unchanged: three rows still have five cells instead of four, and there is no presentation row. Claude asked whether the table edits were saved. Nothing in documentation/postmortem.md was changed.
 - Problems: the table problems from the second check are still there.
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: 
+- What I did: See 'What I did' above.
 
 ## 2026-12-19 - Was the two-panel question an objection?
 - Asked: "i dont think i objected did i? thought i just asked about it and it was for testing purposes"
 - Received: Claude agreed. The 2026-12-16 entry records a question ("Was this just for testing purposes? ..."), and the one-panel chart was only in the trial. "Objection" was Claude's word, so "I didn't have any objections" in the postmortem can stay. Claude noted that documentation/postmortem_evidence.md counts the same message as a correction and as an error I caught, which was also Claude's judgment. No other file was changed.
 - Problems: Claude called my question an objection in its three checks of the postmortem.
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: 
+- What I did: Questioned Claude's correction, found the correct info.
 
 ## 2026-12-19 - When was version control?
 - Asked: "wasnt version control way later?"
 - Received: the GitHub setup was early (Part 3, 2026-12-08, lines 130-186 of this log), but Git and GitHub work continued through the project, up to the failed page rebuild on 2026-12-18 (lines 1883-1888). The lines the postmortem cites (1020-1025, 2026-12-17) are Prompt 9.1, the master script and README, which is the replication package. Claude gave the line choices; nothing in documentation/postmortem.md was changed.
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: 
+- What I did: Was confused about the page number Claude pointed to, used both the original and the one Claude suggested.
 
 ## 2026-12-19 - Fourth check of the postmortem
 - Asked: "Think i fixed everything"
 - Received: the version control and replication rows now have four cells, and the line numbers for provenance, visualizations, the HTML report and version control were updated. Two things are left: the static report row still has an extra "|" after its line numbers, so GitHub will not show its last cell, and there is no row for the dropped presentation. Nothing in documentation/postmortem.md was changed by Claude.
 - Problems: the two items above
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: 
+- What I did: Asked Claude to do a final check - postmortem complete
 
 ## 2026-12-19 - Postmortem finished and committed
 - Asked: "Fixed it"
 - Received: Claude checked the saved postmortem: every table row has four cells, all 15 tasks have a row (the presentation is marked as dropped from the assignment), and the six answers are about 730 words. Claude removed "(not written yet)" from the postmortem link in the README, then committed and pushed the postmortem. No wording in documentation/postmortem.md was changed by Claude.
 - Problems: none
 - Files changed: documentation/postmortem.md (written by me), README.md, documentation/prompt_log.md (this entry)
-- What I did: 
+- What I did: Finished the assignment
+
+## 2026-12-19 - Last "What I did" lines committed
+- Asked: "filled in the what i did lines, commit and push"
+- Received: Claude checked that only the eight "What I did" lines had changed and that no entry was lost or left blank, then committed and pushed the log.
+- Problems: none
+- Files changed: documentation/prompt_log.md (my eight lines and this entry)
+- What I did: Filled in the last eight "What I did" lines (this line was written by Claude)
