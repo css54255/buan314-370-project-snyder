@@ -18,7 +18,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 |---|---|
 | Static report (PDF) | [static_report.pdf](https://css54255.github.io/buan314-370-project-snyder/static_report.pdf) |
 | Interactive report | [css54255.github.io/buan314-370-project-snyder](https://css54255.github.io/buan314-370-project-snyder/) |
-| Postmortem | [documentation/postmortem.md](documentation/postmortem.md) (not written yet) |
+| Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
 
 ## Data
 

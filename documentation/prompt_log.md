@@ -1942,3 +1942,10 @@ Part 8
 - Problems: the two items above
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: 
+
+## 2026-12-19 - Postmortem finished and committed
+- Asked: "Fixed it"
+- Received: Claude checked the saved postmortem: every table row has four cells, all 15 tasks have a row (the presentation is marked as dropped from the assignment), and the six answers are about 730 words. Claude removed "(not written yet)" from the postmortem link in the README, then committed and pushed the postmortem. No wording in documentation/postmortem.md was changed by Claude.
+- Problems: none
+- Files changed: documentation/postmortem.md (written by me), README.md, documentation/prompt_log.md (this entry)
+- What I did: 
