@@ -1991,3 +1991,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Looked at the repository page and asked where the deliverables are (this line was written by Claude)
+
+## 2026-12-19 - All three deliverable links work
+- Asked: "found it, all three links work"
+- Received: Claude recorded that I opened the static report, the interactive report and the postmortem from the README's Deliverables table. The project is ready to submit.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Tested the three links in the Deliverables table; all work (this line was written by Claude)
