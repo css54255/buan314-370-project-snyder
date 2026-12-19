@@ -1977,3 +1977,10 @@ Part 8
 - Problems: none that block submitting. Known: GitHub's viewer may not show the PDF (the direct link works), no classmate tested the README, the report body is about 15-16 pages against the 10-14 page aim, and the presentation items on the checklist do not apply because the presentation was dropped.
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Asked Claude for a last check before submitting (this line was written by Claude)
+
+## 2026-12-19 - How to confirm the repository is public
+- Asked: "how do i confirm its public"
+- Received: Claude asked GitHub without signing in and checked the repository's visibility, and explained how to see it myself: the "Public" label next to the repository name, or opening the link in a private browser window.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Asked how to confirm the repository is public (this line was written by Claude)
