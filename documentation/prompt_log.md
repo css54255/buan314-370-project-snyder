@@ -1900,3 +1900,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: 
+
+## 2026-12-18 - Prompt 13.2: Test my assessment against the record
+- Asked: Prompt 13.2 from the course instructions, pasted as written ("Context: My postmortem is in documentation/postmortem.md. The evidence table is in documentation/postmortem_evidence.md. Ask: For each rating in my task table, list the log entries that support it and any that point the other way. Then list every claim in my six answers that has nothing in the record behind it. Constraints: List only. Do not rewrite my text, and do not argue for a better rating of your own work. Do not edit the file. Verify: Quote each log entry you cite, with its date.")
+- Received: in the chat, for each of the 14 ratings, log entries for and against, quoted with dates; then the claims in the six answers with nothing in the record behind them, and the ones the record supports only in part. Every quotation was checked word for word against the log. Nothing in documentation/postmortem.md was changed.
+- Problems: the table has no row for the dropped presentation and no task rated "left more to be desired"; the instructions ask for one or an explanation.
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: 
