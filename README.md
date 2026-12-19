@@ -73,7 +73,7 @@ BUAN 314 course project, University of San Diego, Fall 2026
 | `output/figure_colors.json` | The figure colors, for the interactive report |
 | `output/page_data.json` | The data the interactive report draws, also written inside `docs/index.html` |
 | `documentation` | Proposal, data provenance, audit, cleaning plan, codebook, wrangling log, exploration plan, interactive report plan, report draft, prompt log, postmortem |
-| `report` | The compiled static report (`static_report.pdf`, compiled in Overleaf) |
+| `report` | The compiled static report (`static_report.pdf`, compiled in Overleaf). If GitHub does not display the PDF, [open it here](https://css54255.github.io/buan314-370-project-snyder/static_report.pdf) |
 | `report/static` | LaTeX source of the static report, written by `scripts/10_report.R` |
 | `docs` | Interactive report (`index.html`) and the copy of the static report that its links open (`static_report.pdf`, same file as in `report`) |
 

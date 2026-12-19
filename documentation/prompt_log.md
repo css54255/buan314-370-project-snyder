@@ -1963,3 +1963,10 @@ Part 8
 - Problems: a reader who opens the PDF from the report folder on GitHub may see this message
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Opened the PDF from the report folder on GitHub and sent Claude a screenshot (this line was written by Claude)
+
+## 2026-12-19 - A working PDF link for readers of the report folder
+- Asked: "couldnt open it from the report folder" (with a second screenshot of "Unable to render code block")
+- Received: Claude opened three PDFs in GitHub's viewer in its own browser: the report, a figure from output/figures and a PDF from another project (mozilla/pdf.js). After about 10 seconds all three were still on the loading circle, so the problem is not in my file. GitHub's viewer cannot be fixed from here, so Claude added a direct link to the report row of the README's folder table. The PDF was not changed.
+- Problems: GitHub's viewer still may not show the PDF; the direct link and the download button avoid it
+- Files changed: README.md, documentation/prompt_log.md (this entry)
+- What I did: Told Claude the PDF could not be opened from the report folder (this line was written by Claude)
