@@ -1878,7 +1878,7 @@ Part 8
 - Received: Claude read Part 13 in the course instructions and showed the filled-in Prompt 13.1 (tally the evidence) for approval. It has not been run yet.
 - Problems: the instructions list "preparing the presentation" as the fifteenth task, but the presentation was dropped from the assignment; the draft prompt keeps the row and says so
 - Files changed: documentation/prompt_log.md (this entry)
-- What I did: 
+- What I did: Instructed Claude to start part 13
 
 ## 2026-12-18 - Email: a GitHub Pages rebuild failed
 - Asked: (screenshot of a GitHub email: "pages build and deployment: Some jobs were not successful"; build failed in 42 seconds, deploy skipped)
@@ -1892,4 +1892,11 @@ Part 8
 - Received: documentation/postmortem_evidence.md, covering the 252 dated entries up to the GitHub Pages email: 241 prompts under the tasks, 27 times I asked again or corrected Claude, 64 checks or first versions that failed at first, 6 errors of Claude's that I caught, and 13 times a task sent me back to an earlier part. Each count has its dates, and 130 quotes were checked word for word against the log. Errors not credited to me are in a separate list.
 - Problems: the first run was cancelled before anything was written. The log does not record pass or fail for each course checkpoint, so "failed on the first try" also counts checks and first versions. Which task an entry belongs to, and what counts, were Claude's judgment; the file says how it counted.
 - Files changed: documentation/postmortem_evidence.md (new), documentation/prompt_log.md (this entry)
+- What I did: Reviewed error counts and compared them to the prompt log
+
+## 2026-12-18 - Find a mistake I caught
+- Asked: "can you find me a mistake that you made that I caught"
+- Received: Claude pointed to the PDF link that did not open on my phone (2026-12-18), after its Prompt 11.6 test had listed the link as working, and named the other five from documentation/postmortem_evidence.md. Facts from the log only; no postmortem text was drafted.
+- Problems: none
+- Files changed: documentation/prompt_log.md (this entry)
 - What I did: 
