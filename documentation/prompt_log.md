@@ -1998,3 +1998,10 @@ Part 8
 - Problems: none
 - Files changed: documentation/prompt_log.md (this entry)
 - What I did: Tested the three links in the Deliverables table; all work (this line was written by Claude)
+
+## 2026-12-19 - Project submitted by email
+- Asked: "I emailed the link to my professor, couldnt find another way to submit it"
+- Received: Claude recorded the submission and suggested asking the professor to confirm that email is accepted, since the instructions say to submit the link as directed on the course site.
+- Problems: no submission page was found
+- Files changed: documentation/prompt_log.md (this entry)
+- What I did: Emailed the repository link to my professor (this line was written by Claude)
